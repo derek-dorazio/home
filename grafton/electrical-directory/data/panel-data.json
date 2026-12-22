@@ -1,41 +1,86 @@
 {
   "panel": "Main Electrical Panel",
-  "updated": "2026-12-14",
+  "updated": "2026-12-22",
   "circuits": [
     {
       "positions": [
         1
       ],
       "amps": 15,
-      "label": "Master bedroom + smokes",
+      "label": "Master outlets / hallway / closets",
       "category": "mixed",
       "devices": [
-        "Master bedroom",
-        "Smoke detectors"
+        "All master bedroom wall outlets",
+        "Both master hallway ceiling lights",
+        "Walk-in closet light",
+        "Small closet light"
       ],
       "verified": false,
       "excluded_devices": [],
       "display_groups": {
-        "switch": [],
-        "plug": [],
+        "switch": [
+          "Both master hallway ceiling lights",
+          "Walk-in closet light",
+          "Small closet light"
+        ],
+        "plug": [
+          "All master bedroom wall outlets"
+        ],
         "appliance": []
-      }
+      },
+      "original_label": "Master bedroom + smokes",
+      "confirmed_devices": [
+        "All master bedroom wall outlets",
+        "Both master hallway ceiling lights",
+        "Walk-in closet light",
+        "Small closet light"
+      ],
+      "status": "Tested loads; other loads possible",
+      "notes": "Smoke detectors label only; unverified."
     },
     {
       "positions": [
         2
       ],
       "amps": 15,
-      "label": "Master bedroom",
-      "category": "mixed",
-      "devices": [],
+      "label": "Master bedroom / bathroom lighting",
+      "category": "lighting",
+      "devices": [
+        "Ceiling fan light",
+        "Main recessed lights",
+        "Alcove recessed lights",
+        "Main lights",
+        "Toilet sconce",
+        "Shower fan light",
+        "Exhaust fan"
+      ],
       "verified": false,
       "excluded_devices": [],
       "display_groups": {
-        "switch": [],
+        "switch": [
+          "Ceiling fan light",
+          "Main recessed lights",
+          "Alcove recessed lights",
+          "Main lights",
+          "Toilet sconce",
+          "Shower fan light",
+          "Exhaust fan"
+        ],
         "plug": [],
         "appliance": []
-      }
+      },
+      "original_label": "Master bedroom",
+      "confirmed_devices": [
+        "Ceiling fan light",
+        "Main recessed lights",
+        "Alcove recessed lights",
+        "Main lights",
+        "Toilet sconce",
+        "Shower fan light",
+        "Exhaust fan"
+      ],
+      "status": "Tested loads; other loads possible",
+      "notes": "Separate ceiling fan motor unverified."
     },
     {
       "positions": [
@@ -104,16 +149,36 @@
         6
       ],
       "amps": 15,
-      "label": "Back bedroom",
+      "label": "Jackson bedroom / landing sconces",
       "category": "mixed",
-      "devices": [],
+      "devices": [
+        "Jackson ceiling light",
+        "Jackson closet light",
+        "All Jackson bedroom wall outlets",
+        "Upstairs landing sconces"
+      ],
       "verified": false,
       "excluded_devices": [],
       "display_groups": {
-        "switch": [],
-        "plug": [],
+        "switch": [
+          "Jackson ceiling light",
+          "Jackson closet light",
+          "Upstairs landing sconces"
+        ],
+        "plug": [
+          "All Jackson bedroom wall outlets"
+        ],
         "appliance": []
-      }
+      },
+      "original_label": "Back bedroom",
+      "confirmed_devices": [
+        "Jackson ceiling light",
+        "Jackson closet light",
+        "All Jackson bedroom wall outlets",
+        "Upstairs landing sconces"
+      ],
+      "status": "Tested loads; other loads possible",
+      "notes": "Reserved fan switch unverified."
     },
     {
       "positions": [
@@ -571,8 +636,8 @@
         },
         {
           "description": "Foyer switch for upstairs lights",
-          "actual_breaker": null,
-          "shared_box_confirmed": false
+          "actual_breaker": 6,
+          "shared_box_confirmed": true
         },
         {
           "description": "Basement bar rear outlets",
@@ -1281,7 +1346,7 @@
       }
     }
   ],
-  "version": "12",
+  "version": "13",
   "switch_boxes": [
     [
       "Garage entry",
@@ -1290,7 +1355,7 @@
     ],
     [
       "Garage far side",
-      "Garage interior lights #12; Front exterior garage lights #12; Side entrance exterior light #12",
+      "Front exterior garage lights #12; Side entrance exterior light #12; Garage interior lights #12",
       "12"
     ],
     [
@@ -1305,12 +1370,12 @@
     ],
     [
       "Foyer / living room",
-      "Living room lights #14; Upstairs landing sconces #?",
-      "14"
+      "Living room lights #14; Upstairs landing sconces #6",
+      "6 / 14"
     ],
     [
       "Front door",
-      "Front exterior lights #14; Left exterior outlet (switched Christmas lights; facing out front door) #14; Foyer chandelier #14",
+      "Left exterior outlet (switched Christmas lights; facing out front door) #14; Front exterior lights #14; Foyer chandelier #14",
       "14"
     ],
     [
@@ -1346,12 +1411,12 @@
     [
       "Kitchen entrance from foyer",
       "Main recessed lights #12; Foyer chandelier #14; Island recessed lights #13",
-      "12 / 14 / 13"
+      "12 / 13 / 14"
     ],
     [
       "Kitchen / pantry junction",
       "All upper and lower cabinet lights #12 + 13; Main recessed lights #12; Island recessed lights #13; Back hall lights #13",
-      "12 + 13 / 12 / 13"
+      "12 / 13"
     ],
     [
       "Under sink hidden Divas",
@@ -1375,28 +1440,28 @@
     ],
     [
       "Top of landing",
-      "Foyer chandelier #14; Landing sconces #?",
-      "14"
+      "Foyer chandelier #14; Landing sconces #6",
+      "6 / 14"
     ],
     [
       "Master suite entrance",
-      "Landing sconces #?; Master hallway lights #?",
-      ""
+      "Landing sconces #6; Master hallway lights #1",
+      "1 / 6"
     ],
     [
       "Far end of master hallway",
-      "Master hallway lights #?; Walk-in closet light #?",
-      ""
+      "Master hallway lights #1; Walk-in closet light #1",
+      "1"
     ],
     [
       "Opposite walk-in closet",
-      "Closet light #?",
-      ""
+      "Closet light #1",
+      "1"
     ],
     [
       "Master bedroom main box",
-      "Ceiling fan light #?; Main recessed lights #?; Alcove recessed lights #?",
-      ""
+      "Ceiling fan light #2; Main recessed lights #2; Alcove recessed lights #2",
+      "2"
     ],
     [
       "Master bedroom above main box",
@@ -1405,8 +1470,8 @@
     ],
     [
       "Master bathroom",
-      "Main lights #?; Toilet sconce #?; Shower fan light #?; Exhaust fan #?",
-      ""
+      "Main lights #2; Toilet sconce #2; Shower fan light #2; Exhaust fan #2",
+      "2"
     ],
     [
       "Kids shared bathroom",
@@ -1425,13 +1490,13 @@
     ],
     [
       "Jackson bedroom entrance",
-      "Ceiling light #?; Reserved fan switch #?",
-      ""
+      "Ceiling light #6; Reserved fan switch #?",
+      "6"
     ],
     [
       "Jackson closet",
-      "Closet light #?",
-      ""
+      "Closet light #6",
+      "6"
     ],
     [
       "Hailey bedroom entrance",
@@ -1456,7 +1521,7 @@
     [
       "Family room entrance / end of shelves",
       "Bar hallway recessed lights #14; Family room recessed lights #12",
-      "14 / 12"
+      "12 / 14"
     ],
     [
       "Right of basement walkout door",
@@ -1578,13 +1643,13 @@
     "Laundry room outlet (excluded from #12 earlier; try #16 or #21)",
     "Garage wall outlets",
     "Foyer wall outlet",
-    "Upstairs landing sconces",
     "Hailey bathroom outlets; upstairs room circuits and switch boxes",
     "Under-stair wall outlet near living room if separate from four tested outlets",
     "Dedicated range, washer, dryer, HVAC, boiler and likely Jacuzzi #18 deferred",
     "Pool subpanel ratings and individual branch assignments; P2 landscape and P4/P6 pool house tentative",
-    "Garage switch order and exact pairings; front door order; other deck switch; Pico order/programming; Hailey bathroom switch box",
-    "Upstairs sconces: three reported control locations; topology unverified"
+    "Garage entry outer switch order; deck companion; Pico order/programming; Hailey bathroom box",
+    "Master fan motor, smoke detectors, Jacuzzi #18; #4 likely Madison and Hailey; kids bathroom lights and hall closet unverified",
+    "Confirm master hallway walk-in box orientation and replacement completion; front door replacement completion"
   ],
   "switch_box_groups": [
     {
@@ -1597,7 +1662,8 @@
         },
         {
           "description": "Front exterior garage lights",
-          "breaker": 12
+          "breaker": 12,
+          "control": "Lutron Diva primary; installed in middle; outer order unknown"
         },
         {
           "description": "Back hallway lights",
@@ -1605,27 +1671,40 @@
         }
       ],
       "order_verified": false,
-      "floor": "First floor"
+      "floor": "First floor",
+      "notes": "Middle confirmed exterior lights; outer positions not verified.",
+      "photos": [
+        "assets/photos/box-0/IMG_8668.jpeg"
+      ]
     },
     {
       "location": "Garage far side",
       "gangs": 3,
       "functions": [
         {
-          "description": "Garage interior lights",
-          "breaker": 12
-        },
-        {
           "description": "Front exterior garage lights",
-          "breaker": 12
+          "breaker": 12,
+          "control": "Lutron wired companion; installed"
         },
         {
           "description": "Side entrance exterior light",
-          "breaker": 12
+          "breaker": 12,
+          "control": "Lutron Diva smart dimmer; installed"
+        },
+        {
+          "description": "Garage interior lights",
+          "breaker": 12,
+          "control": "Mechanical Decora three-way; retained"
         }
       ],
-      "order_verified": false,
-      "floor": "First floor"
+      "order_verified": true,
+      "floor": "First floor",
+      "notes": "Far left facing driveway from inside garage. Installation reported; operation not independently verified.",
+      "photos": [
+        "assets/photos/box-1/IMG_36049DE9-B96A-41CF-BC09-443BDD288A48.jpeg",
+        "assets/photos/box-1/IMG_8666.jpeg",
+        "assets/photos/box-1/IMG_8667.jpeg"
+      ]
     },
     {
       "location": "Family room by slider",
@@ -1684,31 +1763,39 @@
         },
         {
           "description": "Upstairs landing sconces",
-          "breaker": null
+          "breaker": 6
         }
       ],
       "order_verified": true,
-      "floor": "First floor"
+      "floor": "First floor",
+      "photos": [
+        "assets/photos/box-4/IMG_CA93A35F-43FD-4BA0-9D7E-341DE832FB9E.jpeg"
+      ]
     },
     {
       "location": "Front door",
       "gangs": 3,
       "functions": [
         {
-          "description": "Front exterior lights",
-          "breaker": 14
+          "description": "Left exterior outlet (switched Christmas lights; facing out front door)",
+          "breaker": 14,
+          "control": "Wemo; replacement planned, receptacle-rated on/off only"
         },
         {
-          "description": "Left exterior outlet (switched Christmas lights; facing out front door)",
-          "breaker": 14
+          "description": "Front exterior lights",
+          "breaker": 14,
+          "control": "Wemo; Diva replacement planned"
         },
         {
           "description": "Foyer chandelier",
           "breaker": 14
         }
       ],
-      "order_verified": false,
-      "floor": "First floor"
+      "order_verified": true,
+      "floor": "First floor",
+      "photos": [
+        "assets/photos/box-5/IMG_1D2CBE2A-2F11-4911-9167-372A6C79DE9F.webp"
+      ]
     },
     {
       "location": "Family room main box by kitchen",
@@ -1793,7 +1880,10 @@
           "control": "Three-way"
         }
       ],
-      "order_note": ""
+      "order_note": "",
+      "photos": [
+        "assets/photos/box-10/IMG_8665.jpeg"
+      ]
     },
     {
       "floor": "First floor",
@@ -1961,7 +2051,7 @@
         },
         {
           "description": "Landing sconces",
-          "breaker": null,
+          "breaker": 6,
           "control": "Multi-location"
         }
       ],
@@ -1975,12 +2065,12 @@
       "functions": [
         {
           "description": "Landing sconces",
-          "breaker": null,
+          "breaker": 6,
           "control": "Multi-location"
         },
         {
           "description": "Master hallway lights",
-          "breaker": null,
+          "breaker": 1,
           "control": "Three-way"
         }
       ],
@@ -1994,16 +2084,20 @@
       "functions": [
         {
           "description": "Master hallway lights",
-          "breaker": null,
+          "breaker": 1,
           "control": "Three-way"
         },
         {
           "description": "Walk-in closet light",
-          "breaker": null,
+          "breaker": 1,
           "control": "Wired switch"
         }
       ],
-      "order_note": ""
+      "order_note": "",
+      "notes": "Tentative order; manual Decora replacement planned. Photo alone does not establish switch type.",
+      "photos": [
+        "assets/photos/box-20/IMG_8711.jpeg"
+      ]
     },
     {
       "floor": "Second floor",
@@ -2013,11 +2107,16 @@
       "functions": [
         {
           "description": "Closet light",
-          "breaker": null,
-          "control": "Wired switch"
+          "breaker": 1,
+          "control": "Manual Decora single pole; installed; pigtail splice added"
         }
       ],
-      "order_note": ""
+      "order_note": "",
+      "notes": "Two conductors formerly shared switch terminal; owner reports wire-nut splice and pigtail. Destination possibly walk-in closet, unverified.",
+      "photos": [
+        "assets/photos/box-21/IMG_47B4A817-BC3F-4115-AFF8-BCE31B35BEB5.jpeg",
+        "assets/photos/box-21/IMG_D55D7AA9-F278-46F3-A4B1-520F58067001.jpeg"
+      ]
     },
     {
       "floor": "Second floor",
@@ -2027,21 +2126,25 @@
       "functions": [
         {
           "description": "Ceiling fan light",
-          "breaker": null,
-          "control": "Wired switch"
+          "breaker": 2,
+          "control": "Lutron Caseta Diva smart dimmer"
         },
         {
           "description": "Main recessed lights",
-          "breaker": null,
-          "control": "Wired switch"
+          "breaker": 2,
+          "control": "Lutron manual dimmer relocated"
         },
         {
           "description": "Alcove recessed lights",
-          "breaker": null,
-          "control": "Wired switch"
+          "breaker": 2,
+          "control": "Manual Decora on/off"
         }
       ],
-      "order_note": ""
+      "order_note": "",
+      "photos": [
+        "assets/photos/box-22/IMG_8710.jpeg",
+        "assets/photos/box-22/IMG_5B5AD5F0-5D01-4797-842F-1C7378D5721F.jpeg"
+      ]
     },
     {
       "floor": "Second floor",
@@ -2065,22 +2168,22 @@
       "functions": [
         {
           "description": "Main lights",
-          "breaker": null,
+          "breaker": 2,
           "control": "Wired switch"
         },
         {
           "description": "Toilet sconce",
-          "breaker": null,
+          "breaker": 2,
           "control": "Wired switch"
         },
         {
           "description": "Shower fan light",
-          "breaker": null,
+          "breaker": 2,
           "control": "Wired switch"
         },
         {
           "description": "Exhaust fan",
-          "breaker": null,
+          "breaker": 2,
           "control": "Wired switch"
         }
       ],
@@ -2151,7 +2254,7 @@
       "functions": [
         {
           "description": "Ceiling light",
-          "breaker": null,
+          "breaker": 6,
           "control": "Wired switch"
         },
         {
@@ -2170,7 +2273,7 @@
       "functions": [
         {
           "description": "Closet light",
-          "breaker": null,
+          "breaker": 6,
           "control": "Wired switch"
         }
       ],
@@ -2597,7 +2700,7 @@
     {
       "load": "Landing sconces",
       "locations": "Living room / upstairs landing / master entrance",
-      "breaker": null
+      "breaker": 6
     },
     {
       "load": "Master hall",
@@ -2617,6 +2720,16 @@
     {
       "load": "Basement family recessed",
       "locations": "Family room entrance / walkout door",
+      "breaker": 12
+    },
+    {
+      "load": "Garage door exterior lights",
+      "locations": "Garage entry middle / garage far side left",
+      "breaker": 12
+    },
+    {
+      "load": "Garage ceiling lights",
+      "locations": "Garage entry outer switch (position unknown) / garage far side right",
       "breaker": 12
     }
   ],
@@ -2799,6 +2912,32 @@
         {
           "box": 14,
           "slot": 0
+        }
+      ]
+    },
+    {
+      "name": "Garage door exterior lights",
+      "members": [
+        {
+          "box": 0,
+          "slot": 1
+        },
+        {
+          "box": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "name": "Garage ceiling lights",
+      "members": [
+        {
+          "box": 0,
+          "slot": 0
+        },
+        {
+          "box": 1,
+          "slot": 2
         }
       ]
     }
@@ -3556,6 +3695,126 @@
       "label": "Outlet(s) - unidentified",
       "breaker": null,
       "status": "Unknown"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Master bedroom",
+      "type": "plug",
+      "label": "All master bedroom wall outlets",
+      "breaker": 1,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Master hallway",
+      "type": "switch",
+      "label": "Both master hallway ceiling lights",
+      "breaker": 1,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Master walk-in closet",
+      "type": "switch",
+      "label": "Walk-in closet light",
+      "breaker": 1,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Opposite closet",
+      "type": "switch",
+      "label": "Small closet light",
+      "breaker": 1,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Master bedroom",
+      "type": "switch",
+      "label": "Ceiling fan light",
+      "breaker": 2,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Master bedroom",
+      "type": "switch",
+      "label": "Main recessed lights",
+      "breaker": 2,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Master bedroom",
+      "type": "switch",
+      "label": "Alcove recessed lights",
+      "breaker": 2,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Master bath",
+      "type": "switch",
+      "label": "Main lights",
+      "breaker": 2,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Master bath",
+      "type": "switch",
+      "label": "Toilet sconce",
+      "breaker": 2,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Master bath",
+      "type": "switch",
+      "label": "Shower fan light",
+      "breaker": 2,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Master bath",
+      "type": "switch",
+      "label": "Exhaust fan",
+      "breaker": 2,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Jackson bedroom",
+      "type": "switch",
+      "label": "Jackson ceiling light",
+      "breaker": 6,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Jackson bedroom",
+      "type": "switch",
+      "label": "Jackson closet light",
+      "breaker": 6,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Jackson bedroom",
+      "type": "plug",
+      "label": "All Jackson bedroom wall outlets",
+      "breaker": 6,
+      "status": "Confirmed"
+    },
+    {
+      "floor": "Second floor",
+      "room": "Open foyer / stairs / landing",
+      "type": "switch",
+      "label": "Upstairs landing sconces",
+      "breaker": 6,
+      "status": "Confirmed"
     }
   ],
   "features_v12": [
@@ -3578,12 +3837,6 @@
       "status": "Verify current status"
     },
     {
-      "label": "Garage exterior lights",
-      "box": 0,
-      "planned": "Compatible multi-location control",
-      "status": "Deferred"
-    },
-    {
       "label": "Hidden kitchen Divas",
       "box": 14,
       "planned": "Retain",
@@ -3594,6 +3847,58 @@
       "box": 13,
       "planned": "More granular programming",
       "status": "Planned"
+    },
+    {
+      "label": "Garage exterior primary",
+      "box": 0,
+      "planned": "Lutron Diva",
+      "status": "Installed"
+    },
+    {
+      "label": "Garage exterior companion",
+      "box": 1,
+      "planned": "Lutron wired companion",
+      "status": "Installed"
+    },
+    {
+      "label": "Garage side light",
+      "box": 1,
+      "planned": "Lutron Diva",
+      "status": "Installed"
+    },
+    {
+      "label": "Master fan light",
+      "box": 22,
+      "planned": "Caseta Diva",
+      "status": "Installed"
+    },
+    {
+      "label": "Master recessed",
+      "box": 22,
+      "planned": "Relocated manual dimmer",
+      "status": "Installed"
+    },
+    {
+      "label": "Master alcove",
+      "box": 22,
+      "planned": "Manual Decora",
+      "status": "Installed"
+    },
+    {
+      "label": "Small closet",
+      "box": 21,
+      "planned": "Manual Decora; pigtail",
+      "status": "Installed"
+    },
+    {
+      "label": "Master hallway and walk-in",
+      "box": 20,
+      "planned": "Manual Decora",
+      "status": "Planned"
     }
+  ],
+  "spatial_notes": [
+    "Jackson rear left above kitchen/table; Madison front left above dining; Hailey front right above living room; open foyer between front bedrooms.",
+    "Landing approximately six feet wide; next to Jackson: hall closet, kids full bath, master entrance. Master hall first left bath, second left walk-in closet, opposite closet; bedroom front to back over garage."
   ]
 }
