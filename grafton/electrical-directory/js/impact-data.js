@@ -180,9 +180,9 @@ export function affectedBy(data, selected) {
       room: "Pool subpanel",
       loads: pool.branches.map((b) => ({
         type: "branch",
-        label: `${b.id} ${b.function}`,
+        label: `Pool breaker ${b.id}`,
         breakers: [feeder],
-        note: b.status,
+        note: b.load,
         tentative: true,
       })),
     });

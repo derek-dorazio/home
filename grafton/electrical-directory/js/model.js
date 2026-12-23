@@ -31,6 +31,7 @@ function circuitStatus(circuit, devices, pool) {
  *                        when the switch's own feed is unverified, `control` always filled in
  *   circuits[]:          `status`, `display_groups` { switch, plug, appliance } with the names of its loads, and
  *                        `load_controls` { name: { boxes } }, main one first
+ *   pool_subpanel.branches[]: `id`, the breaker's name, such as "P3" or "P1/2", and `load`, what is known about its load
  *   highlight_groups[]:  { name, members: [{ box, slot }] } for the switches of each switched device
  *   markers[]:           `label`, `breaker`, `box`; for a load also `slot`, `group` and what its device says about the
  *                        breaker; for a switch box `count`
@@ -114,5 +115,11 @@ export function buildModel(
       return [floor, { ...plan, markers }];
     }),
   );
-  return { ...rest, devices, circuits, switch_box_groups: boxes, highlight_groups: groups, floorplans };
+  const branches = pool.branches.map((b) => ({
+    ...b,
+    id: "P" + b.positions.join("/"),
+    load: b.suspected_load ? `Suspected, not tested: ${b.suspected_load}` : "Load unknown",
+  }));
+  const pool_subpanel = { ...pool, branches };
+  return { ...rest, pool_subpanel, devices, circuits, switch_box_groups: boxes, highlight_groups: groups, floorplans };
 }

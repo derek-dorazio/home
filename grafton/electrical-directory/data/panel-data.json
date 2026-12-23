@@ -1748,6 +1748,33 @@
       "type": "switch",
       "label": "Pool house grill slab exterior light",
       "breaker": null
+    },
+    {
+      "id": "pool-pump",
+      "floor": "Pool house",
+      "room": "Outside",
+      "type": "appliance",
+      "label": "Pool pump",
+      "breaker": null,
+      "suspected_breaker": 36
+    },
+    {
+      "id": "pool-gas-heater",
+      "floor": "Pool house",
+      "room": "Outside",
+      "type": "appliance",
+      "label": "Pool gas heater",
+      "breaker": null,
+      "suspected_breaker": 36
+    },
+    {
+      "id": "pool-landscape-lighting-outlet",
+      "floor": "Pool house",
+      "room": "Outside",
+      "type": "plug",
+      "label": "Pool landscape lighting outlet",
+      "breaker": null,
+      "suspected_breaker": 36
     }
   ],
   "switch_box_groups": [
@@ -2973,40 +3000,53 @@
     "amps": 60,
     "branches": [
       {
-        "id": "P1",
-        "function": "Pool equipment",
-        "status": "Owner identified group; individual equipment unknown",
-        "amps": null
+        "positions": [
+          1,
+          2
+        ],
+        "amps": 20,
+        "breaker_type": "GFCI",
+        "suspected_load": "pool pump"
       },
       {
-        "id": "P2",
-        "function": "Unknown",
-        "status": "Landscape lighting outlet possible, not tested",
-        "amps": null
+        "positions": [
+          3
+        ],
+        "amps": 20,
+        "breaker_type": "GFCI",
+        "suspected_load": "pool equipment, perhaps the gas heater"
       },
       {
-        "id": "P3",
-        "function": "Pool equipment",
-        "status": "Owner identified group; individual equipment unknown",
-        "amps": null
+        "positions": [
+          4
+        ],
+        "amps": 20,
+        "breaker_type": "GFCI",
+        "suspected_load": "pool equipment, perhaps the gas heater"
       },
       {
-        "id": "P4",
-        "function": "Pool house",
-        "status": "Tentative",
-        "amps": null
+        "positions": [
+          5
+        ],
+        "amps": 20
       },
       {
-        "id": "P5",
-        "function": "Pool equipment",
-        "status": "Owner identified group; individual equipment unknown",
-        "amps": null
+        "positions": [
+          6
+        ],
+        "amps": 20
       },
       {
-        "id": "P6",
-        "function": "Pool house",
-        "status": "Tentative",
-        "amps": null
+        "positions": [
+          7
+        ],
+        "amps": 20
+      },
+      {
+        "positions": [
+          8
+        ],
+        "amps": 15
       }
     ]
   }

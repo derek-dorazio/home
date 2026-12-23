@@ -11,7 +11,7 @@ function certainty(data, item) {
   if (foundBy === "note") return { level: "untested", text: "Only a note mentions it, not tested" };
   if (foundBy === "label")
     return { level: "partial", text: "Found by the circuit's label; see its list for the tested loads" };
-  if (kind === "branch") return { level: "untested", text: `${status}. Fed by main ${name(feed.feeder)}` };
+  if (kind === "branch") return { level: "untested", text: `${item.load}. Fed by main ${name(feed.feeder)}` };
   if (feed.labelOnly) return { level: "untested", text: "Panel label only, not tested" };
   if (feed.suspectedBreakers.length)
     return { level: "untested", text: `Suspected on ${feed.suspectedBreakers.map(name)}, not tested` };

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The pool subpanel shows its real layout, read from the owner's photos: 8 positions, with P1/2 one double breaker, and each breaker's rating. The old P1 to P6 and the guesses about what they feed didn't match the panel and are gone. From the owner's memory, not tested, P1/2 is probably the pump and P3 and P4 other pool equipment, perhaps the gas heater; P5 to P8 are unknown. The pool pump, gas heater and landscape lighting outlet are listed as suspected on #36/38 (#12).
 - Breaker #4 is confirmed by the owner's test: all wall outlets, the ceiling light and the closet light in both Madison's and Hailey's bedrooms (#12).
 - Added the new outlet on the upstairs landing, left of Madison's door, confirmed on #4. It powers the Christmas lights on the railings.
 - Added the attic lights, confirmed on #6, and their single switch in the hallway, right of the kids bathroom door. The attic has no floor plan, so only the switch is drawn.
@@ -28,7 +29,6 @@
 - Switch details from the owner: garage entry, pantry junction and master hallway orders are confirmed (the master hallway box is walk-in closet left, hallway right); the front door exterior lights and left outlet are on Lutron Diva smart dimmers; the slider box has a single-pole deck light switch, a Lutron companion and a manual three-way for the camera; the family room main box switch types are from memory (#59).
 - Removed the "Hailey bathroom" outlet, a room that doesn't exist, and the generic "unidentified" outlets that repeated the named laundry and garage ones. The kitchen under-bar outlet and front bar beverage fridge are listed in their rooms as unknown (#59).
 - Every switch box and outlet on the floor plans shows its breaker in small numbers, for example "12/13". "?" is unknown, "4?" was not confirmed for that device and "12/?" has a part with an unknown breaker. The numbers move and resize with the zoom, so that they stay clear of devices and each other. "Edit plan" can add them to lights and appliances, in place of "Breaker labels" (#53). The under-bar power strip moved slightly on the plan, because the disposal covered it.
-- Pool branch P2 is listed as unknown instead of tentatively landscape lighting, because no record says so. Searching "landscape" still finds it as a possibility (#56).
 - Both garage door openers are confirmed on #12: neither door opened while the owner had the garage lights' circuit off (#29). The outstanding investigations say more about the laundry, garage and under-bar outlets, the front bar beverage fridge and the pool's landscape lighting.
 - Circuit cards and the impact panel no longer list what is *not* on a circuit; each device is recorded on its own circuit only. Warnings about switch boxes with more than one breaker stay. Breakers already ruled out for a device that is still unknown are in the outstanding investigations (#20).
 - The deck outlet by the slider is on #9, with the family room recessed lights; the owner confirmed it when rewiring it.

@@ -92,6 +92,7 @@ export function parseQuery(query, feeder = []) {
   let text = normalize(query)
     .replace(/\(\d+\)/g, " ") // a count in a name: "Sink recessed (2)"
     .replace(/\b(breaker|circuit)s?\s*(?=#?\s*p?\s*[-.]?\s*\d)/g, "#")
+    .replace(/\bp\s*(\d)\s*\/\s*p?(\d)\b/g, " branch$1 branch$2 ") // a double breaker: "P1/2"
     // "p6", "P-06", "branch 6", "branch p6"
     .replace(/\b(?:branch(?:es)?\s*[-#.]*\s*p?|p)\s*[-#.]*\s*0*(\d+)\b/g, " branch$1 ");
   // Beside "pool", a number is one of its branches unless it is the feeder's own.
@@ -161,7 +162,7 @@ function split(word, vocabulary) {
 
 /** How well one term matches: 0 for not at all. */
 function termScore(term, item, list) {
-  if (term.branch) return item.branch === "P" + term.branch ? 4 : 0;
+  if (term.branch) return item.positions?.includes(Number(term.branch)) ? 4 : 0;
   if (term.number)
     return item.numbers.includes(term.number) ? 4 : term.loose && list.includes(term.number) ? 1 : 0;
   const { word, alternatives } = term;
@@ -297,10 +298,11 @@ export function buildIndex(data) {
       item({
         kind: "branch",
         branch: b.id,
-        title: `${b.id} ${b.function}`,
+        positions: b.positions,
+        title: `Pool breaker ${b.id}`,
         place: "Pool subpanel",
-        text: `pool subpanel ${b.status}`,
-        status: b.status,
+        text: `pool subpanel ${b.suspected_load ?? ""}`,
+        load: b.load,
         feed: { ...deviceFeed(data, "", {}), feeder: String(pool.feeder[0]) },
         markers: [],
       }),
@@ -318,7 +320,7 @@ const best = (list, tie = () => 0) =>
   list.filter((r) => r.score).sort((a, b) => b.score - a.score || tie(a, b));
 /** An unknown breaker leads, so that a known one doesn't answer for it. */
 const unknownFirst = (a, b) => a.feed.breakers.length - b.feed.breakers.length;
-/** The main panel before its subpanel: #36/38 is the feeder, P1 to P6 are only fed by it. */
+/** The main panel before its subpanel: #36/38 is the feeder, P1 to P8 are only fed by it. */
 const mainFirst = (a, b) => (a.kind === "branch") - (b.kind === "branch");
 
 /**
