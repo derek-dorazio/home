@@ -55,7 +55,7 @@ mains = [c["positions"][0] for c in circuits]
 STATUSES = ["Confirmed", "Confirmed by panel label, not tested", "Mapped circuit; individual outlet not retested"]
 for d in devices:
     where = f"device {d['id']}"
-    fields(d, where, ["id", "floor", "room", "type", "label", "breaker"], ["status", "suspected_breaker", "also_called"])
+    fields(d, where, ["id", "floor", "room", "type", "label", "breaker"], ["status", "suspected_breaker", "also_called", "pool_breaker"])
     if d["floor"] not in FLOORS:
         fail(f"{where}: unknown floor {d['floor']!r}")
     if d["type"] not in ("switch", "plug", "appliance"):
@@ -90,6 +90,12 @@ if pool["feeder"] not in [c["positions"] for c in circuits if c["label"] == "Poo
 for b in pool["branches"]:
     fields(b, f"pool breaker P{b['positions'][0]}", ["positions", "amps"], ["breaker_type", "feeds"])
 unique([p for b in pool["branches"] for p in b["positions"]], "pool breaker positions")
+for d in devices:
+    if "pool_breaker" in d:
+        if d["breaker"] != pool["feeder"][0]:
+            fail(f"device {d['id']}: something on a pool breaker is on main breaker {pool['feeder'][0]}")
+        if d["pool_breaker"] not in [b["positions"][0] for b in pool["branches"]]:
+            fail(f"device {d['id']}: pool_breaker {d['pool_breaker']!r} isn't the first position of a pool breaker")
 
 # Switch boxes. A box's id is its index and the number of its photo folder and page anchor.
 pdf = (ROOT / "assets/wiring-diagrams/Wiring Photos.pdf").read_bytes()

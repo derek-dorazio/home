@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- The pool subpanel shows its real layout, read from the owner's photos: 8 positions, with P1/2 one double breaker, and each breaker's rating. The old P1 to P6 and the guesses about what they feed didn't match the panel and are gone. The owner says P1 to P5 are pool equipment, shown as not tested; P6 to P8 are unknown. The pool pump, gas heater, Hayward control panel and landscape lighting outlet are listed as suspected on #36/38 (#12).
+- The pool subpanel shows its real layout, read from the owner's photos: 8 positions, with P1/2 one double breaker, and each breaker's rating. The old P1 to P6 and the guesses about what they feed didn't match the panel and are gone. The owner says P1 to P5 are pool equipment, shown as not tested; P6 is confirmed for the outlet on the pool control post that the landscape lights plug into; P7 and P8 are unknown. The pool pump, gas heater and Hayward control panel are listed as suspected on #36/38 (#12).
 - Breaker #4 is confirmed by the owner's test: all wall outlets, the ceiling light and the closet light in both Madison's and Hailey's bedrooms (#12).
 - Added the new outlet on the upstairs landing, left of Madison's door, confirmed on #4. It powers the Christmas lights on the railings.
 - Added the attic lights, confirmed on #6, and their single switch in the hallway, right of the kids bathroom door. The attic has no floor plan, so only the switch is drawn.

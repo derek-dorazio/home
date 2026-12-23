@@ -11,7 +11,12 @@ function certainty(data, item) {
   if (foundBy === "note") return { level: "untested", text: "Only a note mentions it, not tested" };
   if (foundBy === "label")
     return { level: "partial", text: "Found by the circuit's label; see its list for the tested loads" };
-  if (kind === "branch") return { level: "untested", text: `${item.load}. Fed by main ${name(feed.feeder)}` };
+  if (kind === "branch")
+    return {
+      level: item.pool.tentative ? "untested" : "confirmed",
+      text: `${item.pool.load}. Fed by main ${name(feed.feeder)}`,
+    };
+  if (item.pool) return { level: "confirmed", text: `${status}. Fed by main ${name(feed.breakers[0])}` };
   if (feed.labelOnly) return { level: "untested", text: "Panel label only, not tested" };
   if (feed.suspectedBreakers.length)
     return { level: "untested", text: `Suspected on ${feed.suspectedBreakers.map(name)}, not tested` };
@@ -41,8 +46,9 @@ function certainty(data, item) {
 }
 
 /** The breaker to show, worded as a mention when a tested circuit was only found by its label or a note. */
-function resultHeading(data, { feed, kind, branch, foundBy }) {
-  if (kind === "branch") return { level: "tentative", heading: `Pool subpanel ${branch}` };
+function resultHeading(data, { feed, kind, pool, foundBy }) {
+  if (pool)
+    return { level: kind === "branch" && pool.tentative ? "tentative" : "", heading: `Pool subpanel ${pool.id}` };
   if (!foundBy) return feedHeading(data, feed, { amps: true });
   const { heading } = feedHeading(data, { ...feed, labelOnly: true });
   return {

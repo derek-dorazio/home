@@ -162,7 +162,7 @@ function split(word, vocabulary) {
 
 /** How well one term matches: 0 for not at all. */
 function termScore(term, item, list) {
-  if (term.branch) return item.positions?.includes(Number(term.branch)) ? 4 : 0;
+  if (term.branch) return item.pool?.positions.includes(Number(term.branch)) ? 4 : 0;
   if (term.number)
     return item.numbers.includes(term.number) ? 4 : term.loose && list.includes(term.number) ? 1 : 0;
   const { word, alternatives } = term;
@@ -242,6 +242,7 @@ export function buildIndex(data) {
     });
     return item({
       kind: "device",
+      pool: data.pool_subpanel.branches.find((b) => b.positions[0] === d.pool_breaker),
       title: d.label,
       floor: d.floor,
       room: d.room,
@@ -297,12 +298,10 @@ export function buildIndex(data) {
     circuits.push(
       item({
         kind: "branch",
-        branch: b.id,
-        positions: b.positions,
+        pool: b,
         title: `Pool breaker ${b.id}`,
         place: "Pool subpanel",
         text: `pool subpanel ${b.feeds ?? ""}`,
-        load: b.load,
         feed: { ...deviceFeed(data, "", {}), feeder: String(pool.feeder[0]) },
         markers: [],
       }),

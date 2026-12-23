@@ -183,7 +183,7 @@ export function affectedBy(data, selected) {
         label: `Pool breaker ${b.id}`,
         breakers: [feeder],
         note: b.load,
-        tentative: true,
+        tentative: b.tentative,
       })),
     });
   }

@@ -60,8 +60,8 @@ export function renderPoolSubpanel({ pool_subpanel: pool }) {
         {
           rowspan: b.positions.length,
           "data-impact": pool.feeder[0],
-          "data-tentative": "true",
-          style: "background:#fff2cf",
+          "data-tentative": b.tentative && "true",
+          style: `background:${b.tentative ? "#fff2cf" : CATEGORY_COLORS.specialty + "20"}`,
         },
         h("b", null, b.id),
         ` ${branchRating(b)}`,

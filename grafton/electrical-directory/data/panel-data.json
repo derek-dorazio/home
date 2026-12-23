@@ -1777,13 +1777,14 @@
       "suspected_breaker": 36
     },
     {
-      "id": "pool-landscape-lighting-outlet",
+      "id": "pool-control-post-outlet",
       "floor": "Pool house",
       "room": "Outside",
       "type": "plug",
-      "label": "Pool landscape lighting outlet",
-      "breaker": null,
-      "suspected_breaker": 36
+      "label": "Pool control post outlet for landscape lights",
+      "breaker": 36,
+      "pool_breaker": 6,
+      "status": "Confirmed"
     }
   ],
   "switch_box_groups": [
