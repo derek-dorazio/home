@@ -57,6 +57,8 @@ const PHRASES = [
   [/\bhot ?tub\b/g, "spa"],
   [/\bmicrowave oven\b/g, "microwave"],
   [/\bdish washer\b/g, "dishwasher"],
+  [/\bsub[- ]panel\b/g, "subpanel"],
+  [/\bunder[- ]stairs?\b/g, "understair"], // the cubby, not the staircase
   [/\b1st\b/g, "first"],
   [/\b2nd\b/g, "second"],
 ];
@@ -89,11 +91,12 @@ const words = (text) => normalize(text).match(/[a-z0-9]+/g) || [];
 export function parseQuery(query, feeder = []) {
   let text = normalize(query)
     .replace(/\(\d+\)/g, " ") // a count in a name: "Sink recessed (2)"
-    .replace(/\b(breaker|circuit|branch)s?\s*(?=#?\s*p?\s*-?\s*\d)/g, "#")
-    .replace(/\bp\s*[-#]?\s*(\d+)\b/g, " branch$1 ");
+    .replace(/\b(breaker|circuit)s?\s*(?=#?\s*p?\s*[-.]?\s*\d)/g, "#")
+    // "p6", "P-06", "branch 6", "branch p6"
+    .replace(/\b(?:branch(?:es)?\s*[-#.]*\s*p?|p)\s*[-#.]*\s*0*(\d+)\b/g, " branch$1 ");
   // Beside "pool", a number is one of its branches unless it is the feeder's own.
   if (/\b(pool|subpanel)\b/.test(text))
-    text = text.replace(/#?\s*\b(\d+)\b/g, (all, n) => (feeder.includes(n) ? all : ` branch${n} `));
+    text = text.replace(/#?\s*\b(\d+)\b/g, (all, n) => (feeder.includes(n) ? all : ` branch${Number(n)} `));
   const all = text.match(/branch\d+|[a-z]+|#?\s*\d+/g) || [];
   const useful = all.filter((w) => !FILLER.has(w));
   return (useful.length ? useful : all).map((word) => {
@@ -110,6 +113,7 @@ function wordTerm(word) {
     (k) => k === word || k + "s" === word || (word.length > 2 && k.startsWith(word)),
   );
   return {
+    typed: word,
     word: word.length > 4 ? word.replace(/s$/, "") : word,
     alternatives: keys.flatMap((k) => SYNONYMS[k]),
   };
@@ -128,15 +132,31 @@ function mistakes(a, b) {
   return d[a.length][b.length];
 }
 
-/** The known word that a word matching nothing was probably meant to be, or null. */
+/**
+ * The known word that was probably meant by one that matches nothing, or null when that is doubtful: a real word
+ * must not turn into an answer about something else. Mistyping rarely changes the first two letters, and a short
+ * word is as likely to be another word as a mistake, unless two letters are just swapped.
+ */
 function corrected(word, vocabulary) {
-  const allowed = word.length > 7 ? 2 : word.length > 4 ? 1 : 0;
+  const allowed = word.length > 9 ? 2 : 1;
+  const letters = (w) => [...w].sort().join();
   const close = [...vocabulary]
-    .filter((v) => v.length > 3 && Math.abs(v.length - word.length) <= allowed)
+    .filter((v) => !word.startsWith(v)) // "tablet" isn't a mistyped "table"
+    .filter((v) => v.slice(0, 2) === word.slice(0, 2) && Math.abs(v.length - word.length) <= allowed)
+    .filter((v) => word.length > 5 || (word.length === 5 && letters(v) === letters(word)))
     .map((v) => [mistakes(word, v), v])
     .filter(([n]) => n <= allowed)
     .sort((a, b) => a[0] - b[0]);
-  return close[0]?.[1] ?? null;
+  if (!close.length || close[1]?.[0] === close[0][0]) return null;
+  return close[0][1];
+}
+
+/** "livingroom" -> ["living", "room"], when both halves are known words. */
+function split(word, vocabulary) {
+  for (let i = 3; i <= word.length - 3; i++)
+    if (vocabulary.has(word.slice(0, i)) && vocabulary.has(word.slice(i)))
+      return [word.slice(0, i), word.slice(i)];
+  return null;
 }
 
 /** How well one term matches: 0 for not at all. */
@@ -351,30 +371,38 @@ export function buildIndex(data) {
   return { devices, boxes, circuits, vocabulary, feeder: pool.feeder.map(String) };
 }
 
-/** Best first. Of two equally good matches, the one with an unknown breaker leads. */
-const best = (list) =>
-  list
-    .filter((r) => r.score)
-    .sort((a, b) => b.score - a.score || a.feed.breakers.length - b.feed.breakers.length);
+/** Best first. `tie` orders equally good matches. */
+const best = (list, tie = () => 0) =>
+  list.filter((r) => r.score).sort((a, b) => b.score - a.score || tie(a, b));
+/** An unknown breaker leads, so that a known one doesn't answer for it. */
+const unknownFirst = (a, b) => a.feed.breakers.length - b.feed.breakers.length;
+/** The main panel before its subpanel: #36/38 is the feeder, P1 to P6 are only fed by it. */
+const mainFirst = (a, b) => (a.kind === "branch") - (b.kind === "branch");
 
 /**
  * Results by group, best first, or null for an empty query. Switch boxes carry the switches that matched, or all
- * when the box itself did. `corrected` lists the spellings that were used instead of what was typed.
+ * when the box itself did. `corrected` lists { typed, used } for words that
+ * match nothing and were replaced by a similar known word.
  */
 export function search(index, query) {
   let terms = parseQuery(query, index.feeder);
   if (!terms.length) return null;
   const known = [...index.vocabulary];
   const fixes = [];
-  terms = terms.map((t) => {
-    if (!t.word || termScore(t, { numbers: [] }, known)) return t;
-    const fix = corrected(t.word, index.vocabulary);
-    if (!fix) return t;
-    fixes.push(fix);
-    return wordTerm(fix);
+  terms = terms.flatMap((t) => {
+    if (!t.word || termScore(t, { numbers: [] }, known)) return [t];
+    const halves = split(t.typed, index.vocabulary);
+    if (halves) return halves.filter((w) => !FILLER.has(w)).map(wordTerm);
+    const used = corrected(t.typed, index.vocabulary);
+    if (!used) return [t];
+    fixes.push({ typed: t.typed, used });
+    return [wordTerm(used)];
   });
   const numbers = terms.every((t) => t.number || t.branch);
-  const devices = best(index.devices.map((x) => ({ ...x, score: score(terms, x) })));
+  const devices = best(
+    index.devices.map((x) => ({ ...x, score: score(terms, x) })),
+    unknownFirst,
+  );
   const boxes = best(
     index.boxes.map((x) => {
       const whole = score(terms, x);
@@ -384,6 +412,7 @@ export function search(index, query) {
       const partial = switches.length ? Math.max(...switches.map((s) => score(terms, x, s.description))) : 0;
       return { ...x, score: Math.max(whole, partial), switches: switches.length ? switches : x.switches };
     }),
+    unknownFirst,
   );
   // A tested circuit found by its label or a note says so: neither proves that a device is on it.
   const circuits = best(
@@ -392,6 +421,7 @@ export function search(index, query) {
       foundBy: x.tested && !numbers ? "label" : null,
       score: x.numberOnly && !numbers ? 0 : score(terms, x),
     })),
+    mainFirst,
   );
   if (!devices.length && !boxes.length && !circuits.length)
     circuits.push(

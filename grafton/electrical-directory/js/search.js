@@ -38,13 +38,18 @@ export function initSearch(data, index, openOnPlan) {
     results.hidden = !found;
     if (!found) {
       status.textContent = "";
+      status.classList.remove("corrected");
       return;
     }
     const { devices, boxes, circuits } = found;
     const count = devices.length + boxes.length + circuits.length;
-    const instead = found.corrected.length ? ` for “${found.corrected.join(" ")}”` : "";
+    const list = (words) => words.map((w) => `“${w}”`).join(" or ");
+    const instead = found.corrected.length
+      ? `Nothing matches ${list(found.corrected.map((c) => c.typed))}. Showing results for ${list(found.corrected.map((c) => c.used))} instead: `
+      : "";
+    status.classList.toggle("corrected", count > 0 && instead !== "");
     status.textContent = count
-      ? `${count} result${count === 1 ? "" : "s"}${instead}`
+      ? `${instead}${count} result${count === 1 ? "" : "s"}`
       : `Nothing matches “${input.value.trim()}”. Try fewer or simpler words, a room, or a breaker number such as #14. A device that isn't found may not be mapped yet, so test before you rely on a breaker.`;
     const groups = [group("Devices", devices), group("Switch boxes", boxes)];
     const panel = group("Main panel and pool subpanel", circuits);

@@ -25,6 +25,14 @@
   font-size: 13px;
   color: #536477;
 }
+#search-status.corrected {
+  padding: 8px 10px;
+  background: #fdf0cd;
+  border-left: 4px solid #d97706;
+  color: #7a4a06;
+  font-size: 15px;
+  font-weight: 650;
+}
 #search-results h3 {
   margin: 14px 0 4px;
   font-size: 15px;
