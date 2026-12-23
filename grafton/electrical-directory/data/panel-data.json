@@ -284,7 +284,7 @@
       ],
       "amps": 15,
       "amps_verified": false,
-      "label": "Basement bar / rooms / lounge",
+      "label": "Basement rooms / bar / laundry / garage fridge",
       "original_label": "Basement refrigerator / lights",
       "category": "mixed"
     },
@@ -1496,7 +1496,8 @@
       "room": "Garage",
       "type": "plug",
       "label": "Rear garage outlet behind laundry counter",
-      "breaker": null
+      "breaker": 34,
+      "status": "Confirmed"
     },
     {
       "id": "garage-outlet-midway-along-living-room-wall",
@@ -1516,7 +1517,8 @@
       "room": "Garage",
       "type": "appliance",
       "label": "Garage refrigerator",
-      "breaker": null
+      "breaker": 34,
+      "status": "Confirmed"
     },
     {
       "id": "laundry-countertop-outlet-near-deck",
@@ -1524,7 +1526,8 @@
       "room": "Laundry",
       "type": "plug",
       "label": "Laundry countertop outlet near deck",
-      "breaker": null
+      "breaker": 34,
+      "status": "Confirmed"
     },
     {
       "id": "exterior-outlet-beside-slider",
