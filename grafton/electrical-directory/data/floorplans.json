@@ -1689,6 +1689,7 @@
         "x": 52,
         "y": 400,
         "breaker": null,
+        "suspected_breaker": 4,
         "status": "Wall coverage · Location approximate"
       },
       {
@@ -1698,6 +1699,7 @@
         "x": 317,
         "y": 409,
         "breaker": null,
+        "suspected_breaker": 4,
         "status": "Wall coverage · Location approximate"
       },
       {
@@ -1835,6 +1837,7 @@
         "x": 125,
         "y": 441,
         "breaker": null,
+        "suspected_breaker": 4,
         "status": "Wall coverage · Location approximate"
       },
       {
@@ -1844,6 +1847,7 @@
         "x": 198,
         "y": 413,
         "breaker": null,
+        "suspected_breaker": 4,
         "status": "Wall coverage · Location approximate"
       },
       {
@@ -1853,6 +1857,7 @@
         "x": 362,
         "y": 441,
         "breaker": null,
+        "suspected_breaker": 4,
         "status": "Wall coverage · Location approximate"
       },
       {
@@ -1862,6 +1867,7 @@
         "x": 407,
         "y": 411,
         "breaker": null,
+        "suspected_breaker": 4,
         "status": "Wall coverage · Location approximate"
       },
       {

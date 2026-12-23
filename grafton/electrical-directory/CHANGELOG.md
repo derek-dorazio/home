@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Selecting #4 lists the Madison and Hailey wall outlets as "Suspected, not tested" and highlights them as tentative (dashed) on the plan. Their breaker is still unknown (#23).
+- The "Basement · #N on plan" buttons on circuit cards select the breaker and scroll to the plan again (#27).
+- Selecting #12 also highlights the master bedroom camera control on the floor plan, as tentative (#28).
 - Floor plans: selecting a device shows its breaker first and large, with the circuit's rating and how well it was tested, or a clear "Breaker unknown". "Show everything on #N" opens the breaker impact panel. A fan and light with different feeds show each one (#4).
 - Selecting #36/38 highlights the pool house markers, device list and switches as tentative (dashed). Their breaker is still unknown (#22).
 - Breaker impact panel: floor plan devices known only from the panel label (the washer on #21) appear in a separate "Label only, not tested" section. Selecting #36/38 also lists the pool house switch boxes, branch unknown, and its branches are called "Subpanel branch" instead of "Appliance" (#18).

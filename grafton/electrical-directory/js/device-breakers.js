@@ -48,6 +48,9 @@ function feedBlock(data, feed, part) {
     if (feed.loadBreakers.length) {
       notes = ["This switch's own feed is unverified. The load it controls is on the circuit below."];
       rows = circuits(feed.loadBreakers).map((c) => circuitRow(c, { amps: true }));
+    } else if (feed.suspectedBreakers.length) {
+      notes = ["Suspected to be on the circuit below. Not confirmed by a test."];
+      rows = circuits(feed.suspectedBreakers).map((c) => circuitRow(c, { amps: true }));
     } else if (feed.feeder) {
       notes = ["Fed through the pool subpanel, branch unknown. The main feeder upstream is below."];
       rows = circuits([feed.feeder]).map((c) => circuitRow(c, { amps: true }));
