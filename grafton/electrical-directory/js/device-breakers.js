@@ -28,6 +28,11 @@ export function feedHeading(data, feed, { amps } = {}) {
   const rated = (c) => `${numbers(c)} · ${ampsText(c)}`;
   if (feed.labelOnly)
     return { level: "tentative", heading: `Panel label says ${mapped.map(rated).join(", ")}` };
+  if (feed.poolBreakers.length)
+    return {
+      level: "",
+      heading: `Pool breaker ${feed.poolBreakers.join(" + ")}, fed by ${mapped.map(rated).join(", ")}`,
+    };
   if (mapped.length === 1) return { level: "", heading: `Breaker ${rated(mapped[0])}` };
   if (mapped.length)
     return {
@@ -66,6 +71,8 @@ function feedBlock(data, feed, part) {
       rows = circuits([feed.feeder]).map((c) => circuitRow(c, { amps: true }));
     }
   }
+  if (feed.poolBreakers.length > 1)
+    notes.push("More than one pool breaker: turning off only one can leave part of this live.");
   if (feed.feedUnverified) notes.push("Mapped with this circuit; this device was not tested individually.");
   if (feed.controlUnverified) notes.push("The wall switch for this load has an unverified feed.");
   if (feed.unknownSwitches.length)

@@ -93,6 +93,7 @@ function card(circuit, data) {
         link("pool subpanel", "pool"),
         ". Individual branch loads not fully verified.",
       ),
+      circuit.warning && h("p", { class: "warn" }, "⚠ ", circuit.warning),
     );
   const certainty = circuitCertainty(circuit);
   return h(

@@ -55,6 +55,7 @@ export function initFloorPlans(data, index) {
   });
   const byKeyboard = (e) => e.detail === 0 && e.isTrusted;
   const num = (m) => breakerNumbers(m.breaker);
+  const poolPart = (m) => (m.pool_breakers.length ? m.pool_breakers.join("/") + " on " : "");
   const suspicion = (m) => (m.suspected_breaker ? `, #${m.suspected_breaker} suspected` : "");
   function ids(m, f = floor) {
     return [...new Set(parts(m, f).flatMap(singleIds))];
@@ -171,6 +172,7 @@ export function initFloorPlans(data, index) {
     }
     panel.append(
       deviceBreakers(data, f, parts(m, f)),
+      ...parts(m, f).flatMap((p) => (p.warning ? [h("p", { class: "warn" }, "⚠ ", p.warning)] : [])),
       el("p", m.status || "Position on the plan is approximate."),
     );
     for (const part of parts(m, f)) {
@@ -663,11 +665,11 @@ export function initFloorPlans(data, index) {
         "aria-label":
           m.label +
           ", " +
-          (num(m).length ? "breaker " + num(m).join(", ") : "unknown breaker" + suspicion(m)),
+          (num(m).length ? "breaker " + poolPart(m) + num(m).join(", ") : "unknown breaker" + suspicion(m)),
         "data-marker": m.id,
       });
       let t = svg("title");
-      t.textContent = m.label + " — " + (num(m).length ? "#" + num(m).join("/#") : "?" + suspicion(m));
+      t.textContent = m.label + " — " + (num(m).length ? poolPart(m) + "#" + num(m).join("/#") : "?" + suspicion(m));
       g.append(
         t,
         svg("circle", {
@@ -752,7 +754,7 @@ export function initFloorPlans(data, index) {
       row.dataset.marker = m.id;
       row.append(
         el("span", m.label),
-        el("span", num(m).length ? "#" + num(m).join("/#") : "?" + suspicion(m)),
+        el("span", num(m).length ? poolPart(m) + "#" + num(m).join("/#") : "?" + suspicion(m)),
       );
       let b = el("button", "Locate");
       b.onclick = (e) => {

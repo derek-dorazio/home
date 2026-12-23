@@ -92,6 +92,7 @@ export function parseQuery(query, feeder = []) {
   let text = normalize(query)
     .replace(/\(\d+\)/g, " ") // a count in a name: "Sink recessed (2)"
     .replace(/\b(breaker|circuit)s?\s*(?=#?\s*p?\s*[-.]?\s*\d)/g, "#")
+    .replace(/\bp\s*(\d)\s*\/\s*p?(\d)\b/g, " branch$1 branch$2 ") // a double breaker: "P1/2"
     // "p6", "P-06", "branch 6", "branch p6"
     .replace(/\b(?:branch(?:es)?\s*[-#.]*\s*p?|p)\s*[-#.]*\s*0*(\d+)\b/g, " branch$1 ");
   // Beside "pool", a number is one of its branches unless it is the feeder's own.
@@ -161,7 +162,7 @@ function split(word, vocabulary) {
 
 /** How well one term matches: 0 for not at all. */
 function termScore(term, item, list) {
-  if (term.branch) return item.branch === "P" + term.branch ? 4 : 0;
+  if (term.branch) return item.pool?.positions.includes(Number(term.branch)) ? 4 : 0;
   if (term.number)
     return item.numbers.includes(term.number) ? 4 : term.loose && list.includes(term.number) ? 1 : 0;
   const { word, alternatives } = term;
@@ -234,13 +235,17 @@ export function buildIndex(data) {
 
   const devices = data.devices.map((d) => {
     const drawn = markers.filter(({ floor, m }) => floor === d.floor && m.device === d.id);
+    const pool = data.pool_subpanel.branches.find((b) => b.positions[0] === d.pool_breaker);
     const feed = deviceFeed(data, d.floor, {
+      pool_breakers: pool && [pool.id],
       breaker: d.breaker,
       suspected_breaker: d.suspected_breaker,
       feed_unverified: d.breaker != null && !isConfirmed(d.status),
     });
     return item({
       kind: "device",
+      pool,
+      warning: d.warning,
       title: d.label,
       floor: d.floor,
       room: d.room,
@@ -262,6 +267,7 @@ export function buildIndex(data) {
     const drawn = markers.filter(({ floor, m }) => floor === box.floor && m.kind === "switch" && m.box === i);
     return item({
       kind: "box",
+      warning: box.warning,
       title: box.location,
       floor: box.floor,
       place: `Switch box · ${box.floor}`,
@@ -270,6 +276,7 @@ export function buildIndex(data) {
       switches: box.functions.map((f) => ({
         description: f.description,
         breakers: breakerNumbers(f.breaker),
+        poolBreakers: f.pool_breakers,
         tentative: tentativeBreakers(data, box.floor, f),
       })),
       markers: spots(drawn),
@@ -296,11 +303,10 @@ export function buildIndex(data) {
     circuits.push(
       item({
         kind: "branch",
-        branch: b.id,
-        title: `${b.id} ${b.function}`,
+        pool: b,
+        title: `Pool breaker ${b.id}`,
         place: "Pool subpanel",
-        text: `pool subpanel ${b.status}`,
-        status: b.status,
+        text: `pool subpanel ${b.feeds ?? ""}`,
         feed: { ...deviceFeed(data, "", {}), feeder: String(pool.feeder[0]) },
         markers: [],
       }),
@@ -318,7 +324,7 @@ const best = (list, tie = () => 0) =>
   list.filter((r) => r.score).sort((a, b) => b.score - a.score || tie(a, b));
 /** An unknown breaker leads, so that a known one doesn't answer for it. */
 const unknownFirst = (a, b) => a.feed.breakers.length - b.feed.breakers.length;
-/** The main panel before its subpanel: #36/38 is the feeder, P1 to P6 are only fed by it. */
+/** The main panel before its subpanel: #36/38 is the feeder, P1 to P8 are only fed by it. */
 const mainFirst = (a, b) => (a.kind === "branch") - (b.kind === "branch");
 
 /**

@@ -45,26 +45,33 @@ export function renderPanel({ circuits }) {
   q("panel-grid").replaceChildren(h("tbody", null, rows));
 }
 
+/** Rating and type for display, such as "20A GFCI". */
+const branchRating = (b) => [`${b.amps}A`, b.breaker_type].filter(Boolean).join(" ");
+
+/** Laid out like the real panel: the lower half of the numbers on the left, the rest on the right. */
 export function renderPoolSubpanel({ pool_subpanel: pool }) {
-  const cells = pool.branches.map((b) =>
-    h(
-      "td",
-      {
-        "data-impact": pool.feeder[0],
-        "data-tentative": "true",
-        style: `background:${/^owner identified/i.test(b.status) ? "#eee6f5" : "#fff2cf"}`,
-      },
-      h("b", null, b.id),
-      ` ${b.function}${b.amps ? ` (${b.amps}A)` : ""}`,
-      h("br"),
-      h("small", null, b.status),
-    ),
-  );
+  const last = Math.max(...pool.branches.flatMap((b) => b.positions));
+  const cell = (position) => {
+    const b = pool.branches.find((x) => x.positions[0] === position);
+    return (
+      b &&
+      h(
+        "td",
+        {
+          rowspan: b.positions.length,
+          "data-impact": pool.feeder[0],
+          "data-tentative": b.tentative && "true",
+          style: `background:${b.tentative ? "#fff2cf" : CATEGORY_COLORS.specialty + "20"}`,
+        },
+        h("b", null, b.id),
+        ` ${branchRating(b)}`,
+        h("br"),
+        h("small", null, b.load),
+      )
+    );
+  };
   const rows = [];
-  for (let i = 0; i < cells.length; i += 2) rows.push(h("tr", null, cells.slice(i, i + 2)));
-  const unknownAmps = pool.branches.some((b) => !b.amps);
-  q("pool-feeder").textContent =
-    `Fed by main #${pool.feeder.join("/")} (${pool.amps}A).` +
-    (unknownAmps ? " Branch amperages unknown." : "");
+  for (let n = 1; n <= last / 2; n++) rows.push(h("tr", null, cell(n), cell(n + last / 2)));
+  q("pool-feeder").textContent = `Fed by main #${pool.feeder.join("/")} (${pool.amps}A).`;
   q("pool-branches").replaceChildren(h("tbody", null, rows));
 }

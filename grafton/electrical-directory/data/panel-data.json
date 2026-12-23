@@ -294,7 +294,8 @@
       ],
       "amps": 60,
       "label": "Pool",
-      "category": "specialty"
+      "category": "specialty",
+      "warning": "The whole pool house runs through two GFI switches, left of its refrigerator on the wall between the kitchen and the storage room. Check them too if something there has no power."
     },
     {
       "positions": [
@@ -1691,7 +1692,9 @@
       "room": "Storage room",
       "type": "switch",
       "label": "Pool house storage room ceiling light",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
     },
     {
       "id": "pool-house-storage-room-exterior-door-light",
@@ -1699,7 +1702,12 @@
       "room": "Storage room",
       "type": "switch",
       "label": "Pool house storage room exterior door light",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed",
+      "also_called": [
+        "Exterior sconce"
+      ]
     },
     {
       "id": "pool-house-rear-spotlight",
@@ -1707,7 +1715,9 @@
       "room": "Storage room",
       "type": "switch",
       "label": "Pool house rear spotlight",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
     },
     {
       "id": "pool-house-kitchen-ceiling-light",
@@ -1715,7 +1725,9 @@
       "room": "Kitchen",
       "type": "switch",
       "label": "Pool house kitchen ceiling light",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
     },
     {
       "id": "pool-house-kitchen-exterior-door-light",
@@ -1723,15 +1735,25 @@
       "room": "Kitchen",
       "type": "switch",
       "label": "Pool house kitchen exterior door light",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed",
+      "also_called": [
+        "Exterior sconce"
+      ]
     },
     {
       "id": "pool-house-exterior-recessed-light-over-bar-stools",
       "floor": "Pool house",
       "room": "Kitchen",
       "type": "switch",
-      "label": "Pool house exterior recessed light over bar stools",
-      "breaker": null
+      "label": "Pool house two exterior recessed lights over bar",
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed",
+      "also_called": [
+        "Recessed lights over the bar stools"
+      ]
     },
     {
       "id": "pool-house-switched-globe-lights-outlet",
@@ -1739,7 +1761,9 @@
       "room": "Kitchen",
       "type": "plug",
       "label": "Pool house switched globe lights outlet",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
     },
     {
       "id": "pool-house-grill-slab-exterior-light",
@@ -1747,7 +1771,144 @@
       "room": "Kitchen",
       "type": "switch",
       "label": "Pool house grill slab exterior light",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed",
+      "also_called": [
+        "Rear wall sconce for the grilling area"
+      ]
+    },
+    {
+      "id": "pool-house-bar-outlets-by-4-gang",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Pool house bar outlets left of the 4-gang switch",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-bar-outlet-by-sink",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Pool house bar outlet by the sink",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed",
+      "in_box": 48
+    },
+    {
+      "id": "pool-house-tv-outlets",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Pool house TV outlets",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-toaster-microwave-outlets",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Pool house toaster and microwave outlets",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-counter-outlet-left-of-tv",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Pool house counter outlet left of the TV",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-counter-outlet-right-of-tv",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Pool house counter outlet right of the TV",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-gfi-switches",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "appliance",
+      "label": "Pool house GFI switches (2)",
+      "breaker": null,
+      "also_called": [
+        "GFCI reset for the whole pool house"
+      ]
+    },
+    {
+      "id": "pool-house-fridge",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "appliance",
+      "label": "Pool house refrigerator",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-mini-fridge",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "appliance",
+      "label": "Pool house mini fridge under the bar",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-pump",
+      "floor": "Pool house",
+      "room": "Outside",
+      "type": "appliance",
+      "label": "Pool pump",
+      "breaker": null,
+      "suspected_breaker": 36
+    },
+    {
+      "id": "pool-gas-heater",
+      "floor": "Pool house",
+      "room": "Outside",
+      "type": "appliance",
+      "label": "Pool gas heater",
+      "breaker": null,
+      "suspected_breaker": 36
+    },
+    {
+      "id": "pool-control-panel",
+      "floor": "Pool house",
+      "room": "Outside",
+      "type": "appliance",
+      "label": "Hayward pool control panel",
+      "breaker": null,
+      "suspected_breaker": 36
+    },
+    {
+      "id": "pool-control-post-outlet",
+      "floor": "Pool house",
+      "room": "Outside",
+      "type": "plug",
+      "label": "Pool control post outlet for landscape lights",
+      "breaker": 36,
+      "pool_breaker": 6,
+      "status": "Confirmed",
+      "also_called": [
+        "Pool landscape lighting outlet"
+      ]
     }
   ],
   "switch_box_groups": [
@@ -2842,13 +3003,7 @@
       "functions": [
         {
           "controls": [
-            "pool-house-kitchen-ceiling-light"
-          ],
-          "control": "Wired switch"
-        },
-        {
-          "controls": [
-            "pool-house-kitchen-exterior-door-light"
+            "pool-house-switched-globe-lights-outlet"
           ],
           "control": "Wired switch"
         },
@@ -2860,9 +3015,16 @@
         },
         {
           "controls": [
-            "pool-house-switched-globe-lights-outlet"
+            "pool-house-kitchen-exterior-door-light"
           ],
           "control": "Wired switch"
+        },
+        {
+          "controls": [
+            "pool-house-kitchen-ceiling-light"
+          ],
+          "control": "Manual Decora dimmer",
+          "unconfirmed": "type"
         }
       ]
     },
@@ -2871,6 +3033,7 @@
       "floor": "Pool house",
       "location": "Kitchen opposite end",
       "gangs": 1,
+      "where": "By the sink, at the opposite end of the bar from the 4-gang box, facing the back of the pool house. In a two-gang box, left of an outlet.",
       "order_verified": true,
       "functions": [
         {
@@ -2973,40 +3136,56 @@
     "amps": 60,
     "branches": [
       {
-        "id": "P1",
-        "function": "Pool equipment",
-        "status": "Owner identified group; individual equipment unknown",
-        "amps": null
+        "positions": [
+          1,
+          2
+        ],
+        "amps": 20,
+        "breaker_type": "GFCI",
+        "feeds": "Pool equipment"
       },
       {
-        "id": "P2",
-        "function": "Unknown",
-        "status": "Landscape lighting outlet possible, not tested",
-        "amps": null
+        "positions": [
+          3
+        ],
+        "amps": 20,
+        "breaker_type": "GFCI",
+        "feeds": "Pool equipment"
       },
       {
-        "id": "P3",
-        "function": "Pool equipment",
-        "status": "Owner identified group; individual equipment unknown",
-        "amps": null
+        "positions": [
+          4
+        ],
+        "amps": 20,
+        "breaker_type": "GFCI",
+        "feeds": "Pool equipment"
       },
       {
-        "id": "P4",
-        "function": "Pool house",
-        "status": "Tentative",
-        "amps": null
+        "positions": [
+          5
+        ],
+        "amps": 20,
+        "feeds": "Pool equipment"
       },
       {
-        "id": "P5",
-        "function": "Pool equipment",
-        "status": "Owner identified group; individual equipment unknown",
-        "amps": null
+        "positions": [
+          6
+        ],
+        "amps": 20
       },
       {
-        "id": "P6",
-        "function": "Pool house",
-        "status": "Tentative",
-        "amps": null
+        "positions": [
+          7
+        ],
+        "amps": 20,
+        "feeds": "Pool house outlets and refrigerators"
+      },
+      {
+        "positions": [
+          8
+        ],
+        "amps": 15,
+        "feeds": "Pool house lights"
       }
     ]
   }

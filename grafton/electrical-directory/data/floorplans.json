@@ -2607,9 +2607,58 @@
         "device": "pool-house-grill-slab-exterior-light",
         "x": 338,
         "y": 318
+      },
+      {
+        "id": "pool-house-11",
+        "kind": "plug",
+        "device": "pool-house-bar-outlets-by-4-gang",
+        "x": 108,
+        "y": 176
+      },
+      {
+        "id": "pool-house-12",
+        "kind": "plug",
+        "device": "pool-house-bar-outlet-by-sink",
+        "x": 333,
+        "y": 300
+      },
+      {
+        "id": "pool-house-13",
+        "kind": "plug",
+        "device": "pool-house-tv-outlets",
+        "x": 330,
+        "y": 200
+      },
+      {
+        "id": "pool-house-14",
+        "kind": "plug",
+        "device": "pool-house-toaster-microwave-outlets",
+        "x": 330,
+        "y": 136
+      },
+      {
+        "id": "pool-house-15",
+        "kind": "appliance",
+        "device": "pool-house-gfi-switches",
+        "x": 330,
+        "y": 258
+      },
+      {
+        "id": "pool-house-16",
+        "kind": "plug",
+        "device": "pool-house-counter-outlet-right-of-tv",
+        "x": 330,
+        "y": 229
+      },
+      {
+        "id": "pool-house-17",
+        "kind": "plug",
+        "device": "pool-house-counter-outlet-left-of-tv",
+        "x": 330,
+        "y": 168
       }
     ],
-    "note": "Room relationship and all device positions provisional; branch assignments unverified.",
+    "note": "Room relationship and all device positions provisional.",
     "view_rooms": {
       "Pool house kitchen": [
         "Kitchen",

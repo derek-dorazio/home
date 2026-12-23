@@ -15,9 +15,11 @@ export function numberText(data, floor, parts) {
   const list = (key) => [...new Set(feeds.flatMap((f) => f[key]))].sort((a, b) => a - b).join("/");
   const known = list("breakers");
   if (!known) return list("suspectedBreakers") + "?";
+  // The nearest breaker, which is the one to flip: "P8", not the "36" that feeds it
+  const near = [...new Set(feeds.flatMap((f) => f.poolBreakers))].join("/") || known;
   const untested = feeds.some((f) => f.labelOnly || f.feedUnverified);
   const partUnknown = feeds.some((f) => !f.breakers.length || f.unknownSwitches.length);
-  return known + (untested ? "?" : "") + (partUnknown ? "/?" : "");
+  return near + (untested ? "?" : "") + (partUnknown ? "/?" : "");
 }
 
 /** Text size in plan units, so that it stays about as large on screen at every zoom. `scale` is px per unit. */

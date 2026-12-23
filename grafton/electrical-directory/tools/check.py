@@ -55,7 +55,7 @@ mains = [c["positions"][0] for c in circuits]
 STATUSES = ["Confirmed", "Confirmed by panel label, not tested", "Mapped circuit; individual outlet not retested"]
 for d in devices:
     where = f"device {d['id']}"
-    fields(d, where, ["id", "floor", "room", "type", "label", "breaker"], ["status", "suspected_breaker", "also_called"])
+    fields(d, where, ["id", "floor", "room", "type", "label", "breaker"], ["status", "suspected_breaker", "also_called", "pool_breaker", "in_box"])
     if d["floor"] not in FLOORS:
         fail(f"{where}: unknown floor {d['floor']!r}")
     if d["type"] not in ("switch", "plug", "appliance"):
@@ -87,11 +87,22 @@ for d in devices:
 pool = panel["pool_subpanel"]
 if pool["feeder"] not in [c["positions"] for c in circuits if c["label"] == "Pool"]:
     fail(f"pool_subpanel: feeder {pool['feeder']} isn't the Pool circuit")
-unique([b["id"] for b in pool["branches"]], "pool branches")
+for b in pool["branches"]:
+    fields(b, f"pool breaker P{b['positions'][0]}", ["positions", "amps"], ["breaker_type", "feeds"])
+unique([p for b in pool["branches"] for p in b["positions"]], "pool breaker positions")
+for d in devices:
+    if "pool_breaker" in d:
+        if d["breaker"] != pool["feeder"][0]:
+            fail(f"device {d['id']}: something on a pool breaker is on main breaker {pool['feeder'][0]}")
+        if d["pool_breaker"] not in [b["positions"][0] for b in pool["branches"]]:
+            fail(f"device {d['id']}: pool_breaker {d['pool_breaker']!r} isn't the first position of a pool breaker")
 
 # Switch boxes. A box's id is its index and the number of its photo folder and page anchor.
 pdf = (ROOT / "assets/wiring-diagrams/Wiring Photos.pdf").read_bytes()
 pdf_pages = len(re.findall(rb"/Type\s*/Page\b", pdf))
+for d in devices:
+    if "in_box" in d and (d["in_box"] not in range(len(boxes)) or boxes[d["in_box"]]["floor"] != d["floor"]):
+        fail(f"device {d['id']}: in_box {d['in_box']!r} isn't a switch box on its floor")
 for i, b in enumerate(boxes):
     where = f"switch box {i} ({b['location']})"
     fields(b, where, ["id", "floor", "location", "gangs", "order_verified", "functions"],

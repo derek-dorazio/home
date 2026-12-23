@@ -11,7 +11,11 @@ function certainty(data, item) {
   if (foundBy === "note") return { level: "untested", text: "Only a note mentions it, not tested" };
   if (foundBy === "label")
     return { level: "partial", text: "Found by the circuit's label; see its list for the tested loads" };
-  if (kind === "branch") return { level: "untested", text: `${status}. Fed by main ${name(feed.feeder)}` };
+  if (kind === "branch")
+    return {
+      level: item.pool.tentative ? "untested" : "confirmed",
+      text: `${item.pool.load}. Fed by main ${name(feed.feeder)}`,
+    };
   if (feed.labelOnly) return { level: "untested", text: "Panel label only, not tested" };
   if (feed.suspectedBreakers.length)
     return { level: "untested", text: `Suspected on ${feed.suspectedBreakers.map(name)}, not tested` };
@@ -41,8 +45,9 @@ function certainty(data, item) {
 }
 
 /** The breaker to show, worded as a mention when a tested circuit was only found by its label or a note. */
-function resultHeading(data, { feed, kind, branch, foundBy }) {
-  if (kind === "branch") return { level: "tentative", heading: `Pool subpanel ${branch}` };
+function resultHeading(data, { feed, kind, pool, foundBy }) {
+  if (kind === "branch")
+    return { level: pool.tentative ? "tentative" : "", heading: `Pool breaker ${pool.id}` };
   if (!foundBy) return feedHeading(data, feed, { amps: true });
   const { heading } = feedHeading(data, { ...feed, labelOnly: true });
   return {
@@ -57,7 +62,7 @@ export function resultItem(data, item, open) {
   const { heading, level } = resultHeading(data, item);
   const sure = certainty(data, item);
   const breakers = [...feed.breakers, ...feed.loadBreakers, ...feed.suspectedBreakers];
-  if (feed.feeder) breakers.push(feed.feeder);
+  if (feed.feeder && !breakers.includes(feed.feeder)) breakers.push(feed.feeder);
   const text = [
     h("span", { class: "search-title" }, item.title),
     h("span", { class: "search-place" }, item.place),
@@ -72,7 +77,7 @@ export function resultItem(data, item, open) {
     const missing = item.kind === "device" && h("small", null, "Not on the floor plan");
     main = h("div", { class: "search-open", tabindex: -1 }, [...text, missing]);
   }
-  const warnings = [];
+  const warnings = item.warning ? [item.warning] : [];
   const list = (numbers) => numbers.map((n) => "#" + n).join(" + ");
   for (const p of item.parts)
     warnings.push(
@@ -80,7 +85,7 @@ export function resultItem(data, item, open) {
     );
   if (item.kind === "box") {
     // The same cases that the device details and the impact panel warn about.
-    if (feed.breakers.length > 1)
+    if (feed.breakers.length > 1 || feed.poolBreakers.length > 1)
       warnings.push("More than one breaker: turning off only one can leave part of this box live.");
     else if (feed.unknownSwitches.length)
       warnings.push(
@@ -89,8 +94,8 @@ export function resultItem(data, item, open) {
     else if (feed.loadBreakers.length)
       warnings.push("The breaker feeding this switch is unknown, so it may stay live.");
   }
-  const switchLine = (s) =>
-    `${s.description} (${s.breakers.length ? s.breakers.map((n) => "#" + n).join(" + ") : "breaker unknown"})`;
+  const switchBreakers = (s) => (s.poolBreakers.length ? s.poolBreakers : s.breakers.map((n) => "#" + n));
+  const switchLine = (s) => `${s.description} (${switchBreakers(s).join(" + ") || "breaker unknown"})`;
   return h(
     "li",
     null,
