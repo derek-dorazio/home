@@ -10,7 +10,7 @@
       "label": "Master outlets / hallway / closets",
       "original_label": "Master bedroom + smokes",
       "category": "mixed",
-      "warning": "The panel label also names the smoke detectors. Only the one in the master bedroom has been tested."
+      "warning": "Switching this off cuts AC power to all the smoke detectors, not only the one in the master bedroom."
     },
     {
       "positions": [
