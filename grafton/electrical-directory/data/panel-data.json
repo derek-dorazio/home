@@ -1402,7 +1402,7 @@
     "Hailey bathroom outlets, if separate from the kids shared bathroom outlets on #20",
     "Under-stair wall outlet near living room if separate from four tested outlets",
     "HVAC, boiler and likely Jacuzzi #18: known from the panel label only; testing deferred",
-    "Pool subpanel ratings and individual branch assignments; P4/P6 pool house suspected; landscape lighting may be P2, but an earlier note said the 4th or 5th breaker",
+    "Pool subpanel ratings and individual branch assignments; P4/P6 pool house suspected; P2 unknown; landscape lighting outlet not found yet (perhaps P2; an earlier note said the 4th or 5th breaker)",
     "Garage entry outer switch order; deck companion; Pico order/programming; Hailey bathroom box",
     "Master fan motor; smoke detectors; Madison and Hailey bedrooms and closets (#4 suspected); kids bathroom lights and fan; hall closet",
     "Confirm master hallway walk-in box orientation and replacement completion; front door replacement completion"
@@ -2546,8 +2546,8 @@
       },
       {
         "id": "P2",
-        "function": "Landscape lighting outlet",
-        "status": "Tentative",
+        "function": "Unknown",
+        "status": "Landscape lighting possible, not tested",
         "amps": null
       },
       {
