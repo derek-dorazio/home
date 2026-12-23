@@ -103,6 +103,7 @@ function card(box, id, data) {
       box.functions.map((f, i) => slot(box, f, id, i, data)),
     ),
     box.notes && h("p", null, box.notes),
+    h("button", { class: "locate-box", "data-box-details": id }, "Open details"),
     h("button", { class: "locate-box", "data-locate": id }, "Locate on floor plan"),
     (known.length > 1 || anyUnknown) &&
       h("p", { class: "warn" }, "Multiple or unidentified circuits: verify every conductor before work."),

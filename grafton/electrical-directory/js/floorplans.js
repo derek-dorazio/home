@@ -3,6 +3,7 @@
 import { deviceBreakers } from "./device-breakers.js";
 import { breakerNumbers, downloadJson, el, q } from "./dom.js";
 import { markerTentativeBreakers } from "./impact-data.js";
+import { isPhone, sidePanel } from "./side-panels.js";
 
 export function initFloorPlans(data) {
   const { version, floorplans: plans, switch_box_groups: boxes, highlight_groups: groups } = data;
@@ -20,12 +21,20 @@ export function initFloorPlans(data) {
     for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
     return e;
   }
+  const detail = sidePanel("detail-panel", {
+    noun: "details",
+    onClose: () => {
+      selected = null;
+      state();
+    },
+  });
+  const byKeyboard = (e) => e.detail === 0 && e.isTrusted;
   const num = (m) => breakerNumbers(m.breaker);
-  function ids(m) {
-    return [...new Set(parts(m).flatMap(singleIds))];
+  function ids(m, f = floor) {
+    return [...new Set(parts(m, f).flatMap(singleIds))];
   }
-  function parts(m) {
-    return m.paired ? [m, plans[floor].markers.find((t) => t.id === m.paired)] : [m];
+  function parts(m, f = floor) {
+    return m.paired ? [m, plans[f].markers.find((t) => t.id === m.paired)] : [m];
   }
   function singleIds(m) {
     if (m.group != null) return [String(m.group)];
@@ -49,7 +58,7 @@ export function initFloorPlans(data) {
       );
       if (e.tagName === "BUTTON") e.setAttribute("aria-pressed", String(selected === m.id));
     });
-    document.querySelectorAll("#plan-selection .slot").forEach((e) => {
+    document.querySelectorAll("#detail-panel .slot").forEach((e) => {
       e.classList.toggle(
         "impact-active",
         (e.dataset.impact || "").split(" ").some((n) => off.includes(n)),
@@ -123,24 +132,19 @@ export function initFloorPlans(data) {
       p("M-2 0h4 M0 -2v4");
     }
   }
-  function show(m) {
+  /** Open the detail panel for a marker on floor f, which need not be the floor on screen. */
+  function show(m, f = floor) {
     selected = m.id;
-    const out = q("plan-selection");
-    out.replaceChildren();
     let panel = el("div");
     panel.className = "plan-detail";
-    panel.append(
-      deviceBreakers(data, floor, parts(m)),
-      el("h3", m.label),
-      el("p", "On the plan: " + m.status),
-    );
-    for (const part of parts(m)) {
+    panel.append(deviceBreakers(data, f, parts(m, f)), el("p", "On the plan: " + m.status));
+    for (const part of parts(m, f)) {
       const m = part;
       if (m.box != null) {
         let b = boxes[m.box],
           card = q("gang" + m.box);
         if (card) {
-          let a = el("a", "Open " + b.location + " →");
+          let a = el("a", "Switch box card: " + b.location + " →");
           a.href = "#gang" + m.box;
           panel.append(a);
           let slots = card.querySelector(".gangslots").cloneNode(true);
@@ -148,13 +152,13 @@ export function initFloorPlans(data) {
           panel.append(slots);
           let photos = card.querySelector(".photo-gallery");
           if (photos) panel.append(photos.cloneNode(true));
-          else panel.append(el("p", "No individual switch photographs available."));
+          else panel.append(el("p", "No photos yet"));
           if (b.notes) panel.append(el("p", b.notes));
         }
       }
     }
-    const relatives = [...new Set(ids(m).flatMap((i) => groups[i].members.map((v) => v.box)))].filter(
-      (i) => !parts(m).some((v) => v.box === i),
+    const relatives = [...new Set(ids(m, f).flatMap((i) => groups[i].members.map((v) => v.box)))].filter(
+      (i) => !parts(m, f).some((v) => v.box === i),
     );
     if (relatives.length) {
       let nav = el("p", "Other controls · ");
@@ -165,51 +169,72 @@ export function initFloorPlans(data) {
       }
       panel.append(nav);
     }
-    if ((m.kind !== "switch" || floor === "Basement") && ids(m).length) {
+    if ((m.kind !== "switch" || f === "Basement") && ids(m, f).length) {
       let btn = el("button", "Highlight linked controls");
-      btn.dataset.controlGroup = ids(m).join(" ");
+      btn.dataset.controlGroup = ids(m, f).join(" ");
       panel.append(btn);
     }
-    if (floor === "Basement") {
+    if (f === "Basement") {
       const nav = el("div");
       const jump = (text, target) => {
         const b = el("button", text);
         b.className = "bs-link";
-        b.onclick = () => {
+        b.onclick = (e) => {
+          const { opener } = detail;
+          if (floor !== f) change(f);
           view(target.x, target.y, Math.max(z, 2.65));
-          select(target);
-          host.scrollIntoView({ block: "center" });
+          select(target, opener, byKeyboard(e));
+          scrollToPlan();
         };
         nav.append(b);
       };
-      const matches = plans[floor].markers.filter((v) => !v.combinedWith && !v.unplaced && v.id !== m.id);
+      const matches = plans[f].markers.filter((v) => !v.combinedWith && !v.unplaced && v.id !== m.id);
       for (const v of matches) {
         if (v.original === m.id || m.original === v.id)
           jump(v.inset ? "Show counter detail" : "Show on floor", v);
         else if (m.related === v.id || v.related === m.id) jump(v.label, v);
-        else if (m.kind !== "switch" && v.kind === "switch" && ids(m).some((id) => ids(v).includes(id)))
+        else if (m.kind !== "switch" && v.kind === "switch" && ids(m, f).some((id) => ids(v, f).includes(id)))
           jump("Locate · " + v.label, v);
-        else if (m.kind === "switch" && v.kind !== "switch" && ids(m).some((id) => ids(v).includes(id)))
+        else if (m.kind === "switch" && v.kind !== "switch" && ids(m, f).some((id) => ids(v, f).includes(id)))
           jump(v.label, v);
       }
       panel.append(nav);
     }
-    out.append(panel);
+    detail.show({ heading: m.label, linkText: "Back to details: " + m.label, content: panel });
     state();
   }
-  function select(m) {
+  /** The same details, opened from a switch box card. The plan keeps its floor, so the page doesn't shift. */
+  function showBox(i, opener, moveFocus) {
+    const f = boxes[i].floor;
+    show(
+      plans[f].markers.find((m) => m.kind === "switch" && m.box === i),
+      f,
+    );
+    detail.openedBy(opener, moveFocus);
+  }
+  /** On a phone a panel covers the lower half of the screen, so keep the plan above it. */
+  function scrollToPlan() {
+    host.scrollIntoView({ block: isPhone() ? "start" : "center" });
+  }
+  function select(m, opener, moveFocus) {
     reveal(m);
     if (q("plan-edit").checked) {
-      moving = m.id;
-      show(m);
+      // No panel here: it would cover the places a marker can move to.
+      moving = selected = m.id;
+      detail.remove();
+      state();
       q("plan-note").textContent = "Moving " + m.label + " — click the new location on the plan.";
       return;
     }
     show(m);
+    detail.openedBy(opener, moveFocus);
+    const marker = host.querySelector(`[data-marker="${m.id}"]`);
+    if (isPhone() && marker.getBoundingClientRect().bottom > detail.root.getBoundingClientRect().top)
+      scrollToPlan();
     if (floor === "Basement" && !ids(m).length && !q("linked-controls").hidden)
       q("linked-controls").querySelector("button")?.click();
     if ((m.kind !== "switch" || floor === "Basement") && ids(m).length) {
-      const b = q("plan-selection").querySelector("button[data-control-group]:not(.slot)");
+      const b = detail.root.querySelector("button[data-control-group]:not(.slot)");
       if (b) b.click();
     }
   }
@@ -400,12 +425,12 @@ export function initFloorPlans(data) {
       }
       g.addEventListener("click", (e) => {
         e.stopPropagation();
-        select(m);
+        select(m, g, false);
       });
       g.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          select(m);
+          select(m, g, true);
         }
       });
       devices.append(g);
@@ -423,7 +448,8 @@ export function initFloorPlans(data) {
         m.status = "User relocated in current session; export positions to preserve";
         moving = null;
         render();
-        show(m);
+        q("plan-note").textContent =
+          "Moved " + m.label + ". Select another marker, or export positions when finished.";
       }
     });
     host.append(map);
@@ -436,10 +462,7 @@ export function initFloorPlans(data) {
       if (m.kind === "switch") {
         let b = el("button", (m.short ? m.short + " · " : "") + m.label);
         b.dataset.marker = m.id;
-        b.onclick = () => {
-          select(m);
-          q("plan-selection").scrollIntoView({ block: "nearest" });
-        };
+        b.onclick = (e) => select(m, b, byKeyboard(e));
         q("plan-switch-buttons").append(b);
       }
       let row = el("div");
@@ -447,8 +470,8 @@ export function initFloorPlans(data) {
       row.dataset.marker = m.id;
       row.append(el("span", m.label), el("span", num(m).length ? "#" + num(m).join("/#") : "?"));
       let b = el("button", "Locate");
-      b.onclick = () => {
-        select(m);
+      b.onclick = (e) => {
+        select(m, b, byKeyboard(e));
         q("plan-map").scrollIntoView({ block: "nearest" });
       };
       row.append(b);
@@ -463,7 +486,7 @@ export function initFloorPlans(data) {
     view(330, 242.5, 1);
     selected = null;
     moving = null;
-    q("plan-selection").replaceChildren();
+    detail.remove();
     render();
   }
   for (let f of ["First floor", "Second floor", "Basement", "Pool house"]) {
@@ -474,6 +497,7 @@ export function initFloorPlans(data) {
   q("plan-breakers").onchange = render;
   q("plan-edit").onchange = () => {
     moving = null;
+    if (q("plan-edit").checked) detail.remove();
     q("plan-map").classList.toggle("editing", q("plan-edit").checked);
     q("plan-note").textContent = q("plan-edit").checked
       ? "Select a marker, then click its new position. Export positions when finished."
@@ -530,10 +554,19 @@ export function initFloorPlans(data) {
       if (m) {
         reveal(m);
         show(m);
+        detail.openedBy(b, byKeyboard(e));
         if (floor === "Basement") view(m.x, m.y, 2.5);
       }
-      host.scrollIntoView({ block: "center" });
+      scrollToPlan();
       return;
+    }
+    // A switch box card opens its details, except where it has something of its own to click.
+    const card = e.target.closest('#switch-boxes article[id^="gang"]');
+    if (card) {
+      const button = card.querySelector("[data-box-details]");
+      const own = e.target.closest("a, button, [role=button]");
+      if (own === button || (!own && !String(getSelection())))
+        showBox(Number(button.dataset.boxDetails), button, byKeyboard(e));
     }
     let a = e.target.closest(".photo-open");
     if (a) {
@@ -558,9 +591,7 @@ export function initFloorPlans(data) {
         for (const [k, b] of Object.entries(toggles))
           b.setAttribute("aria-pressed", String(k !== "Architecture only"));
         filter();
-        // On a phone the impact panel is about to cover the lower half of the screen.
-        const phone = matchMedia("(max-width: 700px)").matches;
-        host.scrollIntoView({ block: phone ? "start" : "center" });
+        scrollToPlan();
       };
       card.append(jump);
     }

@@ -45,7 +45,7 @@ export function downloadJson(name, value) {
 
 /**
  * True when this Escape press is still unclaimed, so that one press closes one layer: photo dialog, then
- * linked-controls highlight, then impact panel. A handler that closes something calls preventDefault().
+ * linked-controls highlight, then the side panel on top. A handler that closes something calls preventDefault().
  * The browser closes an open dialog itself, and a held-down key counts once.
  */
 export const isFreeEscape = (e) =>

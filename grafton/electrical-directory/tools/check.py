@@ -155,6 +155,11 @@ for floor, f in floorplans.items():
         for n in sorted(mapped - covered):
             fail(f"{where}: #{n} impact panel doesn't list it; map the load, or set label_only if it's untested")
 
+# A switch box card opens the details of its plan marker, so every box needs one on its own floor
+for i, b in enumerate(boxes):
+    if not any(m["kind"] == "switch" and m.get("box") == i for m in floorplans[b["floor"]]["markers"]):
+        fail(f"switch box {i} ({b['location']}) has no switch marker on the {b['floor']} plan")
+
 # Unique element IDs and valid in-page anchors
 ids = re.findall(r'\sid="([^"]+)"', html)
 for i in sorted({i for i in ids if ids.count(i) > 1}):

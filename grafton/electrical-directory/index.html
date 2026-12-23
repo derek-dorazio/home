@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/cards.css" />
     <link rel="stylesheet" href="css/highlights.css" />
-    <link rel="stylesheet" href="css/impact-panel.css" />
+    <link rel="stylesheet" href="css/side-panels.css" />
     <link rel="stylesheet" href="css/directory.css" />
     <link rel="stylesheet" href="css/floorplans.css" />
     <script type="module" src="js/main.js"></script>
@@ -67,7 +67,6 @@
         ▣ Switch box · ⊕ Recessed · ◉ Ceiling light · ✳ Chandelier · ▥ Outlet · ◈ Appliance · ? Unknown
         circuit
       </div>
-      <div aria-live="polite" id="plan-selection"></div>
       <details open="">
         <summary>Switch locations — select here or on the diagram</summary>
         <div id="plan-switch-buttons"></div>
@@ -108,7 +107,8 @@
       <img alt="Selected photograph" id="photo-full" />
       <a id="photo-original" rel="noopener" target="_blank">Open full-resolution image</a>
     </dialog>
-    <aside aria-labelledby="impact-title" hidden="" id="impact-panel"></aside>
+    <aside class="side-panel" hidden="" id="impact-panel"></aside>
+    <aside class="side-panel" hidden="" id="detail-panel"></aside>
     <div aria-live="polite" hidden="" id="linked-controls"></div>
     <p>Verify absence of voltage on every conductor before work. Ratings and positions preliminary.</p>
     <button onclick="print()">Print / Save PDF</button>
