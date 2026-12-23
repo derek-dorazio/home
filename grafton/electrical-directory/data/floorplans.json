@@ -818,7 +818,7 @@
         "label": "Exterior outlet beside slider",
         "x": 300,
         "y": 205,
-        "breaker": null,
+        "breaker": 9,
         "load": "Exterior outlet beside slider",
         "status": "Approximate position"
       },
@@ -1127,10 +1127,11 @@
       {
         "id": "first-floor-99",
         "kind": "appliance",
-        "label": "Range — dedicated circuit unverified",
+        "label": "Range",
         "x": 275,
         "y": 283,
-        "breaker": null,
+        "breaker": 37,
+        "load": "Range",
         "status": "Approximate position"
       },
       {
@@ -1146,20 +1147,21 @@
       {
         "id": "first-floor-101",
         "kind": "appliance",
-        "label": "Washer — label only",
+        "label": "Washer",
         "x": 465,
         "y": 276,
         "breaker": 21,
-        "status": "Original label only; not tested",
-        "label_only": true
+        "load": "Washer",
+        "status": "Approximate position"
       },
       {
         "id": "first-floor-102",
         "kind": "appliance",
-        "label": "Dryer — dedicated circuit unverified",
+        "label": "Dryer",
         "x": 465,
         "y": 300,
-        "breaker": null,
+        "breaker": 33,
+        "load": "Dryer",
         "status": "Approximate position"
       },
       {

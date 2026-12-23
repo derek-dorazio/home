@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Circuit cards and the impact panel no longer list what is *not* on a circuit; each device is recorded on its own circuit only. Warnings about switch boxes with more than one breaker stay. Breakers already ruled out for a device that is still unknown are in the outstanding investigations (#20).
+- The deck outlet by the slider is on #9, with the family room recessed lights; the owner confirmed it when rewiring it.
+- Outdated unknowns: the master hallway lights show #1 in the multi-location table. The washer (#21), dryer (#33/35) and range (#37/39) are confirmed by the owner from the panel label, and say that they were not tested. The outstanding investigations no longer list settled rooms and now include unknown devices that were missing.
 - "Print / Save PDF" offers a short version (breaker panel, pool subpanel, circuit list and what is still to verify; 5 pages) or the full page. Both show the version and print date, and mark untested circuits in words and with a dashed line, so it survives black and white. Selections are not printed. In the full version, circuit cards use the page width, so only #12, which is longer than a page, is split (#30).
 - Rooms on the floor plan: clicking the beverage nook lists the nook, switch boxes appear in the room their name or note says, and a device without a recorded room appears in one room only (#48).
 - Search: says clearly when it looked for a similar word instead, and no longer swaps doubtful ones ("intercom"). "branch 6", "p.6", "sub panel 6" and "P06" find the pool branch, #36 lists the feeder first, and "livingroom" works (#46).

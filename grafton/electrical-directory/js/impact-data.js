@@ -81,13 +81,6 @@ export function deviceFeed(data, floor, marker) {
   };
 }
 
-/** Devices known not to be on a circuit, with the breaker they are on where that is known. */
-export const circuitExclusions = (circuit) =>
-  circuit.excluded_devices.map((x) => ({
-    description: x.description,
-    actual: x.actual_breaker,
-  }));
-
 /**
  * Breakers wired into a switch box: { known: ["12", "13"], unknown: true when a switch's breaker isn't known }.
  * Picos are left out. They say nothing about whether their circuit is also in the box.
@@ -124,11 +117,14 @@ export function partlyLiveBoxes(data, selected) {
   });
 }
 
+/** Confirmed by a test ("Confirmed") or by the owner from the panel label, which the status then says. */
+export const isConfirmed = (status) => /^confirmed/i.test(status || "");
+
 /** How sure we are about a circuit's list. Even tested circuits may feed loads nobody has found yet. */
 export function circuitCertainty({ status = "" }) {
   if (/other loads possible/i.test(status))
     return { level: "partial", text: "Tested · other loads possible" };
-  if (/^confirmed/i.test(status)) return { level: "confirmed", text: "Confirmed" };
+  if (isConfirmed(status)) return { level: "confirmed", text: status };
   if (status) return { level: "partial", text: status };
   return { level: "untested", text: "Label only, not tested" };
 }
@@ -136,12 +132,11 @@ export function circuitCertainty({ status = "" }) {
 /**
  * Everything mapped to the given breakers (main circuit numbers, as strings).
  *   circuits:   the selected circuits, in the order given
- *   floors:     [{ floor, rooms: [{ room, loads: [{ type, label, breakers, tentative }] }],
+ *   floors:     [{ floor, rooms: [{ room, loads: [{ type, label, breakers, note, tentative }] }],
  *                  boxes: [{ id, location, note, switches: [{ slot, description, breakers, note, tentative }] }] }]
  *   labelOnly:  [{ floor, label, breakers }] for floor plan markers placed from a panel label, never tested
  *   suspected:  the same for markers suspected on a breaker, never tested; one entry per label
  *   partlyLive: see partlyLiveBoxes
- *   exclusions: [{ description, from, actual }] for devices that are NOT on the selected breakers
  */
 export function affectedBy(data, selected) {
   const pool = data.pool_subpanel;
@@ -158,8 +153,9 @@ export function affectedBy(data, selected) {
     if (!breakers.length) continue;
     const { rooms } = floorEntry(r.floor);
     if (!rooms.has(r.room)) rooms.set(r.room, { room: r.room, loads: [] });
-    const tentative = r.status === "Confirmed" ? null : r.status;
-    rooms.get(r.room).loads.push({ type: r.type, label: r.label, breakers, tentative });
+    const note = r.status === "Confirmed" ? null : r.status;
+    const tentative = !isConfirmed(r.status);
+    rooms.get(r.room).loads.push({ type: r.type, label: r.label, breakers, note, tentative });
   }
 
   data.switch_box_groups.forEach((box, id) => {
@@ -187,7 +183,8 @@ export function affectedBy(data, selected) {
         type: "branch",
         label: `${b.id} ${b.function}`,
         breakers: [feeder],
-        tentative: b.status,
+        note: b.status,
+        tentative: true,
       })),
     });
   }
@@ -206,17 +203,10 @@ export function affectedBy(data, selected) {
   const suspected = untested((m) => m.suspected_breaker);
 
   const circuits = selected.map((n) => data.circuits.find((c) => String(c.positions[0]) === n));
-  const exclusions = circuits.flatMap((c) =>
-    circuitExclusions(c)
-      // With several breakers off, a device on another selected breaker is affected after all.
-      .filter((x) => !selected.includes(String(x.actual)))
-      .map((x) => ({ ...x, from: selected.length > 1 ? c.positions[0] : null })),
-  );
 
   const order = [...new Set([...FLOORS, ...floors.keys()])];
   return {
     circuits,
-    exclusions,
     partlyLive: partlyLiveBoxes(data, selected),
     labelOnly,
     suspected,

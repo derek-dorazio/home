@@ -105,15 +105,13 @@
   .polecontinuation {
     display: none;
   }
-  .loadgroup,
-  .excluded ul {
+  .loadgroup {
     columns: 2;
   }
   .loadgroup h4 {
     column-span: all;
   }
-  .load,
-  .excluded li {
+  .load {
     break-inside: avoid;
   }
 

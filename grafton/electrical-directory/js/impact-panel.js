@@ -1,9 +1,9 @@
 // The panel that lists everything affected by the selected breakers.
 import { h, link } from "./dom.js";
-import { exclusionList, partlyLiveWarnings } from "./exclusions.js";
 import { icon } from "./icons.js";
 import { affectedBy, ampsText, circuitCertainty } from "./impact-data.js";
 import { CATEGORY_COLORS } from "./panel.js";
+import { partlyLiveWarnings } from "./partly-live.js";
 
 const LOAD_TYPES = {
   switch: ["lighting", "Light or switched load"],
@@ -23,7 +23,7 @@ function loadItem(load, tags) {
       null,
       h("span", { class: "sr-only" }, title + ": "),
       load.label,
-      load.tentative && h("small", null, ` · ${load.tentative}`),
+      load.note && h("small", null, ` · ${load.note}`),
       tags(load.breakers),
     ),
   );
@@ -123,7 +123,7 @@ export function renderImpactPanel(data, selected, panel, control) {
     panel.remove();
     return;
   }
-  const { circuits, floors, labelOnly, suspected, partlyLive, exclusions } = affectedBy(data, selected);
+  const { circuits, floors, labelOnly, suspected, partlyLive } = affectedBy(data, selected);
   const several = selected.length > 1;
   const these = several ? "these circuits" : "this circuit";
   const tags = (breakers) =>
@@ -163,7 +163,6 @@ export function renderImpactPanel(data, selected, panel, control) {
         suspected,
         tags,
       ),
-    exclusionList(exclusions, "h3"),
   ];
   const numbers = selected.map((n) => "#" + n).join(" + ");
   panel.show({

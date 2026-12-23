@@ -35,7 +35,6 @@
   .slot b a,
   .trackerrow a,
   .polecontinuation a,
-  .excluded a,
   .impact-circuit > a,
   .impact-boxes a,
   #linked-controls a,
@@ -46,14 +45,8 @@
     min-width: 44px;
     min-height: 44px;
   }
-  .slot b a,
-  .excluded a {
+  .slot b a {
     justify-content: center;
-  }
-  .excluded li {
-    display: flex;
-    align-items: center;
-    gap: 4px;
   }
 
   /* Make up for the taller buttons: one row of floors, and marker editing in one row that scrolls sideways */
