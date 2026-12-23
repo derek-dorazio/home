@@ -1541,7 +1541,8 @@
       "room": "Master bedroom",
       "type": "switch",
       "label": "Master bedroom ceiling fan motor",
-      "breaker": null
+      "breaker": 2,
+      "status": "Confirmed"
     },
     {
       "id": "kids-bathroom-sink-lights",
