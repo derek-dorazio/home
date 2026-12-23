@@ -101,16 +101,25 @@ export function wiredBreakers(box) {
 }
 
 /**
- * Switch boxes that can stay partly live with only the selected breakers off:
- * [{ id, location, off, others, unknown }], with the box's breakers that are off and those that aren't.
+ * Switch boxes that can stay live, in part or whole, with only the selected breakers off:
+ * [{ id, location, off, reached, others, unknown }]. `off` and `others` are the breakers of its wired switches
+ * that are selected and those that aren't. `reached` is for a box with none in `off`: the selected breakers it
+ * only controls a load on, through a Pico or a switch with an unverified feed. Whether those are also wired into
+ * the box isn't recorded.
  */
 export function partlyLiveBoxes(data, selected) {
   return data.switch_box_groups.flatMap((box, id) => {
     const { known, unknown } = wiredBreakers(box);
     const off = known.filter((n) => selected.includes(n));
     const others = known.filter((n) => !selected.includes(n));
-    return off.length && (others.length || unknown)
-      ? [{ id, location: box.location, off, others, unknown }]
+    const controlled = box.functions.flatMap((f) => [
+      ...(isWireless(f) ? breakerNumbers(f.breaker) : []),
+      ...breakerNumbers(f.load_breaker),
+    ]);
+    const reached = off.length ? [] : selected.filter((n) => controlled.includes(n));
+    const listed = off.length || reached.length;
+    return listed && (others.length || unknown)
+      ? [{ id, location: box.location, off, reached, others, unknown }]
       : [];
   });
 }
