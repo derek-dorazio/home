@@ -10,7 +10,7 @@
       "label": "Master outlets / hallway / closets",
       "original_label": "Master bedroom + smokes",
       "category": "mixed",
-      "warning": "The panel label also names the smoke detectors (untested)."
+      "warning": "The panel label also names the smoke detectors. Only the one in the master bedroom has been tested."
     },
     {
       "positions": [
@@ -1310,6 +1310,15 @@
       "room": "Master bedroom",
       "type": "plug",
       "label": "All master bedroom wall outlets",
+      "breaker": 1,
+      "status": "Confirmed"
+    },
+    {
+      "id": "master-bedroom-smoke-detector",
+      "floor": "Second floor",
+      "room": "Master bedroom",
+      "type": "appliance",
+      "label": "Master bedroom smoke detector",
       "breaker": 1,
       "status": "Confirmed"
     },
