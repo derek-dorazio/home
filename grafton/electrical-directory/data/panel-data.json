@@ -442,7 +442,7 @@
         "Garage interior lights",
         "Front garage exterior lights",
         "Side garage door exterior light",
-        "Garage door opener",
+        "Both garage door openers",
         "Garage Ring camera and switch",
         "Back deck lights",
         "Backyard Ring camera",
@@ -461,7 +461,7 @@
         "Garage interior lights",
         "Front garage exterior lights",
         "Side garage door exterior light",
-        "Garage door opener",
+        "Both garage door openers",
         "Garage Ring camera and switch",
         "Back deck lights",
         "Backyard Ring camera",
@@ -489,7 +489,7 @@
           "Family room wall outlets"
         ],
         "appliance": [
-          "Garage door opener"
+          "Both garage door openers"
         ]
       },
       "load_controls": {
@@ -1394,15 +1394,15 @@
     ]
   },
   "pending": [
-    "Laundry room outlet (not on #12; try #16 or #21)",
-    "Garage wall outlets (not on #12) and garage refrigerator",
-    "Kitchen under-bar outlet, if separate from the power strip on #23",
+    "Laundry countertop outlet (not on #12; seemed to stay on through every test so far; try #16 or #21)",
+    "Two garage wall outlets, behind the laundry counter and on the living room wall (not on #12), and the garage refrigerator",
+    "Kitchen under-bar outlet: not established whether it shares #23 with the power strip under the bar",
     "Front bar beverage fridge in the basement (not the beverage nook fridge on #32)",
     "Foyer wall outlet (not on #14)",
     "Hailey bathroom outlets, if separate from the kids shared bathroom outlets on #20",
     "Under-stair wall outlet near living room if separate from four tested outlets",
     "HVAC, boiler and likely Jacuzzi #18: known from the panel label only; testing deferred",
-    "Pool subpanel ratings and individual branch assignments; P2 landscape and P4/P6 pool house tentative",
+    "Pool subpanel ratings and individual branch assignments; P4/P6 pool house suspected; landscape lighting may be P2, but an earlier note said the 4th or 5th breaker",
     "Garage entry outer switch order; deck companion; Pico order/programming; Hailey bathroom box",
     "Master fan motor; smoke detectors; Madison and Hailey bedrooms and closets (#4 suspected); kids bathroom lights and fan; hall closet",
     "Confirm master hallway walk-in box orientation and replacement completion; front door replacement completion"
@@ -3466,7 +3466,7 @@
       "floor": "First floor",
       "room": "Garage",
       "type": "appliance",
-      "label": "Garage door opener",
+      "label": "Both garage door openers",
       "breaker": 12,
       "status": "Confirmed"
     },

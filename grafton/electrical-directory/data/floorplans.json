@@ -641,9 +641,8 @@
         "x": 520,
         "y": 337,
         "breaker": 12,
-        "load": "Garage door opener",
-        "status": "Mapped in baseline; individual feed unverified",
-        "feed_unverified": true
+        "load": "Both garage door openers",
+        "status": "Approximate position"
       },
       {
         "id": "first-floor-53",
@@ -665,9 +664,8 @@
         "x": 600,
         "y": 337,
         "breaker": 12,
-        "load": "Garage door opener",
-        "status": "Mapped in baseline; individual feed unverified",
-        "feed_unverified": true
+        "load": "Both garage door openers",
+        "status": "Approximate position"
       },
       {
         "id": "first-floor-55",
