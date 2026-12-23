@@ -1,5 +1,0 @@
-#plan-map .fixture{fill:white;stroke:#74939e;stroke-width:3}
-#plan-map .plan-map-svg .map-marker.appliance{stroke:none;fill:none}
-.plan-detail a{display:inline-block;margin:4px 8px 4px 0}
-#plan-map .map-marker .symbol,#plan-map .map-marker .symbol-line{vector-effect:none}
-#plan-map .map-marker.selected .symbol{stroke-width:1.5}

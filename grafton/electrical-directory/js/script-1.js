@@ -1,1 +1,0 @@
-document.addEventListener('click',function(e){const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.hash.slice(1));if(t&&t.hidden){t.hidden=false;} });

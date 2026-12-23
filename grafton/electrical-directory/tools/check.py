@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """Static checks for the electrical directory. Run from anywhere:
 
-    python3 grafton/electrical-directory/tools/check.py         # check only
-    python3 grafton/electrical-directory/tools/check.py --sync  # rewrite snapshots from index.html, then check
-
-index.html is the runtime source of truth until issue #1 lands. The files in
-data/, css/style-N.css and js/script-N.js are snapshots of its embedded blocks.
+    python3 grafton/electrical-directory/tools/check.py
 """
-import json, re, shutil, subprocess, sys, tempfile
+import json, re, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,49 +12,92 @@ errors = []
 def fail(msg):
     errors.append(msg)
 
-html = (ROOT / "index.html").read_text()
-styles = re.findall(r"<style[^>]*>(.*?)</style>", html, re.S)
-scripts = [b for a, b in re.findall(r"<script([^>]*)>(.*?)</script>", html, re.S) if "application/json" not in a]
-m = re.search(r'<script id="panel-data" type="application/json">(.*?)</script>', html, re.S)
-if not m:
-    sys.exit("index.html: embedded panel-data JSON block not found")
-try:
-    panel = json.loads(m.group(1))
-except json.JSONDecodeError as e:
-    sys.exit(f"index.html: embedded panel-data is not valid JSON: {e}")
+def load(rel):
+    try:
+        return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        sys.exit(f"FAIL {rel}: {e}")
 
-snapshots = {ROOT / "data/panel-data.json": json.dumps(panel, indent=2, ensure_ascii=False) + "\n",
-             ROOT / "data/floorplans.json": json.dumps(panel.get("floorplans", {}), indent=2, ensure_ascii=False) + "\n"}
-snapshots.update({ROOT / f"css/style-{i}.css": s for i, s in enumerate(styles, 1)})
-snapshots.update({ROOT / f"js/script-{i}.js": s for i, s in enumerate(scripts, 1)})
+html = (ROOT / "index.html").read_text(encoding="utf-8")
+panel = load("data/panel-data.json")
+floorplans = load("data/floorplans.json")
+circuits = panel["circuits"]
+boxes = panel["switch_box_groups"]
+groups = panel["highlight_groups"]
 
-if "--sync" in sys.argv:
-    for path, text in snapshots.items():
-        path.write_text(text)
-    print(f"synced {len(snapshots)} snapshot files from index.html")
-
-# Snapshots match the embedded blocks
-for path, text in snapshots.items():
-    rel = path.relative_to(ROOT)
-    if not path.exists():
-        fail(f"{rel}: missing (run with --sync)")
-    elif path.suffix == ".json":
-        try:
-            if json.loads(path.read_text()) != json.loads(text):
-                fail(f"{rel}: differs from index.html (run with --sync)")
-        except json.JSONDecodeError as e:
-            fail(f"{rel}: invalid JSON: {e}")
-    elif path.read_text().strip() != text.strip():
-        fail(f"{rel}: differs from index.html (run with --sync)")
-
-# Every referenced photo exists
-for g in panel.get("switch_box_groups", []):
-    for p in sorted(set(g.get("photos", []) + [d["path"] for d in g.get("photo_details", [])])):
-        if not (ROOT / p).exists():
-            fail(f"missing photo for {g.get('location')}: {p}")
-for p in set(re.findall(r'(?:src|href)="(assets/[^"#]+)"', html)):
+# index.html stays a thin shell: data, styles and scripts live in their own files
+if re.search(r"<style|<script(?![^>]*\ssrc=)", html):
+    fail("index.html: inline <style> or <script>; use css/ and js/")
+for p in sorted(set(re.findall(r'(?:src|href)="([^"#:]+)"', html))):
     if not (ROOT / p).exists():
         fail(f"index.html references missing file: {p}")
+
+# One copy of each fact
+if "floorplans" in panel:
+    fail("panel-data.json: floorplans belong in data/floorplans.json")
+
+# Every referenced photo exists
+for b in boxes:
+    for d in b.get("photo_details", []):
+        if not (ROOT / d["path"]).exists():
+            fail(f"missing photo for {b['location']}: {d['path']}")
+
+# Breaker numbers refer to real circuits, and no position is used twice
+positions = [p for c in circuits for p in c["positions"]]
+for p in sorted({p for p in positions if positions.count(p) > 1}):
+    fail(f"breaker position #{p} belongs to more than one circuit")
+
+def check_breaker(value, where):
+    for n in re.findall(r"\d+", str(value if value is not None else "")):
+        if int(n) not in positions:
+            fail(f"{where} uses unknown breaker #{n}")
+
+for r in panel["room_index"]:
+    check_breaker(r.get("breaker"), f"room_index '{r['label']}'")
+for r in panel["control_relationships"]:
+    check_breaker(r.get("breaker"), f"control_relationships '{r['load']}'")
+for b in boxes:
+    for f in b["functions"]:
+        check_breaker(f.get("breaker"), f"{b['location']} / {f['description']}")
+
+# Links from circuits to switch boxes and highlight groups
+def check_index(i, seq, where):
+    if not (isinstance(i, int) and 0 <= i < len(seq)):
+        fail(f"{where}: index {i} out of range")
+        return False
+    return True
+
+for c in circuits:
+    name = f"circuit #{c['positions'][0]}"
+    for x in c.get("excluded_devices", []):
+        check_breaker(x.get("actual_breaker"), f"{name} excluded device '{x['description']}'")
+    shown = [d for loads in c.get("display_groups", {}).values() for d in loads]
+    for label, control in c.get("load_controls", {}).items():
+        where = f"{name} load_controls '{label}'"
+        if label not in shown:
+            fail(f"{where}: not in display_groups")
+        if not control["boxes"]:
+            fail(f"{where}: no boxes")
+        for i in control["boxes"]:
+            check_index(i, boxes, where)
+        if "highlight_group" in control:
+            check_index(control["highlight_group"], groups, where)
+for g in groups:
+    for m in g["members"]:
+        if check_index(m["box"], boxes, f"highlight group '{g['name']}'"):
+            check_index(m["slot"], boxes[m["box"]]["functions"], f"highlight group '{g['name']}' slot")
+for r in panel["replacement_tracker"]:
+    check_index(r["box"], boxes, f"replacement_tracker '{r['label']}'")
+
+# Floor plan markers
+marker_ids = [m["id"] for f in floorplans.values() for m in f["markers"]]
+for i in sorted({i for i in marker_ids if marker_ids.count(i) > 1}):
+    fail(f"duplicate marker id: {i}")
+for floor, f in floorplans.items():
+    for m in f["markers"]:
+        check_breaker(m.get("breaker"), f"{floor} marker '{m['id']}'")
+        if m.get("box") is not None:
+            check_index(m["box"], boxes, f"{floor} marker '{m['id']}'")
 
 # Unique element IDs and valid in-page anchors
 ids = re.findall(r'\sid="([^"]+)"', html)
@@ -67,22 +106,17 @@ for i in sorted({i for i in ids if ids.count(i) > 1}):
 for a in sorted(set(re.findall(r'href="#([^"]+)"', html)) - set(ids)):
     fail(f"anchor points to missing id: #{a}")
 
-# Breaker numbers refer to real circuits
-positions = {p for c in panel.get("circuits", []) for p in c.get("positions", [])}
-for r in panel.get("room_index", []):
-    b = r.get("breaker")
-    if isinstance(b, int) and b not in positions:
-        fail(f"room_index '{r.get('label')}' uses unknown breaker #{b}")
-
-# JavaScript syntax
-if shutil.which("node"):
-    for i, s in enumerate(scripts, 1):
-        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
-            f.write(s)
-        r = subprocess.run(["node", "--check", f.name], capture_output=True, text=True)
+# JavaScript: elements the scripts look up exist, and the syntax is valid
+modules = sorted((ROOT / "js").glob("*.js"))
+for path in modules:
+    source = path.read_text(encoding="utf-8")
+    for i in sorted(set(re.findall(r'\bq\("([^"]+)"\)', source)) - set(ids)):
+        fail(f"js/{path.name}: looks up missing element #{i}")
+    if shutil.which("node"):
+        r = subprocess.run(["node", "--input-type=module", "--check"], input=source, capture_output=True, text=True)
         if r.returncode:
-            fail(f"embedded script {i} syntax error:\n{r.stderr.strip()}")
-else:
+            fail(f"js/{path.name} syntax error:\n{r.stderr.strip()}")
+if not shutil.which("node"):
     print("note: node not found; skipped JavaScript syntax check")
 
 for e in errors:
