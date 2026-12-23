@@ -1538,7 +1538,7 @@
       "type": "appliance",
       "label": "Lamp on Lutron smart plug",
       "breaker": 14,
-      "status": "Mapped circuit; individual outlet not retested"
+      "status": "Confirmed"
     },
     {
       "id": "under-bar-outlet",
