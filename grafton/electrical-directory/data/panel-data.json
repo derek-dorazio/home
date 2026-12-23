@@ -1646,8 +1646,11 @@
       "room": "Master bathroom",
       "type": "appliance",
       "label": "Master bathroom Jacuzzi",
-      "breaker": null,
-      "suspected_breaker": 18
+      "breaker": 18,
+      "status": "Confirmed",
+      "also_called": [
+        "Master bathroom spa"
+      ]
     },
     {
       "id": "pool-house-storage-room-ceiling-light",
