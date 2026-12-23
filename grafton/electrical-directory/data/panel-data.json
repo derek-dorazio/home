@@ -333,7 +333,7 @@
       "type": "appliance",
       "label": "Dryer",
       "breaker": 33,
-      "status": "Confirmed by panel label, not tested"
+      "status": "Confirmed"
     },
     {
       "id": "range",
