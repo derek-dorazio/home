@@ -2,7 +2,7 @@
 // list, and the version and date on paper. Only CSS changes what is printed (print.css), so the page itself keeps
 // its selection, open panel and floor.
 import { h, q } from "./dom.js";
-import { FLOORS, affectedBy, ampsText, circuitCertainty, partlyLiveBoxes } from "./impact-data.js";
+import { FLOORS, affectedBy, ampsText, circuitCertainty, partlyLiveBoxes, upstreamFeeder } from "./impact-data.js";
 
 const LOAD_TYPES = [
   ["switch", "Lights and switched loads"],
@@ -28,11 +28,13 @@ function circuitRow(data, circuit) {
   const { floors, suspected } = affectedBy(data, [main]);
   const labels = (list) => list.map((x) => `${x.label} (${x.floor.toLowerCase()})`);
   // Listed on the circuit, but not tested one by one. The pool branches have their own table.
-  const untested = isFeeder
-    ? []
-    : floors.flatMap((f) =>
-        f.rooms.flatMap((r) => r.loads.filter((l) => l.tentative).map((l) => `${l.label} (${r.room})`)),
-      );
+  const untested = floors.flatMap((f) =>
+    f.rooms.flatMap((r) =>
+      r.loads
+        .filter((l) => l.tentative && l.type !== "branch")
+        .map((l) => `${l.label} (${isFeeder ? l.note : r.room})`),
+    ),
+  );
   const loads = LOAD_TYPES.map(([type, title]) => line(title, circuit.display_groups?.[type] || []));
   return h(
     "tr",
@@ -45,7 +47,7 @@ function circuitRow(data, circuit) {
       loads,
       isFeeder && h("p", null, "Everything on the pool subpanel. Individual branch loads are not fully verified."),
       !isFeeder && !loads.some(Boolean) && h("p", { class: "print-untested" }, "No tested loads recorded."),
-      line("Not tested individually", untested, "print-untested"),
+      line(isFeeder ? "Pool breaker not confirmed" : "Not tested individually", untested, "print-untested"),
       line("Suspected, not tested", labels(suspected), "print-untested"),
       line(
         `⚠ Switch boxes that can stay live with only #${circuit.positions.join("/")} off`,
@@ -62,27 +64,23 @@ const stamp = (data) => [
   h("span", { class: "print-date" }),
 ];
 
-/** Everything whose breaker nobody has found, by floor. The pool branches have their own table. */
+/**
+ * Everything whose breaker nobody has found, by floor. The pool branches have their own table, and outlets and
+ * appliances in the pool house are in the row of the main breaker that feeds it.
+ */
 function unknownList(data) {
   const names = (floor) => [
     ...data.devices
       .filter((d) => d.floor === floor && d.breaker == null)
-      .map((d) => d.label + (d.pool_guess
-            ? ` (${d.pool_guess}, not confirmed)`
-            : d.suspected_breaker
-              ? ` (#${d.suspected_breaker} suspected)`
-              : "")),
+      .filter((d) => d.type === "switch" || !upstreamFeeder(data, floor, d.breaker))
+      .map((d) => d.label + (d.suspected_breaker ? ` (#${d.suspected_breaker} suspected)` : "")),
     // A switch whose load is known but not its own feed
     ...data.switch_box_groups
       .filter((b) => b.floor === floor && b.functions.some((f) => f.feed_unverified))
       .map((b) => `${b.location} (switch)`),
   ];
-  return FLOORS.map((floor) =>
-    line(floor === "Pool house" ? "Pool house, fed by " + feederText(data) : floor, names(floor), "print-floor"),
-  ).filter(Boolean);
+  return FLOORS.map((floor) => line(floor, names(floor), "print-floor")).filter(Boolean);
 }
-
-const feederText = ({ pool_subpanel: pool }) => "#" + pool.feeder.join("/");
 
 function renderPrintList(data) {
   q("print-list").replaceChildren(
@@ -114,7 +112,9 @@ function renderPrintList(data) {
       ),
     ),
   );
-  q("print-unknown").replaceChildren(...unknownList(data));
+  const unknown = unknownList(data);
+  q("print-unknown").replaceChildren(...unknown);
+  q("print-unknown").previousElementSibling.hidden = !unknown.length;
 }
 
 export function initPrint(data) {

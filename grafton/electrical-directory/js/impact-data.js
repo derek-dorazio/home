@@ -152,11 +152,19 @@ export function affectedBy(data, selected) {
   };
 
   for (const r of data.devices) {
-    const breakers = on(r.breaker);
+    let breakers = on(r.breaker);
+    // In the pool house, but on an unknown pool breaker. Switched loads are listed with their switch box.
+    const poolFed =
+      upstreamFeeder(data, r.floor, r.breaker) &&
+      selected.includes(feeder) &&
+      r.type !== "switch" &&
+      !r.suspected_breaker;
+    if (poolFed) breakers = [feeder];
     if (!breakers.length) continue;
     const { rooms } = floorEntry(r.floor);
     if (!rooms.has(r.room)) rooms.set(r.room, { room: r.room, loads: [] });
-    const note = r.status === "Confirmed" ? null : r.status;
+    const poolNote = r.pool_guess ? `${r.pool_guess}, not confirmed` : "pool breaker unknown";
+    const note = poolFed ? poolNote : r.status === "Confirmed" ? null : r.status;
     const tentative = !isConfirmed(r.status);
     rooms.get(r.room).loads.push({ type: r.type, label: r.label, breakers, note, tentative });
   }
