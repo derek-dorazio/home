@@ -1940,12 +1940,13 @@
       "functions": [
         {
           "description": "Backyard Ring camera (associated; wiring unverified)",
-          "breaker": null
+          "breaker": null,
+          "load_breaker": 12
         }
       ],
       "order_verified": false,
       "floor": "Second floor",
-      "order_note": "Single switch left of rear windows · Camera load #12 · Switch feed unverified",
+      "order_note": "Single switch left of rear windows.",
       "photo_details": []
     },
     {

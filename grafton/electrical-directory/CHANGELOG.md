@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Circuit cards name the switch box for every switched load, including loads with a single switch (#14).
+- Master bedroom camera control: links to #12 for the camera load again and highlights as tentative when #12 is off. The switch feed is still unverified (#15).
 - The page now renders from `data/panel-data.json` and `data/floorplans.json`; CSS and JavaScript are separate named files (#1).
 - Multi-location controls and outstanding investigations now show the current data; the old static lists were out of date. Landing sconces show #6.
 - Circuit #12: main cabinet lights link to the right under-sink box instead of the left one.

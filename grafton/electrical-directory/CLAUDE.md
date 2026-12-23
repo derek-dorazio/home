@@ -24,7 +24,7 @@ Modules talk through DOM attributes (`data-impact`, `data-control-group`, `data-
 ## Data model
 
 - `circuits[]`: `positions` (breaker numbers; 240V circuits have two), `amps`, `label`, `category`, `status`, `devices`, `confirmed_devices`, `display_groups` {switch, plug, appliance} (the loads shown on the card), `load_controls` {load name: {`boxes`, optional `highlight_group`}} (links a `display_groups` load to its switch boxes, main one first), `amps_verified: false` (panel shows `?A`), `excluded_devices[]` {description, actual_breaker}, `notes`.
-- `switch_box_groups[]`: index = **stable box ID** (`box-N` photo folders and floor plan `box` refer to it). `location`, `floor`, `gangs`, `functions[]` {description, breaker, control, optional `position` label} in left-to-right order, `order_verified`, `order_note`, `notes`, `photo_details[]` {path, label}.
+- `switch_box_groups[]`: index = **stable box ID** (`box-N` photo folders and floor plan `box` refer to it). `location`, `floor`, `gangs`, `functions[]` {description, breaker, control, optional `position` label, optional `load_breaker` (circuit of the controlled load when the switch's own feed is unverified; keep `breaker: null`)} in left-to-right order, `order_verified`, `order_note`, `notes`, `photo_details[]` {path, label}.
 - `room_index[]`: flat lookup {floor, room, type: switch|plug|appliance, label, breaker, status}.
 - `floorplans.json` {floor}: `svg` (architecture), `rooms`, `views` (zoom boxes), `markers[]` {id, kind, label, x, y, breaker, box, status}. All floors share a 660 × 485 coordinate system.
 - Also: `control_relationships`, `highlight_groups`, `pool_subpanel`, `replacement_tracker`, `spatial_notes`, `wiring_reference`.
