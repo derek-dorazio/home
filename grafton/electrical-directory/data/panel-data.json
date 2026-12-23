@@ -1,6 +1,6 @@
 {
   "panel": "Main Electrical Panel",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "circuits": [
     {
       "positions": [
@@ -868,13 +868,18 @@
       "amps": 20,
       "label": "Washer",
       "category": "appliance",
-      "devices": [],
+      "devices": [
+        "Washer"
+      ],
       "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
-        "appliance": []
-      }
+        "appliance": [
+          "Washer"
+        ]
+      },
+      "status": "Confirmed by panel label, not tested"
     },
     {
       "positions": [
@@ -1126,13 +1131,18 @@
       "amps": 30,
       "label": "Dryer",
       "category": "appliance",
-      "devices": [],
+      "devices": [
+        "Dryer"
+      ],
       "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
-        "appliance": []
-      }
+        "appliance": [
+          "Dryer"
+        ]
+      },
+      "status": "Confirmed by panel label, not tested"
     },
     {
       "positions": [
@@ -1276,13 +1286,18 @@
       "amps": 50,
       "label": "Range",
       "category": "appliance",
-      "devices": [],
+      "devices": [
+        "Range"
+      ],
       "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
-        "appliance": []
-      }
+        "appliance": [
+          "Range"
+        ]
+      },
+      "status": "Confirmed by panel label, not tested"
     },
     {
       "positions": [
@@ -1383,7 +1398,7 @@
     "Foyer wall outlet (not on #14)",
     "Hailey bathroom outlets, if separate from the kids shared bathroom outlets on #20",
     "Under-stair wall outlet near living room if separate from four tested outlets",
-    "Range (not on #12), washer, dryer, HVAC, boiler and likely Jacuzzi #18: known from the panel label only; testing deferred",
+    "HVAC, boiler and likely Jacuzzi #18: known from the panel label only; testing deferred",
     "Pool subpanel ratings and individual branch assignments; P2 landscape and P4/P6 pool house tentative",
     "Garage entry outer switch order; deck companion; Pico order/programming; Hailey bathroom box",
     "Master fan motor; smoke detectors; Madison and Hailey bedrooms and closets (#4 suspected); kids bathroom lights and fan; hall closet",
@@ -3236,6 +3251,30 @@
   ],
   "breaker_impact_highlighting": true,
   "room_index": [
+    {
+      "floor": "First floor",
+      "room": "Laundry",
+      "type": "appliance",
+      "label": "Washer",
+      "breaker": 21,
+      "status": "Confirmed by panel label, not tested"
+    },
+    {
+      "floor": "First floor",
+      "room": "Laundry",
+      "type": "appliance",
+      "label": "Dryer",
+      "breaker": 33,
+      "status": "Confirmed by panel label, not tested"
+    },
+    {
+      "floor": "First floor",
+      "room": "Kitchen",
+      "type": "appliance",
+      "label": "Range",
+      "breaker": 37,
+      "status": "Confirmed by panel label, not tested"
+    },
     {
       "floor": "First floor",
       "room": "Kitchen",

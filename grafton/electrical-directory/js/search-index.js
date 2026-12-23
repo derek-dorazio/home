@@ -1,6 +1,6 @@
 // What the search can find, and how a query matches it. No DOM access.
 import { breakerNumbers } from "./dom.js";
-import { deviceFeed, tentativeBreakers } from "./impact-data.js";
+import { deviceFeed, isConfirmed, tentativeBreakers } from "./impact-data.js";
 
 // What people type -> words used in the data. Only the query is expanded, so "chandelier" doesn't find every light.
 const SYNONYMS = {
@@ -340,7 +340,7 @@ export function buildIndex(data) {
       kind: "circuit",
       title: c.label,
       place: "Circuit on the main panel",
-      numberOnly: drawn, // that device is found by itself
+      numberOnly: drawn || isConfirmed(c.status), // that device is found by itself
       tested,
       // Notes that rule something out would match exactly what isn't on the circuit.
       note: c.notes && !/\b(no|not|withdrawn)\b/i.test(c.notes) ? c.notes : "",

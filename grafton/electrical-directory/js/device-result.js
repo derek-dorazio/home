@@ -2,7 +2,7 @@
 // search and by the list of a room's devices.
 import { feedHeading } from "./device-breakers.js";
 import { h } from "./dom.js";
-import { circuitCertainty, circuitFor } from "./impact-data.js";
+import { circuitCertainty, circuitFor, isConfirmed } from "./impact-data.js";
 
 /** What is known about the breaker, in one short line per fact. Never states more than the data does. */
 function certainty(data, item) {
@@ -28,11 +28,11 @@ function certainty(data, item) {
   if (!feed.breakers.length) return { level: "untested", text: "Needs testing" };
   if (feed.feedUnverified)
     return { level: "partial", text: "On this circuit's list, not tested individually" };
-  if (kind === "device" && status !== "Confirmed") return { level: "partial", text: status };
+  if (kind === "device" && !isConfirmed(status)) return { level: "partial", text: status };
   if (kind === "device")
     return feed.breakers.some((n) => circuitFor(data, n).amps_verified === false)
       ? { level: "partial", text: "Breaker confirmed, rating not verified" }
-      : { level: "confirmed", text: "Confirmed" };
+      : { level: "confirmed", text: status };
   // Switch boxes and circuits: how well the circuits were tested, not this box.
   const levels = feed.breakers.map((n) => circuitCertainty(circuitFor(data, n)));
   const worst = levels.find((l) => l.level === "untested") || levels[0];

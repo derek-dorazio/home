@@ -117,11 +117,14 @@ export function partlyLiveBoxes(data, selected) {
   });
 }
 
+/** Confirmed by a test ("Confirmed") or by the owner from the panel label, which the status then says. */
+export const isConfirmed = (status) => /^confirmed/i.test(status || "");
+
 /** How sure we are about a circuit's list. Even tested circuits may feed loads nobody has found yet. */
 export function circuitCertainty({ status = "" }) {
   if (/other loads possible/i.test(status))
     return { level: "partial", text: "Tested · other loads possible" };
-  if (/^confirmed/i.test(status)) return { level: "confirmed", text: "Confirmed" };
+  if (isConfirmed(status)) return { level: "confirmed", text: status };
   if (status) return { level: "partial", text: status };
   return { level: "untested", text: "Label only, not tested" };
 }
@@ -129,7 +132,7 @@ export function circuitCertainty({ status = "" }) {
 /**
  * Everything mapped to the given breakers (main circuit numbers, as strings).
  *   circuits:   the selected circuits, in the order given
- *   floors:     [{ floor, rooms: [{ room, loads: [{ type, label, breakers, tentative }] }],
+ *   floors:     [{ floor, rooms: [{ room, loads: [{ type, label, breakers, note, tentative }] }],
  *                  boxes: [{ id, location, note, switches: [{ slot, description, breakers, note, tentative }] }] }]
  *   labelOnly:  [{ floor, label, breakers }] for floor plan markers placed from a panel label, never tested
  *   suspected:  the same for markers suspected on a breaker, never tested; one entry per label
@@ -150,8 +153,8 @@ export function affectedBy(data, selected) {
     if (!breakers.length) continue;
     const { rooms } = floorEntry(r.floor);
     if (!rooms.has(r.room)) rooms.set(r.room, { room: r.room, loads: [] });
-    const tentative = r.status === "Confirmed" ? null : r.status;
-    rooms.get(r.room).loads.push({ type: r.type, label: r.label, breakers, tentative });
+    const note = r.status === "Confirmed" ? null : r.status;
+    rooms.get(r.room).loads.push({ type: r.type, label: r.label, breakers, note, tentative: !isConfirmed(r.status) });
   }
 
   data.switch_box_groups.forEach((box, id) => {
@@ -179,7 +182,8 @@ export function affectedBy(data, selected) {
         type: "branch",
         label: `${b.id} ${b.function}`,
         breakers: [feeder],
-        tentative: b.status,
+        note: b.status,
+        tentative: true,
       })),
     });
   }

@@ -23,7 +23,7 @@ function loadItem(load, tags) {
       null,
       h("span", { class: "sr-only" }, title + ": "),
       load.label,
-      load.tentative && h("small", null, ` · ${load.tentative}`),
+      load.note && h("small", null, ` · ${load.note}`),
       tags(load.breakers),
     ),
   );

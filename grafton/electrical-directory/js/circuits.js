@@ -1,7 +1,7 @@
 // Circuit detail cards, laid out in odd/even pairs like the panel.
 import { breakerNumbers, h, join, link, q } from "./dom.js";
 import { icon } from "./icons.js";
-import { partlyLiveBoxes } from "./impact-data.js";
+import { isConfirmed, partlyLiveBoxes } from "./impact-data.js";
 import { CATEGORY_COLORS } from "./panel.js";
 import { partlyLiveWarnings } from "./partly-live.js";
 
@@ -57,6 +57,11 @@ function controlRefs(circuit, boxes) {
   return refs.length ? h("div", { class: "gangrefs" }, "Controls: ", join(refs, " · ")) : null;
 }
 
+function loadsHeading({ status }, groups) {
+  if (!groups.length) return "Unverified label";
+  return isConfirmed(status) ? status : "Confirmed loads (observed power loss / restoration)";
+}
+
 function card(circuit, data) {
   const main = circuit.positions[0];
   const attrs = { id: "b" + main, "data-impact-card": main };
@@ -80,7 +85,7 @@ function card(circuit, data) {
     "article",
     attrs,
     h("h3", null, `${number} ${circuit.label}`),
-    h("p", null, groups.length ? "Confirmed loads (observed power loss / restoration)" : "Unverified label"),
+    h("p", null, loadsHeading(circuit, groups)),
     groups.length
       ? groups
       : h(
