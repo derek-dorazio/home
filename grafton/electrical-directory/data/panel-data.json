@@ -1107,10 +1107,22 @@
     {
       "id": "playroom-closet-light",
       "floor": "Basement",
-      "room": "Playroom closet",
+      "room": "Basement bedroom closet",
       "type": "switch",
-      "label": "Playroom closet light",
-      "breaker": 34,
+      "label": "Basement bedroom closet light",
+      "breaker": 14,
+      "status": "Confirmed",
+      "also_called": [
+        "Playroom closet light"
+      ]
+    },
+    {
+      "id": "basement-bedroom-closet-outlet",
+      "floor": "Basement",
+      "room": "Basement bedroom closet",
+      "type": "plug",
+      "label": "Basement bedroom closet outlet",
+      "breaker": 14,
       "status": "Confirmed"
     },
     {
@@ -2913,6 +2925,21 @@
         {
           "controls": [
             "attic-lights"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "floor": "Basement",
+      "location": "Basement bedroom closet",
+      "where": "Right of the closet.",
+      "gangs": 1,
+      "order_verified": true,
+      "functions": [
+        {
+          "controls": [
+            "playroom-closet-light"
           ]
         }
       ]

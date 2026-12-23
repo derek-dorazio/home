@@ -10,6 +10,7 @@
 - The master bathroom Jacuzzi is confirmed on #18, which was label only (#12).
 - The master bedroom switch for the Backyard Ring camera is confirmed on #12. It is the other end of the three-way in the family room box by the slider (#12).
 - The front bar beverage fridge in the basement is confirmed on #14 (#12).
+- The basement bedroom closet's light and outlet are confirmed on #14, and its light switch, light and outlet are on the plan. The light was listed as "Playroom closet light" on #34; searching for that name still finds it (#12).
 - The data was restructured so that each fact is written once: a device names its breaker, a switch names the devices it controls, and the page works out the rest (`js/model.js`). `check.py` rejects repeated facts and open questions. No breaker assignment changed (#62).
 - Devices have one name everywhere, on the circuit cards, switch boxes, floor plans and search. Loads with their own switch are listed separately, such as the family room fan's light and motor or the parts of the basement bathroom (#62).
 - Free-text notes are gone. Switch boxes keep their location, and safety warnings are shown as warnings: #16 cuts the Internet, the #1 label also names the smoke detectors, and the front door's left switch is a dimmer on an outlet (#62).

@@ -2244,6 +2244,30 @@
         "y": 81,
         "inset": true,
         "original": "basement-55"
+      },
+      {
+        "id": "basement-88",
+        "kind": "light",
+        "device": "playroom-closet-light",
+        "x": 281,
+        "y": 284,
+        "estimate": true
+      },
+      {
+        "id": "basement-89",
+        "kind": "plug",
+        "device": "basement-bedroom-closet-outlet",
+        "x": 275,
+        "y": 303,
+        "estimate": true
+      },
+      {
+        "id": "basement-90",
+        "kind": "switch",
+        "box": 53,
+        "x": 300,
+        "y": 281,
+        "estimate": true
       }
     ],
     "note": "Reviewed basement · Dotted outlines indicate approximate positions. Some symbols represent grouped outlets. The inset repeats the four nook connections. Select a symbol to see its circuits and controls.",
@@ -2295,7 +2319,8 @@
         "Far end of basement hallway"
       ],
       "Bedroom": [
-        "Basement bedroom"
+        "Basement bedroom",
+        "Basement bedroom closet"
       ],
       "Bathroom": [
         "Basement bathroom"
