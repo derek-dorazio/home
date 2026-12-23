@@ -1493,6 +1493,15 @@
       "status": "Confirmed"
     },
     {
+      "id": "upstairs-hallway-outlet-below-attic-switch",
+      "floor": "Second floor",
+      "room": "Hallway outside kids bathroom",
+      "type": "plug",
+      "label": "Upstairs hallway outlet below the attic light switch",
+      "breaker": 6,
+      "status": "Confirmed"
+    },
+    {
       "id": "rear-garage-outlet-behind-laundry-counter",
       "floor": "First floor",
       "room": "Garage",

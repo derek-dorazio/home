@@ -1425,6 +1425,13 @@
         "device": "second-floor-kids-shared-bathroom-outlets",
         "x": 305,
         "y": 248
+      },
+      {
+        "id": "second-floor-71",
+        "kind": "plug",
+        "device": "upstairs-hallway-outlet-below-attic-switch",
+        "x": 308,
+        "y": 306
       }
     ],
     "note": "Reviewed layout · Outlet symbols indicate wall coverage where counts are unknown. Select a fixture for its switches. Fan motors and lights have separate controls.",
