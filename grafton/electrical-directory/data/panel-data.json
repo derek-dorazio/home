@@ -1457,6 +1457,15 @@
       ]
     },
     {
+      "id": "attic-lights",
+      "floor": "Second floor",
+      "room": "Attic",
+      "type": "switch",
+      "label": "Attic lights",
+      "breaker": 6,
+      "status": "Confirmed"
+    },
+    {
       "id": "rear-garage-outlet-behind-laundry-counter",
       "floor": "First floor",
       "room": "Garage",
@@ -2870,6 +2879,21 @@
             "corner-seating-nook-overhead-lights"
           ],
           "control": "Wired switch"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "floor": "Second floor",
+      "location": "Hallway outside kids bathroom",
+      "where": "Right of the kids bathroom door, between the door and the right sconce.",
+      "gangs": 1,
+      "order_verified": true,
+      "functions": [
+        {
+          "controls": [
+            "attic-lights"
+          ]
         }
       ]
     }
