@@ -162,9 +162,6 @@
   margin: 4px 0;
   font-size: 13px;
 }
-#impact-panel-body .excluded li {
-  display: block;
-}
 .sr-only {
   position: absolute;
   width: 1px;

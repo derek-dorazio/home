@@ -16,7 +16,6 @@
         "Small closet light"
       ],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [
           "Both master hallway ceiling lights",
@@ -73,7 +72,6 @@
         "Exhaust fan"
       ],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [
           "Ceiling fan light",
@@ -148,12 +146,6 @@
         "Kitchen dishwasher"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Garbage disposal",
-          "actual_breaker": 17
-        }
-      ],
       "original_label": "Disposal",
       "confirmed_devices": [
         "Kitchen dishwasher"
@@ -176,7 +168,6 @@
       "category": "mixed",
       "devices": [],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -192,7 +183,6 @@
       "category": "hvac",
       "devices": [],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -213,7 +203,6 @@
         "Upstairs landing sconces"
       ],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [
           "Jackson ceiling light",
@@ -267,7 +256,6 @@
         "Basement staircase light"
       ],
       "verified": false,
-      "excluded_devices": [],
       "original_label": "Basement",
       "confirmed_devices": [
         "Basement front lounge main ceiling lights",
@@ -315,113 +303,6 @@
         "First-floor half bath lighting switches"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Powder room outlet",
-          "actual_breaker": 20
-        },
-        {
-          "description": "Hallway lights",
-          "actual_breaker": 13
-        },
-        {
-          "description": "Hallway outlets",
-          "actual_breaker": 14
-        },
-        {
-          "description": "Pantry outlet",
-          "actual_breaker": 25
-        },
-        {
-          "description": "Kitchen table chandelier",
-          "actual_breaker": 9
-        },
-        {
-          "description": "Kitchen main, refrigerator and sink recessed lights",
-          "actual_breaker": 12
-        },
-        {
-          "description": "Main kitchen cabinet lights",
-          "actual_breaker": 12
-        },
-        {
-          "description": "Kitchen island recessed lights",
-          "actual_breaker": 13
-        },
-        {
-          "description": "Cabinet lights near refrigerator",
-          "actual_breaker": 13
-        },
-        {
-          "description": "Cabinet power strips near refrigerator and kitchen island outlet",
-          "actual_breaker": 19
-        },
-        {
-          "description": "Kitchen table wall outlets",
-          "actual_breaker": 22
-        },
-        {
-          "description": "Outlet at end of sink bar and power strip under bar",
-          "actual_breaker": 23
-        },
-        {
-          "description": "Main kitchen cabinet power strips",
-          "actual_breaker": 25
-        },
-        {
-          "description": "Dishwasher",
-          "actual_breaker": 3
-        },
-        {
-          "description": "Microwave",
-          "actual_breaker": 10
-        },
-        {
-          "description": "Garbage disposal",
-          "actual_breaker": 17
-        },
-        {
-          "description": "Range hood",
-          "actual_breaker": 27
-        },
-        {
-          "description": "Kitchen refrigerator",
-          "actual_breaker": 29
-        },
-        {
-          "description": "Laundry room light",
-          "actual_breaker": 12
-        },
-        {
-          "description": "Basement bar rear outlets, pendant lights and rear recessed lights",
-          "actual_breaker": 34
-        },
-        {
-          "description": "Living room lights",
-          "actual_breaker": 14,
-          "shared_box_confirmed": false
-        },
-        {
-          "description": "Living room outlets",
-          "actual_breaker": 14,
-          "shared_box_confirmed": false
-        },
-        {
-          "description": "Basement family room recessed lights",
-          "actual_breaker": 12,
-          "shared_box_confirmed": false
-        },
-        {
-          "description": "Basement bar front outlets",
-          "actual_breaker": 14,
-          "shared_box_confirmed": false
-        },
-        {
-          "description": "Basement bar recessed lights above bar",
-          "actual_breaker": 14,
-          "shared_box_confirmed": false
-        }
-      ],
       "original_label": "Powder room / kitchen lights",
       "status": "Tested loads; other loads possible",
       "confirmed_devices": [
@@ -457,7 +338,6 @@
         "Family room fireplace accent lights"
       ],
       "verified": false,
-      "excluded_devices": [],
       "original_label": "Family / kitchen lights",
       "confirmed_devices": [
         "Kitchen table chandelier",
@@ -515,7 +395,6 @@
         "Kitchen microwave"
       ],
       "verified": false,
-      "excluded_devices": [],
       "original_label": "Family room plugs",
       "confirmed_devices": [
         "Kitchen microwave"
@@ -538,7 +417,6 @@
       "category": "hvac",
       "devices": [],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -569,118 +447,6 @@
         "Basement walkout exterior light and switch"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Kitchen island recessed lights",
-          "actual_breaker": 13
-        },
-        {
-          "description": "Range hood",
-          "actual_breaker": 27
-        },
-        {
-          "description": "Cabinet lights near refrigerator",
-          "actual_breaker": 13
-        },
-        {
-          "description": "Cabinet outlets near refrigerator",
-          "actual_breaker": 19
-        },
-        {
-          "description": "Outlets under main kitchen cabinets",
-          "actual_breaker": 25
-        },
-        {
-          "description": "Kitchen island outlet",
-          "actual_breaker": 19
-        },
-        {
-          "description": "Outlet on bar next to sink",
-          "actual_breaker": 23
-        },
-        {
-          "description": "Wall outlets next to kitchen table",
-          "actual_breaker": 22
-        },
-        {
-          "description": "Chandelier over kitchen table",
-          "actual_breaker": 9
-        },
-        {
-          "description": "Garbage disposal",
-          "actual_breaker": 17
-        },
-        {
-          "description": "Dishwasher",
-          "actual_breaker": 3
-        },
-        {
-          "description": "Stove (panel label says #37/39, not tested)",
-          "actual_breaker": null,
-          "shared_box_confirmed": false
-        },
-        {
-          "description": "Pantry outlet",
-          "actual_breaker": 25
-        },
-        {
-          "description": "Back hallway wall outlet",
-          "actual_breaker": 14
-        },
-        {
-          "description": "Laundry room outlet",
-          "actual_breaker": null,
-          "shared_box_confirmed": false
-        },
-        {
-          "description": "Garage wall outlets",
-          "actual_breaker": null,
-          "shared_box_confirmed": false
-        },
-        {
-          "description": "Basement family room outlets",
-          "actual_breaker": 40
-        },
-        {
-          "description": "Basement bar pendant lights",
-          "actual_breaker": 34
-        },
-        {
-          "description": "Basement bar recessed lights behind bar",
-          "actual_breaker": 34
-        },
-        {
-          "description": "Basement bar rear outlets",
-          "actual_breaker": 34
-        },
-        {
-          "description": "Garage entry hallway light and switch",
-          "actual_breaker": 13
-        },
-        {
-          "description": "Family room main recessed lights",
-          "actual_breaker": 9
-        },
-        {
-          "description": "Powder room lighting switches",
-          "actual_breaker": 8,
-          "shared_box_confirmed": false
-        },
-        {
-          "description": "Powder room outlet",
-          "actual_breaker": 20
-        },
-        {
-          "description": "Basement bar front outlets",
-          "actual_breaker": 14,
-          "shared_box_confirmed": false
-        },
-        {
-          "description": "Basement bar recessed lights above bar",
-          "actual_breaker": 14,
-          "shared_box_confirmed": false
-        }
-      ],
       "original_label": "Garage lights",
       "status": "Tested loads; other loads possible",
       "confirmed_devices": [
@@ -808,24 +574,6 @@
         "Upper and lower cabinet lights by refrigerator"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Dining side wall outlets",
-          "actual_breaker": 22
-        },
-        {
-          "description": "Other dining wall outlets",
-          "actual_breaker": 31
-        },
-        {
-          "description": "Kitchen table chandelier",
-          "actual_breaker": 9
-        },
-        {
-          "description": "Main kitchen recessed lights",
-          "actual_breaker": 12
-        }
-      ],
       "original_label": "Dining / kitchen lights",
       "confirmed_devices": [
         "Dining room chandelier and recessed lights",
@@ -902,34 +650,6 @@
         "Gym main ceiling lights",
         "Basement hallway lights"
       ],
-      "excluded_devices": [
-        {
-          "description": "Foyer outlet",
-          "actual_breaker": null,
-          "shared_box_confirmed": false
-        },
-        {
-          "description": "Foyer switch for upstairs lights",
-          "actual_breaker": 6,
-          "shared_box_confirmed": true
-        },
-        {
-          "description": "Basement bar rear outlets",
-          "actual_breaker": 34
-        },
-        {
-          "description": "Basement bar pendant lights",
-          "actual_breaker": 34
-        },
-        {
-          "description": "Basement bar recessed lights behind bar",
-          "actual_breaker": 34
-        },
-        {
-          "description": "Right front exterior outlet (unswitched; facing out)",
-          "actual_breaker": 16
-        }
-      ],
       "status": "Tested loads; other loads possible",
       "original_label": "Living room / foyer / entry",
       "display_groups": {
@@ -1003,7 +723,6 @@
       "category": "hvac",
       "devices": [],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -1024,16 +743,6 @@
         "Right front exterior outlet (unswitched; facing out)"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Breaker closet light",
-          "actual_breaker": 7
-        },
-        {
-          "description": "Left front exterior outlet (switched Christmas lights; facing out)",
-          "actual_breaker": 14
-        }
-      ],
       "original_label": "Panel GFI / outside",
       "confirmed_devices": [
         "Breaker closet outlets",
@@ -1066,12 +775,6 @@
         "Kitchen garbage disposal"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Dishwasher",
-          "actual_breaker": 3
-        }
-      ],
       "original_label": "Dishwasher",
       "confirmed_devices": [
         "Kitchen garbage disposal"
@@ -1094,7 +797,6 @@
       "category": "specialty",
       "devices": [],
       "verified": false,
-      "excluded_devices": [],
       "notes": "Likely master bathroom Jacuzzi; deferred.",
       "display_groups": {
         "switch": [],
@@ -1114,16 +816,6 @@
         "Island outlet"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Main cabinet power strips",
-          "actual_breaker": 25
-        },
-        {
-          "description": "Kitchen table outlets",
-          "actual_breaker": 22
-        }
-      ],
       "original_label": "Kitchen plugs",
       "confirmed_devices": [
         "Under-cabinet power strips by refrigerator",
@@ -1152,7 +844,6 @@
         "Master bathroom outlets"
       ],
       "verified": false,
-      "excluded_devices": [],
       "original_label": "Bath GFI plugs",
       "confirmed_devices": [
         "First-floor half bath GFCI outlet",
@@ -1179,7 +870,6 @@
       "category": "appliance",
       "devices": [],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -1198,12 +888,6 @@
         "Both dining room side exterior wall outlets"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Other dining room wall outlets",
-          "actual_breaker": 31
-        }
-      ],
       "original_label": "Dinette",
       "confirmed_devices": [
         "Kitchen table wall outlets",
@@ -1231,16 +915,6 @@
         "Power strip under bar facing family room"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Main cabinet power strips",
-          "actual_breaker": 25
-        },
-        {
-          "description": "Kitchen table outlets",
-          "actual_breaker": 22
-        }
-      ],
       "original_label": "Kitchen plugs",
       "confirmed_devices": [
         "Outlet at end of sink bar",
@@ -1266,7 +940,6 @@
       "category": "hvac",
       "devices": [],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -1285,12 +958,6 @@
         "Pantry outlet"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Kitchen table outlets",
-          "actual_breaker": 22
-        }
-      ],
       "original_label": "Kitchen plugs",
       "confirmed_devices": [
         "Main under-cabinet power strips",
@@ -1317,7 +984,6 @@
         "Range hood fan and light"
       ],
       "verified": false,
-      "excluded_devices": [],
       "original_label": "Microwave",
       "confirmed_devices": [
         "Range hood fan and light"
@@ -1341,7 +1007,6 @@
       "category": "hvac",
       "devices": [],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -1359,16 +1024,6 @@
         "Kitchen refrigerator"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Refrigerator-area power strips",
-          "actual_breaker": 19
-        },
-        {
-          "description": "Refrigerator-area cabinet lights",
-          "actual_breaker": 13
-        }
-      ],
       "original_label": "Fridge plug",
       "confirmed_devices": [
         "Kitchen refrigerator"
@@ -1395,12 +1050,6 @@
         "Wall dividing dining room and kitchen outlet"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Dining side wall outlets",
-          "actual_breaker": 22
-        }
-      ],
       "original_label": "Dining plugs",
       "confirmed_devices": [
         "Front exterior wall outlet",
@@ -1434,24 +1083,6 @@
         "Closet light at end of basement hallway"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Gym main ceiling lights",
-          "actual_breaker": 14
-        },
-        {
-          "description": "Under-stair cubby light and outlet",
-          "actual_breaker": 34
-        },
-        {
-          "description": "Beverage nook right outlets",
-          "actual_breaker": 34
-        },
-        {
-          "description": "Couch lights and outlets",
-          "actual_breaker": 34
-        }
-      ],
       "original_label": "Gym",
       "confirmed_devices": [
         "Gym wall outlets",
@@ -1497,7 +1128,6 @@
       "category": "appliance",
       "devices": [],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -1527,20 +1157,6 @@
         "Basement bathroom lights, outlet, exhaust fan and shower light"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "Beverage mini fridge and left outlet",
-          "actual_breaker": 32
-        },
-        {
-          "description": "Front bar outlets and recessed lights",
-          "actual_breaker": 14
-        },
-        {
-          "description": "Gym outlets and oil tank closet light",
-          "actual_breaker": 32
-        }
-      ],
       "original_label": "Basement refrigerator / lights",
       "confirmed_devices": [
         "Two right beverage counter outlets",
@@ -1642,7 +1258,6 @@
         "60A feeder to pool subpanel"
       ],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -1663,7 +1278,6 @@
       "category": "appliance",
       "devices": [],
       "verified": false,
-      "excluded_devices": [],
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -1683,16 +1297,6 @@
         "LED accent lighting plugged into corner nook outlet"
       ],
       "verified": false,
-      "excluded_devices": [
-        {
-          "description": "TV room main recessed lights",
-          "actual_breaker": 12
-        },
-        {
-          "description": "Under-stair cubby",
-          "actual_breaker": 34
-        }
-      ],
       "original_label": "Basement TV room",
       "confirmed_devices": [
         "Basement TV room wall outlets",
@@ -1771,15 +1375,15 @@
     ]
   },
   "pending": [
-    "Laundry room outlet (excluded from #12 earlier; try #16 or #21)",
-    "Garage wall outlets and garage refrigerator",
+    "Laundry room outlet (not on #12; try #16 or #21)",
+    "Garage wall outlets (not on #12) and garage refrigerator",
     "Exterior outlet beside the family room slider",
     "Kitchen under-bar outlet, if separate from the power strip on #23",
     "Front bar beverage fridge in the basement (not the beverage nook fridge on #32)",
-    "Foyer wall outlet",
+    "Foyer wall outlet (not on #14)",
     "Hailey bathroom outlets, if separate from the kids shared bathroom outlets on #20",
     "Under-stair wall outlet near living room if separate from four tested outlets",
-    "Range, washer, dryer, HVAC, boiler and likely Jacuzzi #18: known from the panel label only; testing deferred",
+    "Range (not on #12), washer, dryer, HVAC, boiler and likely Jacuzzi #18: known from the panel label only; testing deferred",
     "Pool subpanel ratings and individual branch assignments; P2 landscape and P4/P6 pool house tentative",
     "Garage entry outer switch order; deck companion; Pico order/programming; Hailey bathroom box",
     "Master fan motor; smoke detectors; Madison and Hailey bedrooms and closets (#4 suspected); kids bathroom lights and fan; hall closet",

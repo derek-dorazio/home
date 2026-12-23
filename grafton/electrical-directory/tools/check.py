@@ -87,8 +87,8 @@ def check_index(i, seq, where):
 
 for c in circuits:
     name = f"circuit #{c['positions'][0]}"
-    for x in c.get("excluded_devices", []):
-        check_breaker(x.get("actual_breaker"), f"{name} excluded device '{x['description']}'")
+    if "excluded_devices" in c:
+        fail(f"{name}: excluded_devices is retired; record the device on its own circuit, or in pending if unknown")
     shown = [d for loads in c.get("display_groups", {}).values() for d in loads]
     # The breaker impact panel lists loads from room_index, so a gap there would hide an affected device
     for label in shown:
