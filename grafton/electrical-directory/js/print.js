@@ -25,7 +25,7 @@ function circuitRow(data, circuit) {
   const main = String(circuit.positions[0]);
   const isFeeder = circuit.positions[0] === data.pool_subpanel.feeder[0];
   const certainty = circuitCertainty(circuit);
-  const { floors, labelOnly, suspected } = affectedBy(data, [main]);
+  const { floors, suspected } = affectedBy(data, [main]);
   const labels = (list) => list.map((x) => `${x.label} (${x.floor.toLowerCase()})`);
   // Listed on the circuit, but not tested one by one. The pool branches have their own table.
   const untested = isFeeder
@@ -46,13 +46,12 @@ function circuitRow(data, circuit) {
       isFeeder && h("p", null, "Everything on the pool subpanel. Individual branch loads are not fully verified."),
       !isFeeder && !loads.some(Boolean) && h("p", { class: "print-untested" }, "No tested loads recorded."),
       line("Not tested individually", untested, "print-untested"),
-      line("Label only, not tested", labels(labelOnly), "print-untested"),
       line("Suspected, not tested", labels(suspected), "print-untested"),
       line(
         `⚠ Switch boxes that can stay live with only #${circuit.positions.join("/")} off`,
         partlyLiveBoxes(data, [main]).map(liveBox),
       ),
-      circuit.notes && h("p", null, h("strong", null, "Note: "), circuit.notes),
+      circuit.warning && h("p", null, h("strong", null, "⚠ "), circuit.warning),
     ),
   );
 }
@@ -64,16 +63,15 @@ const stamp = (data) => [
 ];
 
 /** Everything whose breaker nobody has found, by floor. The pool branches have their own table. */
-function unknownList(data, index) {
-  const unknown = index.devices.filter((x) => !x.feed.breakers.length);
+function unknownList(data) {
   const names = (floor) => [
-    ...unknown
-      .filter((x) => x.floor === floor)
-      .map((x) => (x.room && !x.title.startsWith(x.room) ? `${x.title} (${x.room})` : x.title)),
+    ...data.devices
+      .filter((d) => d.floor === floor && d.breaker == null)
+      .map((d) => d.label + (d.suspected_breaker ? ` (#${d.suspected_breaker} suspected)` : "")),
     // A switch whose load is known but not its own feed
     ...data.switch_box_groups
-      .filter((b) => b.floor === floor)
-      .flatMap((b) => b.functions.filter((f) => f.load_breaker != null).map(() => `${b.location} (switch)`)),
+      .filter((b) => b.floor === floor && b.functions.some((f) => f.feed_unverified))
+      .map((b) => `${b.location} (switch)`),
   ];
   return FLOORS.map((floor) =>
     line(floor === "Pool house" ? "Pool house, fed by " + feederText(data) : floor, names(floor), "print-floor"),
@@ -82,7 +80,7 @@ function unknownList(data, index) {
 
 const feederText = ({ pool_subpanel: pool }) => "#" + pool.feeder.join("/");
 
-function renderPrintList(data, index) {
+function renderPrintList(data) {
   q("print-list").replaceChildren(
     h(
       "table",
@@ -112,13 +110,12 @@ function renderPrintList(data, index) {
       ),
     ),
   );
-  q("print-unknown").replaceChildren(...unknownList(data, index));
+  q("print-unknown").replaceChildren(...unknownList(data));
 }
 
-/** `index` is what the search can find; the devices without a breaker come from it. */
-export function initPrint(data, index) {
+export function initPrint(data) {
   q("print-stamp").replaceChildren(...stamp(data));
-  renderPrintList(data, index);
+  renderPrintList(data);
 
   const setDate = () => {
     for (const x of document.querySelectorAll(".print-date")) x.textContent = longDate(new Date());

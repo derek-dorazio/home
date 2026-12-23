@@ -50,7 +50,7 @@ export function markerTentativeBreakers(data, floor, marker) {
 /**
  * What is known about the breaker behind a floor plan marker.
  *   breakers:        mapped breaker numbers, empty when unknown
- *   labelOnly:       the breaker comes from the panel label and was never tested
+ *   labelOnly:       set by the search, for a circuit that only its panel label describes
  *   feedUnverified:  mapped with its circuit, but this device was not tested individually
  *   loadBreakers:    circuits of the load a switch controls, when the switch's own feed is unverified
  *   suspectedBreakers: breakers someone suspects, never tested
@@ -67,7 +67,7 @@ export function deviceFeed(data, floor, marker) {
   const known = breakers.length > 0;
   return {
     breakers,
-    labelOnly: Boolean(marker.label_only),
+    labelOnly: false,
     feedUnverified: Boolean(marker.feed_unverified),
     loadBreakers: known ? [] : [...new Set(unfed.flatMap((f) => breakerNumbers(f.load_breaker)))],
     suspectedBreakers: known ? [] : breakerNumbers(marker.suspected_breaker),
@@ -134,8 +134,7 @@ export function circuitCertainty({ status = "" }) {
  *   circuits:   the selected circuits, in the order given
  *   floors:     [{ floor, rooms: [{ room, loads: [{ type, label, breakers, note, tentative }] }],
  *                  boxes: [{ id, location, note, switches: [{ slot, description, breakers, note, tentative }] }] }]
- *   labelOnly:  [{ floor, label, breakers }] for floor plan markers placed from a panel label, never tested
- *   suspected:  the same for markers suspected on a breaker, never tested; one entry per label
+ *   suspected:  [{ floor, label, breakers }] for devices suspected on a breaker, never tested
  *   partlyLive: see partlyLiveBoxes
  */
 export function affectedBy(data, selected) {
@@ -148,7 +147,7 @@ export function affectedBy(data, selected) {
     return floors.get(floor);
   };
 
-  for (const r of data.room_index) {
+  for (const r of data.devices) {
     const breakers = on(r.breaker);
     if (!breakers.length) continue;
     const { rooms } = floorEntry(r.floor);
@@ -189,18 +188,9 @@ export function affectedBy(data, selected) {
     });
   }
 
-  // Other markers are drawings of loads already listed above (check.py makes sure of it).
-  const untested = (breakerOf) => {
-    const found = new Map(); // several markers can draw one group of outlets
-    for (const [floor, { markers }] of Object.entries(data.floorplans))
-      for (const m of markers) {
-        const breakers = on(breakerOf(m));
-        if (breakers.length) found.set(`${floor}/${m.label}`, { floor, label: m.label, breakers });
-      }
-    return [...found.values()];
-  };
-  const labelOnly = untested((m) => m.label_only && m.breaker);
-  const suspected = untested((m) => m.suspected_breaker);
+  const suspected = data.devices
+    .map((d) => ({ floor: d.floor, label: d.label, breakers: on(d.suspected_breaker) }))
+    .filter((d) => d.breakers.length);
 
   const circuits = selected.map((n) => data.circuits.find((c) => String(c.positions[0]) === n));
 
@@ -208,7 +198,6 @@ export function affectedBy(data, selected) {
   return {
     circuits,
     partlyLive: partlyLiveBoxes(data, selected),
-    labelOnly,
     suspected,
     floors: order.flatMap((name) => {
       const f = floors.get(name);

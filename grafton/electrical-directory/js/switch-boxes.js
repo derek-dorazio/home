@@ -1,10 +1,19 @@
 // Switch box directory. A box's index in switch_box_groups is its stable ID (#gangN, box-N photo folders).
 import { breakerNumbers, h, join, link, q } from "./dom.js";
 import { deviceDrawing } from "./icons.js";
-import { FLOORS, isWireless, tentativeBreakers, wiredBreakers } from "./impact-data.js";
+import { FLOORS, isWireless, tentativeBreakers, upstreamFeeder, wiredBreakers } from "./impact-data.js";
+
+/** Where a switch is in its box, in the order somebody has checked. */
+function position({ functions, order_verified: checked }, i) {
+  const n = functions.length;
+  if (n === 1) return "Single";
+  if (!checked) return `${i + 1} · order not confirmed`;
+  if (n > 3) return `${i + 1} of ${n} from left`;
+  return i === 0 ? "Left" : i === n - 1 ? "Right" : "Middle";
+}
 
 function slot(box, f, boxId, slotId, data) {
-  const control = f.control || "Wired switch (type not verified)";
+  const { control } = f;
   const breakers = breakerNumbers(f.breaker);
   const tentative = tentativeBreakers(data, box.floor, f);
   const linked = data.highlight_groups.flatMap((g, i) =>
@@ -23,7 +32,7 @@ function slot(box, f, boxId, slotId, data) {
       ...interactive,
     },
     deviceDrawing(control),
-    h("small", null, f.position || `${slotId + 1} · ${box.order_verified ? "LTR" : "order not confirmed"}`),
+    h("small", null, f.position || position(box, slotId)),
     h(
       "b",
       null,
@@ -66,6 +75,7 @@ function gallery(photos) {
 
 function card(box, id, data) {
   const { known, unknown } = wiredBreakers(box);
+  const feeder = box.functions.map((f) => upstreamFeeder(data, box.floor, f.breaker)).find(Boolean);
   const loadOnly = [...new Set(box.functions.flatMap((f) => breakerNumbers(f.load_breaker)))];
   return h(
     "article",
@@ -94,13 +104,21 @@ function card(box, id, data) {
         ),
         " · switch feed unverified",
       ),
-    box.order_note?.trim() && h("p", null, box.order_note.trim()),
+    box.where && h("p", null, box.where),
+    box.warning && h("p", { class: "warn" }, "⚠ ", box.warning),
+    feeder &&
+      h(
+        "p",
+        null,
+        "Fed through the pool subpanel by main ",
+        link("#" + data.pool_subpanel.feeder.join("/"), "b" + feeder),
+        ", branch unknown",
+      ),
     h(
       "div",
       { class: "gangslots" },
       box.functions.map((f, i) => slot(box, f, id, i, data)),
     ),
-    box.notes && h("p", null, box.notes),
     h("button", { class: "locate-box", "data-box-details": id }, "Open details"),
     h("button", { class: "locate-box", "data-locate": id }, "Locate on floor plan"),
     (known.length > 1 || unknown) &&

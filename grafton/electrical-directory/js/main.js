@@ -30,7 +30,7 @@ async function start() {
   const openOnPlan = initFloorPlans(data, index);
   initSearch(data, index, openOnPlan); // after the side panels, which get the Escape key first
 
-  initPrint(data, index);
+  initPrint(data);
 
   // The browser looked for the #target before it was rendered, so go to it now.
   q(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });

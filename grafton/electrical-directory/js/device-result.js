@@ -25,7 +25,7 @@ function certainty(data, item) {
       level: "untested",
       text: `Downstream of main ${name(feed.feeder)}, branch unknown`,
     };
-  if (!feed.breakers.length) return { level: "untested", text: "Needs testing" };
+  if (!feed.breakers.length) return { level: "untested", text: "Not tested" };
   if (feed.feedUnverified)
     return { level: "partial", text: "On this circuit's list, not tested individually" };
   if (kind === "device" && !isConfirmed(status)) return { level: "partial", text: status };
