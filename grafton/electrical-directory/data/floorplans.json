@@ -1127,11 +1127,12 @@
       {
         "id": "first-floor-99",
         "kind": "appliance",
-        "label": "Range — dedicated circuit unverified",
+        "label": "Range — label only",
         "x": 275,
         "y": 283,
-        "breaker": null,
-        "status": "Approximate position"
+        "breaker": 37,
+        "status": "Original label only; not tested",
+        "label_only": true
       },
       {
         "id": "first-floor-100",
@@ -1156,11 +1157,12 @@
       {
         "id": "first-floor-102",
         "kind": "appliance",
-        "label": "Dryer — dedicated circuit unverified",
+        "label": "Dryer — label only",
         "x": 465,
         "y": 300,
-        "breaker": null,
-        "status": "Approximate position"
+        "breaker": 33,
+        "status": "Original label only; not tested",
+        "label_only": true
       },
       {
         "id": "first-floor-103",

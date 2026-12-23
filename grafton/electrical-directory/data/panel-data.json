@@ -333,19 +333,68 @@
           "actual_breaker": 25
         },
         {
-          "description": "Kitchen tested devices",
-          "actual_breaker": null,
-          "shared_box_confirmed": false
+          "description": "Kitchen table chandelier",
+          "actual_breaker": 9
         },
         {
-          "description": "Laundry room tested devices",
-          "actual_breaker": null,
-          "shared_box_confirmed": false
+          "description": "Kitchen main, refrigerator and sink recessed lights",
+          "actual_breaker": 12
+        },
+        {
+          "description": "Main kitchen cabinet lights",
+          "actual_breaker": 12
+        },
+        {
+          "description": "Kitchen island recessed lights",
+          "actual_breaker": 13
+        },
+        {
+          "description": "Cabinet lights near refrigerator",
+          "actual_breaker": 13
+        },
+        {
+          "description": "Cabinet power strips near refrigerator and kitchen island outlet",
+          "actual_breaker": 19
+        },
+        {
+          "description": "Kitchen table wall outlets",
+          "actual_breaker": 22
+        },
+        {
+          "description": "Outlet at end of sink bar and power strip under bar",
+          "actual_breaker": 23
+        },
+        {
+          "description": "Main kitchen cabinet power strips",
+          "actual_breaker": 25
+        },
+        {
+          "description": "Dishwasher",
+          "actual_breaker": 3
+        },
+        {
+          "description": "Microwave",
+          "actual_breaker": 10
+        },
+        {
+          "description": "Garbage disposal",
+          "actual_breaker": 17
+        },
+        {
+          "description": "Range hood",
+          "actual_breaker": 27
+        },
+        {
+          "description": "Kitchen refrigerator",
+          "actual_breaker": 29
+        },
+        {
+          "description": "Laundry room light",
+          "actual_breaker": 12
         },
         {
           "description": "Basement bar rear outlets, pendant lights and rear recessed lights",
-          "actual_breaker": null,
-          "shared_box_confirmed": false
+          "actual_breaker": 34
         },
         {
           "description": "Living room lights",
@@ -378,7 +427,7 @@
       "confirmed_devices": [
         "First-floor half bath lighting switches"
       ],
-      "notes": "Original label also mentions kitchen lights; no kitchen loads confirmed.",
+      "notes": "Original label also mentions kitchen lights; those are confirmed on #9, #12 and #13.",
       "display_groups": {
         "switch": [
           "First-floor half bath lighting switches"
@@ -566,7 +615,7 @@
           "actual_breaker": 3
         },
         {
-          "description": "Stove",
+          "description": "Stove (panel label says #37/39, not tested)",
           "actual_breaker": null,
           "shared_box_confirmed": false
         },
@@ -1723,14 +1772,17 @@
   },
   "pending": [
     "Laundry room outlet (excluded from #12 earlier; try #16 or #21)",
-    "Garage wall outlets",
+    "Garage wall outlets and garage refrigerator",
+    "Exterior outlet beside the family room slider",
+    "Kitchen under-bar outlet, if separate from the power strip on #23",
+    "Front bar beverage fridge in the basement (not the beverage nook fridge on #32)",
     "Foyer wall outlet",
-    "Hailey bathroom outlets; upstairs room circuits and switch boxes",
+    "Hailey bathroom outlets, if separate from the kids shared bathroom outlets on #20",
     "Under-stair wall outlet near living room if separate from four tested outlets",
-    "Dedicated range, washer, dryer, HVAC, boiler and likely Jacuzzi #18 deferred",
+    "Range, washer, dryer, HVAC, boiler and likely Jacuzzi #18: known from the panel label only; testing deferred",
     "Pool subpanel ratings and individual branch assignments; P2 landscape and P4/P6 pool house tentative",
     "Garage entry outer switch order; deck companion; Pico order/programming; Hailey bathroom box",
-    "Master fan motor, smoke detectors, Jacuzzi #18; #4 likely Madison and Hailey; kids bathroom lights and hall closet unverified",
+    "Master fan motor; smoke detectors; Madison and Hailey bedrooms and closets (#4 suspected); kids bathroom lights and fan; hall closet",
     "Confirm master hallway walk-in box orientation and replacement completion; front door replacement completion"
   ],
   "switch_box_groups": [
@@ -2946,7 +2998,7 @@
     {
       "load": "Master hall",
       "locations": "Master entrance / far end",
-      "breaker": null
+      "breaker": 1
     },
     {
       "load": "Basement main lights",
