@@ -2621,6 +2621,27 @@
         "device": "pool-house-bar-outlet-by-sink",
         "x": 333,
         "y": 300
+      },
+      {
+        "id": "pool-house-13",
+        "kind": "plug",
+        "device": "pool-house-tv-outlets",
+        "x": 330,
+        "y": 217
+      },
+      {
+        "id": "pool-house-14",
+        "kind": "plug",
+        "device": "pool-house-toaster-microwave-outlets",
+        "x": 330,
+        "y": 150
+      },
+      {
+        "id": "pool-house-15",
+        "kind": "appliance",
+        "device": "pool-house-gfi-switches",
+        "x": 330,
+        "y": 258
       }
     ],
     "note": "Room relationship and all device positions provisional.",

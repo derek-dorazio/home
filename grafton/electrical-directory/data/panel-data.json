@@ -294,7 +294,8 @@
       ],
       "amps": 60,
       "label": "Pool",
-      "category": "specialty"
+      "category": "specialty",
+      "warning": "The whole pool house runs through two GFI switches, left of its refrigerator on the wall between the kitchen and the storage room. Check them too if something there has no power."
     },
     {
       "positions": [
@@ -1795,9 +1796,40 @@
       "status": "Confirmed"
     },
     {
+      "id": "pool-house-tv-outlets",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Pool house TV outlets",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-toaster-microwave-outlets",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Pool house toaster and microwave outlets",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-gfi-switches",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "appliance",
+      "label": "Pool house GFI switches (2)",
+      "breaker": null,
+      "also_called": [
+        "GFCI reset for the whole pool house"
+      ]
+    },
+    {
       "id": "pool-house-fridge",
       "floor": "Pool house",
-      "room": "Pool house",
+      "room": "Kitchen",
       "type": "appliance",
       "label": "Pool house refrigerator",
       "breaker": 36,
@@ -1807,7 +1839,7 @@
     {
       "id": "pool-house-mini-fridge",
       "floor": "Pool house",
-      "room": "Pool house",
+      "room": "Kitchen",
       "type": "appliance",
       "label": "Pool house mini fridge under the bar",
       "breaker": 36,
