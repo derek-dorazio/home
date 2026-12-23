@@ -36,7 +36,25 @@
         "Small closet light"
       ],
       "status": "Tested loads; other loads possible",
-      "notes": "Smoke detectors label only; unverified."
+      "notes": "Smoke detectors label only; unverified.",
+      "load_controls": {
+        "Both master hallway ceiling lights": {
+          "boxes": [
+            19,
+            20
+          ]
+        },
+        "Walk-in closet light": {
+          "boxes": [
+            20
+          ]
+        },
+        "Small closet light": {
+          "boxes": [
+            21
+          ]
+        }
+      }
     },
     {
       "positions": [
@@ -80,7 +98,44 @@
         "Exhaust fan"
       ],
       "status": "Tested loads; other loads possible",
-      "notes": "Separate ceiling fan motor unverified."
+      "notes": "Separate ceiling fan motor unverified.",
+      "load_controls": {
+        "Ceiling fan light": {
+          "boxes": [
+            22
+          ]
+        },
+        "Main recessed lights": {
+          "boxes": [
+            22
+          ]
+        },
+        "Alcove recessed lights": {
+          "boxes": [
+            22
+          ]
+        },
+        "Main lights": {
+          "boxes": [
+            24
+          ]
+        },
+        "Toilet sconce": {
+          "boxes": [
+            24
+          ]
+        },
+        "Shower fan light": {
+          "boxes": [
+            24
+          ]
+        },
+        "Exhaust fan": {
+          "boxes": [
+            24
+          ]
+        }
+      }
     },
     {
       "positions": [
@@ -178,7 +233,26 @@
         "Upstairs landing sconces"
       ],
       "status": "Tested loads; other loads possible",
-      "notes": "Reserved fan switch unverified."
+      "notes": "Reserved fan switch unverified.",
+      "load_controls": {
+        "Jackson ceiling light": {
+          "boxes": [
+            28
+          ]
+        },
+        "Jackson closet light": {
+          "boxes": [
+            29
+          ]
+        },
+        "Upstairs landing sconces": {
+          "boxes": [
+            4,
+            18,
+            19
+          ]
+        }
+      }
     },
     {
       "positions": [
@@ -209,6 +283,25 @@
         ],
         "plug": [],
         "appliance": []
+      },
+      "load_controls": {
+        "Basement front lounge main ceiling lights": {
+          "boxes": [
+            32,
+            33
+          ]
+        },
+        "Breaker closet light": {
+          "boxes": [
+            43
+          ]
+        },
+        "Basement staircase light": {
+          "boxes": [
+            32,
+            33
+          ]
+        }
       }
     },
     {
@@ -292,6 +385,13 @@
         ],
         "plug": [],
         "appliance": []
+      },
+      "load_controls": {
+        "First-floor half bath lighting switches": {
+          "boxes": [
+            17
+          ]
+        }
       }
     },
     {
@@ -326,6 +426,33 @@
         ],
         "plug": [],
         "appliance": []
+      },
+      "load_controls": {
+        "Kitchen table chandelier": {
+          "boxes": [
+            3,
+            6
+          ],
+          "highlight_group": 2
+        },
+        "Family room main recessed lights": {
+          "boxes": [
+            2,
+            6
+          ],
+          "highlight_group": 3
+        },
+        "Family room ceiling fan motor and light": {
+          "boxes": [
+            6,
+            9
+          ]
+        },
+        "Family room fireplace accent lights": {
+          "boxes": [
+            6
+          ]
+        }
       }
     },
     {
@@ -523,7 +650,7 @@
         "Basement TV room main recessed lights",
         "Basement walkout exterior light and switch"
       ],
-      "notes": "Backyard Ring camera also has a control switch in master bedroom; wiring there not tested.",
+      "notes": "Backyard Ring camera also has a control switch in master bedroom; wiring there not tested. Kitchen: under-sink left box controls sink and main recessed lights; under-sink right box controls upper and lower cabinet lights. Wireless Picos control lighting groups, not branch wiring.",
       "display_groups": {
         "switch": [
           "Main kitchen recessed lights including two by refrigerator",
@@ -545,6 +672,77 @@
         "appliance": [
           "Garage door opener"
         ]
+      },
+      "load_controls": {
+        "Main kitchen recessed lights including two by refrigerator": {
+          "boxes": [
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "Recessed lights over sink": {
+          "boxes": [
+            14
+          ]
+        },
+        "Main upper and lower cabinet lights": {
+          "boxes": [
+            13,
+            49
+          ]
+        },
+        "Laundry room light": {
+          "boxes": [
+            16
+          ]
+        },
+        "Garage interior lights": {
+          "boxes": [
+            0,
+            1
+          ]
+        },
+        "Front garage exterior lights": {
+          "boxes": [
+            0,
+            1
+          ]
+        },
+        "Side garage door exterior light": {
+          "boxes": [
+            1
+          ]
+        },
+        "Garage Ring camera and switch": {
+          "boxes": [
+            11
+          ]
+        },
+        "Back deck lights": {
+          "boxes": [
+            2
+          ]
+        },
+        "Backyard Ring camera": {
+          "boxes": [
+            2,
+            7
+          ],
+          "highlight_group": 4
+        },
+        "Basement TV room main recessed lights": {
+          "boxes": [
+            34,
+            35
+          ]
+        },
+        "Basement walkout exterior light and switch": {
+          "boxes": [
+            35
+          ]
+        }
       }
     },
     {
@@ -596,6 +794,33 @@
         ],
         "plug": [],
         "appliance": []
+      },
+      "load_controls": {
+        "Dining room chandelier and recessed lights": {
+          "boxes": [
+            3,
+            8
+          ]
+        },
+        "Back hallway lights": {
+          "boxes": [
+            0,
+            13
+          ]
+        },
+        "Kitchen island recessed lights": {
+          "boxes": [
+            12,
+            13
+          ],
+          "highlight_group": 6
+        },
+        "Upper and lower cabinet lights by refrigerator": {
+          "boxes": [
+            13,
+            15
+          ]
+        }
       }
     },
     {
@@ -675,7 +900,50 @@
         ],
         "appliance": []
       },
-      "notes": "Sticky note: Outside Left. Left/right viewed facing out front door."
+      "notes": "Sticky note: Outside Left. Left/right viewed facing out front door.",
+      "load_controls": {
+        "Living room lights": {
+          "boxes": [
+            4,
+            10
+          ],
+          "highlight_group": 0
+        },
+        "Foyer chandelier": {
+          "boxes": [
+            5,
+            12,
+            18
+          ],
+          "highlight_group": 5
+        },
+        "Front door exterior lights": {
+          "boxes": [
+            5
+          ]
+        },
+        "Recessed lights between bar and glass shelves": {
+          "boxes": [
+            33,
+            34
+          ]
+        },
+        "Gym main ceiling lights": {
+          "boxes": [
+            38
+          ]
+        },
+        "Basement hallway lights": {
+          "boxes": [
+            41
+          ]
+        },
+        "Left front exterior outlet (switched Christmas lights; facing out)": {
+          "boxes": [
+            5
+          ]
+        }
+      }
     },
     {
       "positions": [
@@ -1156,6 +1424,18 @@
         "appliance": [
           "Mini refrigerator under beverage counter"
         ]
+      },
+      "load_controls": {
+        "Gym oil tank closet light": {
+          "boxes": [
+            39
+          ]
+        },
+        "Closet light at end of basement hallway": {
+          "boxes": [
+            42
+          ]
+        }
       }
     },
     {
@@ -1256,7 +1536,50 @@
           "Basement bathroom outlet"
         ],
         "appliance": []
-      }
+      },
+      "load_controls": {
+        "Storage closet beside beverage nook light": {
+          "boxes": [
+            50
+          ]
+        },
+        "Under-stair cubby light": {
+          "boxes": [
+            40
+          ]
+        },
+        "Rear bar recessed lights": {
+          "boxes": [
+            36
+          ]
+        },
+        "Bar pendant lights": {
+          "boxes": [
+            36
+          ]
+        },
+        "Glass shelf lights": {
+          "boxes": [
+            33
+          ]
+        },
+        "Tool room/boiler room lights": {
+          "boxes": [
+            37
+          ]
+        },
+        "Basement bedroom lights": {
+          "boxes": [
+            44
+          ]
+        },
+        "Basement bathroom lights, exhaust fan and shower light": {
+          "boxes": [
+            45
+          ]
+        }
+      },
+      "amps_verified": false
     },
     {
       "positions": [
@@ -1339,272 +1662,17 @@
           "LED accent lighting plugged into corner nook outlet"
         ],
         "appliance": []
+      },
+      "load_controls": {
+        "Corner seating nook overhead lights": {
+          "boxes": [
+            51
+          ]
+        }
       }
     }
   ],
   "version": "14.3",
-  "switch_boxes": [
-    [
-      "Garage entry",
-      "Garage interior lights #12; Front exterior garage lights #12; Back hallway lights #13",
-      "12 / 13"
-    ],
-    [
-      "Garage far side",
-      "Front exterior garage lights #12; Side entrance exterior light #12; Garage interior lights #12",
-      "12"
-    ],
-    [
-      "Family room by slider",
-      "Family ceiling spots #9; Deck lights #12; Backyard Ring camera #12",
-      "12 / 9"
-    ],
-    [
-      "Dining room",
-      "Kitchen table chandelier #9; Dining chandelier #13; Dining recessed lights #13",
-      "13 / 9"
-    ],
-    [
-      "Foyer / living room",
-      "Living room lights #14; Upstairs landing sconces #6",
-      "14 / 6"
-    ],
-    [
-      "Front door",
-      "Left exterior outlet (switched Christmas lights; facing out front door) #14; Front exterior lights #14; Foyer chandelier #14",
-      "14"
-    ],
-    [
-      "Family room main box by kitchen",
-      "Kitchen table chandelier #9; Family ceiling spots #9; Fireplace accent lights #9; Ceiling fan light #9",
-      "9"
-    ],
-    [
-      "Master bedroom camera control",
-      "Backyard Ring camera (associated; wiring unverified) #?",
-      ""
-    ],
-    [
-      "Dining room by foyer",
-      "Second dining chandelier switch #13",
-      "13"
-    ],
-    [
-      "Family room separate fan control",
-      "Ceiling fan motor #9",
-      "9"
-    ],
-    [
-      "Living room by back hall",
-      "Living room lights #14",
-      "14"
-    ],
-    [
-      "Garage entry upper box",
-      "Ring spotlight / camera #12",
-      "12"
-    ],
-    [
-      "Kitchen entrance from foyer",
-      "Main recessed lights #12; Foyer chandelier #14; Island recessed lights #13",
-      "12 / 13 / 14"
-    ],
-    [
-      "Kitchen / pantry junction",
-      "Main and refrigerator upper / lower cabinet lights #12 + 13; Main and refrigerator recessed lights #12; Island recessed lights #13; Back Hall and Pantry Hall lights #13",
-      "12 / 12 + 13 / 13"
-    ],
-    [
-      "Under sink — left hidden Diva box",
-      "Sink recessed #12; Main recessed #12",
-      "12"
-    ],
-    [
-      "Refrigerator — left cabinet on plan, hidden Diva box",
-      "Refrigerator recessed #12; Refrigerator cabinet lighting #13",
-      "12 / 13"
-    ],
-    [
-      "Laundry room",
-      "Ceiling light #12",
-      "12"
-    ],
-    [
-      "Half bath",
-      "Vanity light #8; Light / fan combo #8",
-      "8"
-    ],
-    [
-      "Top of landing",
-      "Foyer chandelier #14; Landing sconces #6",
-      "14 / 6"
-    ],
-    [
-      "Master suite entrance",
-      "Landing sconces #6; Master hallway lights #1",
-      "1 / 6"
-    ],
-    [
-      "Far end of master hallway",
-      "Master hallway lights #1; Walk-in closet light #1",
-      "1"
-    ],
-    [
-      "Opposite walk-in closet",
-      "Closet light #1",
-      "1"
-    ],
-    [
-      "Master bedroom main box",
-      "Ceiling fan light #2; Main recessed lights #2; Alcove recessed lights #2",
-      "2"
-    ],
-    [
-      "Master bedroom above main box",
-      "Ceiling fan motor #?",
-      ""
-    ],
-    [
-      "Master bathroom",
-      "Main lights #2; Toilet sconce #2; Shower fan light #2; Exhaust fan #2",
-      "2"
-    ],
-    [
-      "Kids shared bathroom",
-      "Sink lights #?; Fan light #?; Exhaust fan #?",
-      ""
-    ],
-    [
-      "Madison bedroom entrance",
-      "Ceiling light #?; Reserved fan switch #?",
-      ""
-    ],
-    [
-      "Madison closet",
-      "Closet light #?",
-      ""
-    ],
-    [
-      "Jackson bedroom entrance",
-      "Ceiling light #6; Reserved fan switch #?",
-      "6"
-    ],
-    [
-      "Jackson closet",
-      "Closet light #6",
-      "6"
-    ],
-    [
-      "Hailey bedroom entrance",
-      "Ceiling light #?; Reserved fan switch #?",
-      ""
-    ],
-    [
-      "Hailey closet",
-      "Closet light #?",
-      ""
-    ],
-    [
-      "Top of basement stairs",
-      "Stair light and two front lounge ceiling lights #7",
-      "7"
-    ],
-    [
-      "Bar hallway entrance / shelves",
-      "Front lounge and stair lights #7; Bar hallway recessed lights #14; Glass shelf tea lights #34",
-      "14 / 34 / 7"
-    ],
-    [
-      "Family room entrance / end of shelves",
-      "Bar hallway recessed lights #14; Family room recessed lights #12",
-      "12 / 14"
-    ],
-    [
-      "Right of basement walkout door",
-      "Family room recessed lights #12; Exterior walkout light #12",
-      "12"
-    ],
-    [
-      "Behind bar",
-      "Bar pendants #34; Rear prep recessed lights #34",
-      "34"
-    ],
-    [
-      "Tool room/boiler room",
-      "Tool room light #34",
-      "34"
-    ],
-    [
-      "Gym",
-      "Main ceiling light #14",
-      "14"
-    ],
-    [
-      "Gym oil tank closet",
-      "Light #32",
-      "32"
-    ],
-    [
-      "Under-stair cubby / closet",
-      "Light #34",
-      "34"
-    ],
-    [
-      "Basement hallway",
-      "Wall sconces #14",
-      "14"
-    ],
-    [
-      "Far end of basement hallway",
-      "Closet light #32",
-      "32"
-    ],
-    [
-      "Breaker closet",
-      "Pull-chain light #7",
-      "7"
-    ],
-    [
-      "Basement bedroom",
-      "Ceiling light #34; Recessed lights #34",
-      "34"
-    ],
-    [
-      "Basement bathroom",
-      "Three vanity uplights #34; Exhaust fan #34; Shower light #34",
-      "34"
-    ],
-    [
-      "Storage room",
-      "Ceiling light #?; Exterior door light #?; Rear spotlight #?",
-      ""
-    ],
-    [
-      "Kitchen",
-      "Ceiling light #?; Exterior door light #?; Exterior recessed light over bar stools #?; Switched globe lights outlet #?",
-      ""
-    ],
-    [
-      "Kitchen opposite end",
-      "Grill slab exterior light #?",
-      ""
-    ],
-    [
-      "Under sink — right hidden Diva box",
-      "Main upper cabinet lights #12; Main under-cabinet lights #12",
-      "12"
-    ],
-    [
-      "Beverage nook storage closet",
-      "Interior light #34",
-      "34"
-    ],
-    [
-      "Window seat",
-      "Two recessed lights #40",
-      "40"
-    ]
-  ],
   "rooms": {
     "Basement": [
       "Gym",
@@ -1687,9 +1755,6 @@
       "order_verified": false,
       "floor": "First floor",
       "notes": "Back Hall living-room-side short wall, right of garage entrance facing garage. Middle Diva confirmed; outer order tentative. Ring single-gang directly above.",
-      "photos": [
-        "assets/photos/box-0/IMG_8668.jpeg"
-      ],
       "photo_details": [
         {
           "path": "assets/photos/box-0/IMG_8668.jpeg",
@@ -1720,11 +1785,6 @@
       "order_verified": true,
       "floor": "First floor",
       "notes": "Side-yard door near front of garage; box to left of door facing outside. Installed per owner; verify operation.",
-      "photos": [
-        "assets/photos/box-1/IMG_36049DE9-B96A-41CF-BC09-443BDD288A48.jpeg",
-        "assets/photos/box-1/IMG_8666.jpeg",
-        "assets/photos/box-1/IMG_8667.jpeg"
-      ],
       "photo_details": [
         {
           "path": "assets/photos/box-1/IMG_36049DE9-B96A-41CF-BC09-443BDD288A48.jpeg",
@@ -1805,9 +1865,6 @@
       ],
       "order_verified": true,
       "floor": "First floor",
-      "photos": [
-        "assets/photos/box-4/IMG_CA93A35F-43FD-4BA0-9D7E-341DE832FB9E.jpeg"
-      ],
       "notes": "Front wall near open foyer. Left living room, right upstairs sconces.",
       "photo_details": [
         {
@@ -1837,9 +1894,6 @@
       ],
       "order_verified": true,
       "floor": "First floor",
-      "photos": [
-        "assets/photos/box-5/IMG_1D2CBE2A-2F11-4911-9167-372A6C79DE9F.webp"
-      ],
       "notes": "Front wall, left of front door when facing outside (right on plan). Replacement completion not confirmed.",
       "photo_details": [
         {
@@ -1938,9 +1992,6 @@
         }
       ],
       "order_note": "",
-      "photos": [
-        "assets/photos/box-10/IMG_8665.jpeg"
-      ],
       "notes": "Left of 6-foot opening into Back Hall, facing hall.",
       "photo_details": [
         {
@@ -2158,9 +2209,6 @@
       ],
       "order_note": "",
       "notes": "Tentative left hallway, right walk-in closet. Manual Decora replacement planned; completion not reported.",
-      "photos": [
-        "assets/photos/box-20/IMG_8711.jpeg"
-      ],
       "photo_details": [
         {
           "path": "assets/photos/box-20/IMG_8711.jpeg",
@@ -2182,10 +2230,6 @@
       ],
       "order_note": "",
       "notes": "Two conductors formerly shared switch terminal; owner reports wire-nut splice and pigtail. Destination possibly walk-in closet, unverified.",
-      "photos": [
-        "assets/photos/box-21/IMG_47B4A817-BC3F-4115-AFF8-BCE31B35BEB5.jpeg",
-        "assets/photos/box-21/IMG_D55D7AA9-F278-46F3-A4B1-520F58067001.jpeg"
-      ],
       "photo_details": [
         {
           "path": "assets/photos/box-21/IMG_47B4A817-BC3F-4115-AFF8-BCE31B35BEB5.jpeg",
@@ -2220,10 +2264,6 @@
         }
       ],
       "order_note": "",
-      "photos": [
-        "assets/photos/box-22/IMG_8710.jpeg",
-        "assets/photos/box-22/IMG_5B5AD5F0-5D01-4797-842F-1C7378D5721F.jpeg"
-      ],
       "photo_details": [
         {
           "path": "assets/photos/box-22/IMG_8710.jpeg",
@@ -2314,12 +2354,14 @@
         {
           "description": "Center flush-mount ceiling light",
           "breaker": null,
-          "control": "Wired switch"
+          "control": "Wired switch",
+          "position": "Left"
         },
         {
           "description": "Reserved for fan · No fan installed",
           "breaker": null,
-          "control": "Unused; wiring unverified"
+          "control": "Unused; wiring unverified",
+          "position": "Right"
         }
       ],
       "order_note": "Left wall on entry. Switch order confirmed.",
@@ -2349,12 +2391,14 @@
         {
           "description": "Center flush-mount ceiling light",
           "breaker": 6,
-          "control": "Wired switch"
+          "control": "Wired switch",
+          "position": "Left"
         },
         {
           "description": "Reserved for fan · No fan installed",
           "breaker": null,
-          "control": "Unused; wiring unverified"
+          "control": "Unused; wiring unverified",
+          "position": "Right"
         }
       ],
       "order_note": "Left wall on entry. Switch order confirmed.",
@@ -2384,12 +2428,14 @@
         {
           "description": "Center flush-mount ceiling light",
           "breaker": null,
-          "control": "Wired switch"
+          "control": "Wired switch",
+          "position": "Left"
         },
         {
           "description": "Reserved for fan · No fan installed",
           "breaker": null,
-          "control": "Unused; wiring unverified"
+          "control": "Unused; wiring unverified",
+          "position": "Right"
         }
       ],
       "order_note": "Left wall on entry. Switch order confirmed.",
@@ -2644,17 +2690,20 @@
         {
           "description": "Three vanity uplights",
           "breaker": 34,
-          "control": "Wired switch"
+          "control": "Wired switch",
+          "position": "Left"
         },
         {
           "description": "Exhaust fan",
           "breaker": 34,
-          "control": "Wired switch"
+          "control": "Wired switch",
+          "position": "Position TBD"
         },
         {
           "description": "Shower light",
           "breaker": 34,
-          "control": "Wired switch"
+          "control": "Wired switch",
+          "position": "Position TBD"
         }
       ],
       "order_note": "Right of the door. Fan and shower light share one fixture. Verify the order of the last two switches.",
@@ -4548,3210 +4597,6 @@
     "Editable provisional marker positions",
     "Shared breaker/control highlighting"
   ],
-  "floorplans": {
-    "First floor": {
-      "svg": "<g data-layer=\"architecture\"><rect x=\"45\" y=\"28\" width=\"242\" height=\"190\" class=\"room\" /><rect x=\"287\" y=\"28\" width=\"193\" height=\"190\" class=\"deck\" /><path d=\"M45 218H287V340H45V325L15 306V258L45 238Z\" class=\"room\" /><rect x=\"287\" y=\"218\" width=\"94\" height=\"45\" class=\"room\" /><rect x=\"287\" y=\"263\" width=\"94\" height=\"51\" class=\"room\" /><rect x=\"381\" y=\"218\" width=\"99\" height=\"96\" class=\"room\" /><rect x=\"287\" y=\"314\" width=\"193\" height=\"26\" class=\"room\" /><rect x=\"45\" y=\"340\" width=\"160\" height=\"108\" class=\"room\" /><rect x=\"205\" y=\"340\" width=\"105\" height=\"108\" class=\"room\" /><rect x=\"310\" y=\"340\" width=\"170\" height=\"108\" class=\"room\" /><rect x=\"480\" y=\"245\" width=\"160\" height=\"203\" class=\"room\" /><path d=\"M45 218h80\" class=\"opening\" /><path d=\"M53 340h43\" class=\"opening\" /><path d=\"M205 361v65\" class=\"opening\" /><path d=\"M208 340h32\" class=\"opening\" /><path d=\"M310 391v57\" class=\"opening\" /><path d=\"M385 340h65\" class=\"opening\" /><path d=\"M480 314v26\" class=\"opening\" /><path d=\"M413 314h32\" class=\"opening\" /><path d=\"M413 218h32\" class=\"opening\" /><path d=\"M320 263h28\" class=\"opening\" /><path d=\"M320 314h28\" class=\"opening\" /><path d=\"M240 448h33\" class=\"opening\" /><path d=\"M490 448h63\" class=\"opening\" /><path d=\"M565 448h65\" class=\"opening\" /><path d=\"M640 405v28\" class=\"opening\" /><rect x=\"208\" y=\"211\" width=\"79\" height=\"6\" class=\"solidwall\" /><rect x=\"287\" y=\"263\" width=\"19\" height=\"51\" class=\"cabinet\" /><rect x=\"362\" y=\"263\" width=\"19\" height=\"51\" class=\"cabinet\" /><rect x=\"68\" y=\"25\" width=\"45\" height=\"6\" class=\"window\" /><rect x=\"216\" y=\"25\" width=\"45\" height=\"6\" class=\"window\" /><rect x=\"42\" y=\"47\" width=\"6\" height=\"34\" class=\"window\" /><rect x=\"42\" y=\"161\" width=\"6\" height=\"34\" class=\"window\" /><rect x=\"283\" y=\"112\" width=\"8\" height=\"63\" class=\"window\" /><rect x=\"205\" y=\"418\" width=\"31\" height=\"30\" class=\"cabinet\" /><path d=\"M240 342H308V391H289V360H240Z\" class=\"stair\" /><path d=\"M250 342v18\" class=\"thin\" /><path d=\"M260 342v18\" class=\"thin\" /><path d=\"M270 342v18\" class=\"thin\" /><path d=\"M280 342v18\" class=\"thin\" /><path d=\"M290 342v18\" class=\"thin\" /><path d=\"M300 342v18\" class=\"thin\" /><path d=\"M289 370h19\" class=\"thin\" /><path d=\"M289 380h19\" class=\"thin\" /><path d=\"M287 315v24\" class=\"opening\" /><path d=\"M306 264l6 12 -6 12 6 12 -6 13 M362 264l-6 12 6 12 -6 12 6 13\" class=\"thin\" /></g><g data-layer=\"furnishings\"><rect x=\"125\" y=\"211\" width=\"162\" height=\"26\" class=\"cabinet\" /><rect x=\"208\" y=\"217\" width=\"79\" height=\"14\" class=\"upper\" /><rect x=\"140\" y=\"221\" width=\"36\" height=\"13\" class=\"appliance\" /><path d=\"M158 221v13\" class=\"thin\" /><rect x=\"180\" y=\"220\" width=\"24\" height=\"17\" class=\"appliance\" /><rect x=\"268\" y=\"237\" width=\"19\" height=\"77\" class=\"cabinet\" /><rect x=\"263\" y=\"259\" width=\"24\" height=\"30\" class=\"appliance\" /><circle cx=\"270\" cy=\"266\" r=\"3\" class=\"burner\" /><circle cx=\"270\" cy=\"281\" r=\"3\" class=\"burner\" /><circle cx=\"280\" cy=\"266\" r=\"3\" class=\"burner\" /><circle cx=\"280\" cy=\"281\" r=\"3\" class=\"burner\" /><rect x=\"125\" y=\"265\" width=\"103\" height=\"32\" class=\"cabinet\" /><ellipse cx=\"58\" cy=\"281\" rx=\"30\" ry=\"34\" class=\"furniture\" /><text x=\"58\" y=\"304\" class=\"note\">Table</text><rect x=\"118\" y=\"319\" width=\"22\" height=\"21\" class=\"cabinet\" /><rect x=\"140\" y=\"314\" width=\"43\" height=\"26\" class=\"appliance\" /><rect x=\"183\" y=\"319\" width=\"22\" height=\"21\" class=\"cabinet\" /><circle cx=\"138\" cy=\"199\" r=\"8\" class=\"furniture\" /><circle cx=\"164\" cy=\"199\" r=\"8\" class=\"furniture\" /><circle cx=\"190\" cy=\"199\" r=\"8\" class=\"furniture\" /><rect x=\"45\" y=\"90\" width=\"20\" height=\"62\" class=\"cabinet\" /><rect x=\"65\" y=\"86\" width=\"9\" height=\"70\" class=\"appliance\" /><text x=\"87\" y=\"122\" class=\"note\">Fireplace</text><rect x=\"138\" y=\"35\" width=\"58\" height=\"6\" class=\"solidwall\" /><text x=\"167\" y=\"51\" class=\"note\">TV / soundbar</text><rect x=\"453\" y=\"221\" width=\"24\" height=\"42\" class=\"cabinet\" /><rect x=\"453\" y=\"265\" width=\"24\" height=\"23\" class=\"appliance\" /><rect x=\"453\" y=\"290\" width=\"24\" height=\"23\" class=\"appliance\" /><rect x=\"485\" y=\"250\" width=\"31\" height=\"23\" class=\"appliance\" /><rect x=\"491\" y=\"281\" width=\"58\" height=\"139\" class=\"parking\" /><path d=\"M520 337V445\" class=\"thin\" /><rect x=\"571\" y=\"281\" width=\"58\" height=\"139\" class=\"parking\" /><path d=\"M600 337V445\" class=\"thin\" /></g><g data-layer=\"labels\"><text x=\"166\" y=\"87\" class=\"roomlabel\">Family room</text><text x=\"383.5\" y=\"45\" class=\"roomlabel\">Deck</text><text x=\"112\" y=\"260\" class=\"roomlabel\">Kitchen</text><text x=\"334\" y=\"229\" class=\"roomlabel\">Half bath</text><text x=\"334.0\" y=\"280\" class=\"roomlabel\" style=\"font-size:6px\">Pantry Hall</text><text x=\"418\" y=\"246\" class=\"roomlabel\">Laundry</text><text x=\"379\" y=\"330\" class=\"roomlabel\">Back Hall</text><text x=\"125\" y=\"374\" class=\"roomlabel\">Dining room</text><text x=\"241\" y=\"381\" class=\"roomlabel\">Foyer</text><text x=\"395\" y=\"371\" class=\"roomlabel\">Living room</text><text x=\"572\" y=\"267\" class=\"roomlabel\">Two-car garage</text><text x=\"270\" y=\"146\" class=\"note\">Slider</text><text x=\"220\" y=\"427\" class=\"note\">Coat</text><text x=\"220\" y=\"437\" class=\"note\">closet</text><text x=\"273\" y=\"371\" class=\"note\" style=\"font-size:6px\">Basement</text><text x=\"273\" y=\"381\" class=\"note\" style=\"font-size:6px\">stairs</text><text x=\"325\" y=\"13\" class=\"orientation\">BACK OF HOUSE</text><text x=\"354\" y=\"477\" class=\"orientation\">FRONT OF HOUSE</text></g>",
-      "rooms": {},
-      "markers": [
-        {
-          "id": "first-floor-0",
-          "kind": "switch",
-          "label": "Garage entry",
-          "x": 467,
-          "y": 340,
-          "breaker": "12 13",
-          "status": "Approximate position; see switch details",
-          "box": 0,
-          "count": 3
-        },
-        {
-          "id": "first-floor-1",
-          "kind": "switch",
-          "label": "Garage far side",
-          "x": 632,
-          "y": 393,
-          "breaker": "12",
-          "status": "Approximate position; see switch details",
-          "box": 1,
-          "count": 3
-        },
-        {
-          "id": "first-floor-2",
-          "kind": "switch",
-          "label": "Family room by slider",
-          "x": 277,
-          "y": 187,
-          "breaker": "12 9",
-          "status": "Approximate position; see switch details",
-          "box": 2,
-          "count": 3
-        },
-        {
-          "id": "first-floor-3",
-          "kind": "switch",
-          "label": "Dining room",
-          "x": 108,
-          "y": 346,
-          "breaker": "13 9",
-          "status": "Approximate position; see switch details",
-          "box": 3,
-          "count": 3
-        },
-        {
-          "id": "first-floor-4",
-          "kind": "switch",
-          "label": "Foyer / living room",
-          "x": 330,
-          "y": 442,
-          "breaker": "14 6",
-          "status": "Approximate position; see switch details",
-          "box": 4,
-          "count": 2
-        },
-        {
-          "id": "first-floor-5",
-          "kind": "switch",
-          "label": "Front door",
-          "x": 286,
-          "y": 442,
-          "breaker": "14",
-          "status": "Approximate position; see switch details",
-          "box": 5,
-          "count": 3
-        },
-        {
-          "id": "first-floor-6",
-          "kind": "switch",
-          "label": "Family room main box by kitchen",
-          "x": 52,
-          "y": 207,
-          "breaker": "9",
-          "status": "Approximate position; see switch details",
-          "box": 6,
-          "count": 4
-        },
-        {
-          "id": "first-floor-7",
-          "kind": "switch",
-          "label": "Dining room by foyer",
-          "x": 195,
-          "y": 352,
-          "breaker": "13",
-          "status": "Approximate position; see switch details",
-          "box": 8,
-          "count": 1
-        },
-        {
-          "id": "first-floor-8",
-          "kind": "switch",
-          "label": "Family room separate fan control",
-          "x": 52,
-          "y": 187,
-          "breaker": "9",
-          "status": "Approximate position; see switch details",
-          "box": 9,
-          "count": 1
-        },
-        {
-          "id": "first-floor-9",
-          "kind": "switch",
-          "label": "Living room by back hall",
-          "x": 371,
-          "y": 347,
-          "breaker": "14",
-          "status": "Approximate position; see switch details",
-          "box": 10,
-          "count": 1
-        },
-        {
-          "id": "first-floor-10",
-          "kind": "switch",
-          "label": "Garage entry upper box",
-          "x": 471,
-          "y": 321,
-          "breaker": "12",
-          "status": "Approximate position; see switch details",
-          "box": 11,
-          "count": 1
-        },
-        {
-          "id": "first-floor-11",
-          "kind": "switch",
-          "label": "Kitchen entrance from foyer",
-          "x": 214,
-          "y": 352,
-          "breaker": "12 13 14",
-          "status": "Approximate position; see switch details",
-          "box": 12,
-          "count": 3,
-          "short": "D"
-        },
-        {
-          "id": "first-floor-12",
-          "kind": "switch",
-          "label": "Kitchen / pantry junction",
-          "x": 288,
-          "y": 309,
-          "breaker": "12 13",
-          "status": "Approximate position; see switch details",
-          "box": 13,
-          "count": 4,
-          "short": "A"
-        },
-        {
-          "id": "first-floor-13",
-          "kind": "switch",
-          "label": "Under sink — left hidden Diva box",
-          "x": 149,
-          "y": 240,
-          "breaker": "12",
-          "status": "Approximate position; see switch details",
-          "box": 14,
-          "count": 2,
-          "short": "C1"
-        },
-        {
-          "id": "first-floor-14",
-          "kind": "switch",
-          "label": "Refrigerator — left cabinet on plan, hidden Diva box",
-          "x": 130,
-          "y": 332,
-          "breaker": "12 13",
-          "status": "Approximate position; see switch details",
-          "box": 15,
-          "count": 2,
-          "short": "B"
-        },
-        {
-          "id": "first-floor-15",
-          "kind": "switch",
-          "label": "Laundry room",
-          "x": 451,
-          "y": 308,
-          "breaker": "12",
-          "status": "Approximate position; see switch details",
-          "box": 16,
-          "count": 1
-        },
-        {
-          "id": "first-floor-16",
-          "kind": "switch",
-          "label": "Half bath",
-          "x": 319,
-          "y": 255,
-          "breaker": "8",
-          "status": "Approximate position; see switch details",
-          "box": 17,
-          "count": 2
-        },
-        {
-          "id": "first-floor-17",
-          "kind": "switch",
-          "label": "Under sink — right hidden Diva box",
-          "x": 181,
-          "y": 240,
-          "breaker": "12",
-          "status": "Approximate position; see switch details",
-          "box": 49,
-          "count": 2,
-          "short": "C2"
-        },
-        {
-          "id": "first-floor-18",
-          "kind": "recessed",
-          "label": "Main kitchen recessed",
-          "x": 254,
-          "y": 248,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 14,
-          "slot": 1,
-          "group": 12
-        },
-        {
-          "id": "first-floor-19",
-          "kind": "recessed",
-          "label": "Main kitchen recessed",
-          "x": 254,
-          "y": 303,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 14,
-          "slot": 1,
-          "group": 12
-        },
-        {
-          "id": "first-floor-20",
-          "kind": "recessed",
-          "label": "Main kitchen recessed",
-          "x": 221,
-          "y": 242,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 14,
-          "slot": 1,
-          "group": 12
-        },
-        {
-          "id": "first-floor-21",
-          "kind": "recessed",
-          "label": "Refrigerator recessed",
-          "x": 128,
-          "y": 303,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 15,
-          "slot": 0,
-          "group": 15
-        },
-        {
-          "id": "first-floor-22",
-          "kind": "recessed",
-          "label": "Refrigerator recessed",
-          "x": 194,
-          "y": 303,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 15,
-          "slot": 0,
-          "group": 15
-        },
-        {
-          "id": "first-floor-23",
-          "kind": "recessed",
-          "label": "Island recessed",
-          "x": 146,
-          "y": 287,
-          "breaker": 13,
-          "status": "Approximate position",
-          "box": 13,
-          "slot": 2,
-          "group": 6
-        },
-        {
-          "id": "first-floor-24",
-          "kind": "recessed",
-          "label": "Island recessed",
-          "x": 211,
-          "y": 287,
-          "breaker": 13,
-          "status": "Approximate position",
-          "box": 13,
-          "slot": 2,
-          "group": 6
-        },
-        {
-          "id": "first-floor-25",
-          "kind": "recessed",
-          "label": "Sink recessed",
-          "x": 148,
-          "y": 228,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 14,
-          "slot": 0
-        },
-        {
-          "id": "first-floor-26",
-          "kind": "recessed",
-          "label": "Sink recessed",
-          "x": 170,
-          "y": 228,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 14,
-          "slot": 0
-        },
-        {
-          "id": "first-floor-27",
-          "kind": "chandelier",
-          "label": "Kitchen table chandelier",
-          "x": 58,
-          "y": 275,
-          "breaker": 9,
-          "status": "Approximate position",
-          "box": 3,
-          "slot": 0,
-          "group": 2
-        },
-        {
-          "id": "first-floor-28",
-          "kind": "recessed",
-          "label": "Dining recessed",
-          "x": 75,
-          "y": 384,
-          "breaker": 13,
-          "status": "Approximate position",
-          "box": 3,
-          "slot": 2
-        },
-        {
-          "id": "first-floor-29",
-          "kind": "recessed",
-          "label": "Dining recessed",
-          "x": 175,
-          "y": 384,
-          "breaker": 13,
-          "status": "Approximate position",
-          "box": 3,
-          "slot": 2
-        },
-        {
-          "id": "first-floor-30",
-          "kind": "recessed",
-          "label": "Dining recessed",
-          "x": 75,
-          "y": 431,
-          "breaker": 13,
-          "status": "Approximate position",
-          "box": 3,
-          "slot": 2
-        },
-        {
-          "id": "first-floor-31",
-          "kind": "recessed",
-          "label": "Dining recessed",
-          "x": 175,
-          "y": 431,
-          "breaker": 13,
-          "status": "Approximate position",
-          "box": 3,
-          "slot": 2
-        },
-        {
-          "id": "first-floor-32",
-          "kind": "chandelier",
-          "label": "Dining chandelier",
-          "x": 125,
-          "y": 407,
-          "breaker": 13,
-          "status": "Approximate position",
-          "box": 3,
-          "slot": 1,
-          "group": 1
-        },
-        {
-          "id": "first-floor-33",
-          "kind": "chandelier",
-          "label": "Foyer chandelier",
-          "x": 258,
-          "y": 395,
-          "breaker": 14,
-          "status": "Approximate position",
-          "box": 5,
-          "slot": 2,
-          "group": 5
-        },
-        {
-          "id": "first-floor-34",
-          "kind": "recessed",
-          "label": "Family room main recessed",
-          "x": 105,
-          "y": 77,
-          "breaker": 9,
-          "status": "Approximate position",
-          "box": 6,
-          "slot": 1,
-          "group": 3
-        },
-        {
-          "id": "first-floor-35",
-          "kind": "recessed",
-          "label": "Family room main recessed",
-          "x": 244,
-          "y": 77,
-          "breaker": 9,
-          "status": "Approximate position",
-          "box": 6,
-          "slot": 1,
-          "group": 3
-        },
-        {
-          "id": "first-floor-36",
-          "kind": "recessed",
-          "label": "Family room main recessed",
-          "x": 105,
-          "y": 175,
-          "breaker": 9,
-          "status": "Approximate position",
-          "box": 6,
-          "slot": 1,
-          "group": 3
-        },
-        {
-          "id": "first-floor-37",
-          "kind": "recessed",
-          "label": "Family room main recessed",
-          "x": 244,
-          "y": 175,
-          "breaker": 9,
-          "status": "Approximate position",
-          "box": 6,
-          "slot": 1,
-          "group": 3
-        },
-        {
-          "id": "first-floor-38",
-          "kind": "recessed",
-          "label": "Fireplace accent recessed",
-          "x": 80,
-          "y": 100,
-          "breaker": 9,
-          "status": "Approximate position",
-          "box": 6,
-          "slot": 2
-        },
-        {
-          "id": "first-floor-39",
-          "kind": "recessed",
-          "label": "Fireplace accent recessed",
-          "x": 80,
-          "y": 145,
-          "breaker": 9,
-          "status": "Approximate position",
-          "box": 6,
-          "slot": 2
-        },
-        {
-          "id": "first-floor-40",
-          "kind": "fan",
-          "label": "Family ceiling fan / light",
-          "x": 166,
-          "y": 133,
-          "breaker": 9,
-          "status": "Approximate position",
-          "box": 6,
-          "slot": 3
-        },
-        {
-          "id": "first-floor-41",
-          "kind": "sconce",
-          "label": "Deck sconce",
-          "x": 294,
-          "y": 100,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 2,
-          "slot": 1
-        },
-        {
-          "id": "first-floor-42",
-          "kind": "sconce",
-          "label": "Deck sconce",
-          "x": 294,
-          "y": 187,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 2,
-          "slot": 1
-        },
-        {
-          "id": "first-floor-43",
-          "kind": "camera",
-          "label": "Backyard Ring camera — position provisional",
-          "x": 318,
-          "y": 188,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 2,
-          "slot": 2,
-          "group": 4
-        },
-        {
-          "id": "first-floor-44",
-          "kind": "light",
-          "label": "Back Hall / Pantry Hall ceiling light",
-          "x": 334,
-          "y": 302,
-          "breaker": 13,
-          "status": "Approximate position",
-          "box": 13,
-          "slot": 3,
-          "group": 17
-        },
-        {
-          "id": "first-floor-45",
-          "kind": "light",
-          "label": "Back Hall / Pantry Hall ceiling light",
-          "x": 307,
-          "y": 326,
-          "breaker": 13,
-          "status": "Approximate position",
-          "box": 13,
-          "slot": 3,
-          "group": 17
-        },
-        {
-          "id": "first-floor-46",
-          "kind": "light",
-          "label": "Back Hall / Pantry Hall ceiling light",
-          "x": 447,
-          "y": 322,
-          "breaker": 13,
-          "status": "Approximate position",
-          "box": 13,
-          "slot": 3,
-          "group": 17
-        },
-        {
-          "id": "first-floor-47",
-          "kind": "light",
-          "label": "Laundry ceiling light",
-          "x": 422,
-          "y": 280,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 16,
-          "slot": 0
-        },
-        {
-          "id": "first-floor-48",
-          "kind": "light",
-          "label": "Living room flush-mount light",
-          "x": 395,
-          "y": 397,
-          "breaker": 14,
-          "status": "Approximate position",
-          "box": 4,
-          "slot": 0,
-          "group": 0
-        },
-        {
-          "id": "first-floor-49",
-          "kind": "light",
-          "label": "Half bath vanity light",
-          "x": 322,
-          "y": 238,
-          "breaker": 8,
-          "status": "Approximate position",
-          "box": 17,
-          "slot": 0
-        },
-        {
-          "id": "first-floor-50",
-          "kind": "fan",
-          "label": "Half bath fan/light",
-          "x": 350,
-          "y": 247,
-          "breaker": 8,
-          "status": "Approximate position",
-          "box": 17,
-          "slot": 1
-        },
-        {
-          "id": "first-floor-51",
-          "kind": "light",
-          "label": "Garage ceiling light",
-          "x": 520,
-          "y": 290,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 0,
-          "slot": 0,
-          "group": 14
-        },
-        {
-          "id": "first-floor-52",
-          "kind": "appliance",
-          "label": "Garage door opener with lights",
-          "x": 520,
-          "y": 337,
-          "breaker": 12,
-          "status": "Mapped in baseline; individual feed unverified"
-        },
-        {
-          "id": "first-floor-53",
-          "kind": "light",
-          "label": "Garage ceiling light",
-          "x": 600,
-          "y": 290,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 0,
-          "slot": 0,
-          "group": 14
-        },
-        {
-          "id": "first-floor-54",
-          "kind": "appliance",
-          "label": "Garage door opener with lights",
-          "x": 600,
-          "y": 337,
-          "breaker": 12,
-          "status": "Mapped in baseline; individual feed unverified"
-        },
-        {
-          "id": "first-floor-55",
-          "kind": "sconce",
-          "label": "Garage exterior sconce",
-          "x": 485,
-          "y": 455,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 0,
-          "slot": 1,
-          "group": 13
-        },
-        {
-          "id": "first-floor-56",
-          "kind": "sconce",
-          "label": "Garage exterior sconce",
-          "x": 635,
-          "y": 455,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 0,
-          "slot": 1,
-          "group": 13
-        },
-        {
-          "id": "first-floor-57",
-          "kind": "sconce",
-          "label": "Garage side entrance light",
-          "x": 647,
-          "y": 393,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 1,
-          "slot": 1
-        },
-        {
-          "id": "first-floor-58",
-          "kind": "camera",
-          "label": "Garage Ring camera",
-          "x": 559,
-          "y": 455,
-          "breaker": 12,
-          "status": "Approximate position",
-          "box": 11,
-          "slot": 0
-        },
-        {
-          "id": "first-floor-59",
-          "kind": "sconce",
-          "label": "Front entrance sconce",
-          "x": 235,
-          "y": 457,
-          "breaker": 14,
-          "status": "Approximate position",
-          "box": 5,
-          "slot": 1
-        },
-        {
-          "id": "first-floor-60",
-          "kind": "sconce",
-          "label": "Front entrance sconce",
-          "x": 279,
-          "y": 457,
-          "breaker": 14,
-          "status": "Approximate position",
-          "box": 5,
-          "slot": 1
-        },
-        {
-          "id": "first-floor-61",
-          "kind": "plug",
-          "label": "Family room wall outlet",
-          "x": 51,
-          "y": 81,
-          "breaker": 12,
-          "status": "Mapped group; individual position approximate"
-        },
-        {
-          "id": "first-floor-62",
-          "kind": "plug",
-          "label": "Family room wall outlet",
-          "x": 51,
-          "y": 157,
-          "breaker": 12,
-          "status": "Mapped group; individual position approximate"
-        },
-        {
-          "id": "first-floor-63",
-          "kind": "plug",
-          "label": "Family room wall outlet",
-          "x": 126,
-          "y": 34,
-          "breaker": 12,
-          "status": "Mapped group; individual position approximate"
-        },
-        {
-          "id": "first-floor-64",
-          "kind": "plug",
-          "label": "Family room wall outlet",
-          "x": 206,
-          "y": 34,
-          "breaker": 12,
-          "status": "Mapped group; individual position approximate"
-        },
-        {
-          "id": "first-floor-65",
-          "kind": "plug",
-          "label": "Family room wall outlet",
-          "x": 278,
-          "y": 202,
-          "breaker": 12,
-          "status": "Mapped group; individual position approximate"
-        },
-        {
-          "id": "first-floor-66",
-          "kind": "plug",
-          "label": "Under-bar outlet",
-          "x": 194,
-          "y": 213,
-          "breaker": null,
-          "status": "Physical location documented; exact feed unverified"
-        },
-        {
-          "id": "first-floor-67",
-          "kind": "plug",
-          "label": "Under-bar power strip",
-          "x": 159,
-          "y": 214,
-          "breaker": 23,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-68",
-          "kind": "plug",
-          "label": "Exterior outlet beside slider",
-          "x": 300,
-          "y": 205,
-          "breaker": null,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-69",
-          "kind": "plug",
-          "label": "Dining room wall outlet",
-          "x": 51,
-          "y": 375,
-          "breaker": 22,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-70",
-          "kind": "plug",
-          "label": "Dining room wall outlet",
-          "x": 51,
-          "y": 423,
-          "breaker": 22,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-71",
-          "kind": "plug",
-          "label": "Dining room wall outlet",
-          "x": 125,
-          "y": 443,
-          "breaker": 31,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-72",
-          "kind": "plug",
-          "label": "Dining room wall outlet",
-          "x": 197,
-          "y": 437,
-          "breaker": 31,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-73",
-          "kind": "plug",
-          "label": "Dining room wall outlet",
-          "x": 168,
-          "y": 345,
-          "breaker": 31,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-74",
-          "kind": "plug",
-          "label": "Living room wall outlet",
-          "x": 315,
-          "y": 405,
-          "breaker": 14,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-75",
-          "kind": "plug",
-          "label": "Living room wall outlet",
-          "x": 360,
-          "y": 443,
-          "breaker": 14,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-76",
-          "kind": "plug",
-          "label": "Living room wall outlet",
-          "x": 475,
-          "y": 380,
-          "breaker": 14,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-77",
-          "kind": "plug",
-          "label": "Living room wall outlet",
-          "x": 475,
-          "y": 433,
-          "breaker": 14,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-78",
-          "kind": "smartplug",
-          "label": "Lamp on Lutron smart plug",
-          "x": 460,
-          "y": 431,
-          "breaker": 14,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-79",
-          "kind": "plug",
-          "label": "Back Hall outlet",
-          "x": 444,
-          "y": 335,
-          "breaker": 14,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-80",
-          "kind": "plug",
-          "label": "Foyer outlet",
-          "x": 245,
-          "y": 411,
-          "breaker": null,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-81",
-          "kind": "plug",
-          "label": "Front exterior outlet — right facing outside",
-          "x": 212,
-          "y": 459,
-          "breaker": 16,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-82",
-          "kind": "plug",
-          "label": "Front exterior outlet — left facing outside",
-          "x": 300,
-          "y": 459,
-          "breaker": 14,
-          "status": "Approximate position",
-          "box": 5,
-          "slot": 0
-        },
-        {
-          "id": "first-floor-83",
-          "kind": "plug",
-          "label": "Kitchen table outlet",
-          "x": 23,
-          "y": 270,
-          "breaker": 22,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-84",
-          "kind": "plug",
-          "label": "Fridge cabinet strip",
-          "x": 121,
-          "y": 319,
-          "breaker": 19,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-85",
-          "kind": "plug",
-          "label": "Fridge cabinet strip",
-          "x": 200,
-          "y": 319,
-          "breaker": 19,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-86",
-          "kind": "plug",
-          "label": "Island outlet",
-          "x": 223,
-          "y": 277,
-          "breaker": 19,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-87",
-          "kind": "plug",
-          "label": "Bar end outlet",
-          "x": 135,
-          "y": 214,
-          "breaker": 23,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-88",
-          "kind": "plug",
-          "label": "Main cabinet strip",
-          "x": 245,
-          "y": 233,
-          "breaker": 25,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-89",
-          "kind": "plug",
-          "label": "Main cabinet strip",
-          "x": 275,
-          "y": 303,
-          "breaker": 25,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-90",
-          "kind": "plug",
-          "label": "Pantry outlet",
-          "x": 308,
-          "y": 288,
-          "breaker": 25,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-91",
-          "kind": "plug",
-          "label": "Half bath GFCI",
-          "x": 372,
-          "y": 248,
-          "breaker": 20,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-92",
-          "kind": "plug",
-          "label": "Laundry counter outlet",
-          "x": 474,
-          "y": 227,
-          "breaker": null,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-93",
-          "kind": "plug",
-          "label": "Rear garage outlet",
-          "x": 485,
-          "y": 276,
-          "breaker": null,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-94",
-          "kind": "plug",
-          "label": "Garage outlet by living room",
-          "x": 486,
-          "y": 393,
-          "breaker": null,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-95",
-          "kind": "appliance",
-          "label": "Kitchen refrigerator",
-          "x": 160,
-          "y": 325,
-          "breaker": 29,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-96",
-          "kind": "appliance",
-          "label": "Dishwasher",
-          "x": 192,
-          "y": 229,
-          "breaker": 3,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-97",
-          "kind": "appliance",
-          "label": "Disposal",
-          "x": 158,
-          "y": 215,
-          "breaker": 17,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-98",
-          "kind": "appliance",
-          "label": "Range hood",
-          "x": 275,
-          "y": 266,
-          "breaker": 27,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-99",
-          "kind": "appliance",
-          "label": "Range — dedicated circuit unverified",
-          "x": 275,
-          "y": 283,
-          "breaker": null,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-100",
-          "kind": "appliance",
-          "label": "Garage refrigerator",
-          "x": 500,
-          "y": 262,
-          "breaker": null,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-101",
-          "kind": "appliance",
-          "label": "Washer — label only",
-          "x": 465,
-          "y": 276,
-          "breaker": 21,
-          "status": "Original label only; not tested"
-        },
-        {
-          "id": "first-floor-102",
-          "kind": "appliance",
-          "label": "Dryer — dedicated circuit unverified",
-          "x": 465,
-          "y": 300,
-          "breaker": null,
-          "status": "Approximate position"
-        },
-        {
-          "id": "first-floor-103",
-          "kind": "light",
-          "label": "Main upper cabinet lighting",
-          "x": 220,
-          "y": 224,
-          "breaker": 12,
-          "status": "Grouped load; exact fixture positions unknown",
-          "box": 49,
-          "slot": 0,
-          "group": 16
-        },
-        {
-          "id": "first-floor-104",
-          "kind": "light",
-          "label": "Main under-cabinet lighting",
-          "x": 278,
-          "y": 245,
-          "breaker": 12,
-          "status": "Grouped load; exact fixture positions unknown",
-          "box": 49,
-          "slot": 1,
-          "group": 16
-        },
-        {
-          "id": "first-floor-105",
-          "kind": "light",
-          "label": "Refrigerator cabinet lighting",
-          "x": 191,
-          "y": 326,
-          "breaker": 13,
-          "status": "Grouped load; exact fixture positions unknown",
-          "box": 15,
-          "slot": 1,
-          "group": 16
-        },
-        {
-          "id": "first-floor-106",
-          "kind": "appliance",
-          "label": "Microwave — location to confirm",
-          "x": 236,
-          "y": 310,
-          "breaker": 10,
-          "status": "Provisional position only"
-        }
-      ],
-      "note": "Reviewed footprint • Approximate positions • Select a device to see its breaker. A question mark means unverified.",
-      "views": {
-        "Family room": [
-          27,
-          8,
-          278,
-          230
-        ],
-        "Deck": [
-          269,
-          8,
-          229,
-          230
-        ],
-        "Kitchen": [
-          5,
-          186,
-          307,
-          176
-        ],
-        "Half bath": [
-          269,
-          198,
-          130,
-          85
-        ],
-        "Pantry Hall": [
-          269,
-          243,
-          130,
-          91
-        ],
-        "Laundry": [
-          363,
-          198,
-          135,
-          136
-        ],
-        "Back Hall": [
-          269,
-          294,
-          229,
-          66
-        ],
-        "Dining room": [
-          27,
-          320,
-          196,
-          148
-        ],
-        "Foyer": [
-          187,
-          320,
-          141,
-          148
-        ],
-        "Living room": [
-          292,
-          320,
-          206,
-          148
-        ],
-        "Two-car garage": [
-          462,
-          225,
-          196,
-          243
-        ]
-      }
-    },
-    "Second floor": {
-      "svg": "<g data-layer=\"architecture\"><rect x=\"45\" y=\"28\" width=\"242\" height=\"190\" class=\"void\" /><rect x=\"45\" y=\"218\" width=\"160\" height=\"116\" class=\"room\" /><rect x=\"45\" y=\"334\" width=\"160\" height=\"114\" class=\"room\" /><rect x=\"205\" y=\"218\" width=\"45\" height=\"81\" class=\"room\" /><rect x=\"250\" y=\"218\" width=\"80\" height=\"81\" class=\"room\" /><rect x=\"330\" y=\"218\" width=\"84\" height=\"81\" class=\"room\" /><rect x=\"414\" y=\"218\" width=\"66\" height=\"81\" class=\"room\" /><rect x=\"205\" y=\"299\" width=\"40\" height=\"91\" class=\"room\" /><rect x=\"245\" y=\"299\" width=\"85\" height=\"40\" class=\"room\" /><rect x=\"330\" y=\"299\" width=\"150\" height=\"40\" class=\"room\" /><rect x=\"245\" y=\"339\" width=\"65\" height=\"109\" class=\"void\" /><rect x=\"310\" y=\"339\" width=\"104\" height=\"109\" class=\"room\" /><rect x=\"414\" y=\"339\" width=\"66\" height=\"109\" class=\"room\" /><path d=\"M480 245H640V396H610V448H510V396H480Z\" class=\"room\" /><rect x=\"536\" y=\"242\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M536 245h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"560\" y=\"242\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M560 245h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"524\" y=\"445\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M524 448h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"548\" y=\"445\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M548 448h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"572\" y=\"445\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M572 448h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><text x=\"560\" y=\"401\" class=\"note\">Dormered alcove</text><rect x=\"205\" y=\"390\" width=\"40\" height=\"58\" class=\"stair\" /><path d=\"M205 397h40\" class=\"thin\" /><path d=\"M205 404h40\" class=\"thin\" /><path d=\"M205 411h40\" class=\"thin\" /><path d=\"M205 418h40\" class=\"thin\" /><path d=\"M205 425h40\" class=\"thin\" /><path d=\"M205 432h40\" class=\"thin\" /><path d=\"M205 439h40\" class=\"thin\" /><path d=\"M205 446h40\" class=\"thin\" /><path d=\"M205 301v19\" class=\"opening\" /><path d=\"M205 345v22\" class=\"opening\" /><path d=\"M245 299v30\" class=\"opening\" /><path d=\"M330 310v25\" class=\"opening\" /><path d=\"M480 305v30\" class=\"opening\" /><path d=\"M260 299h26\" class=\"opening\" /><path d=\"M356 299h26\" class=\"opening\" /><path d=\"M435 299h26\" class=\"opening\" /><path d=\"M435 339h26\" class=\"opening\" /><path d=\"M312 339h26\" class=\"opening\" /><path d=\"M214 299h22\" class=\"opening\" /><rect x=\"177\" y=\"219\" width=\"27\" height=\"79\" fill=\"#dceae7\" stroke=\"#567b76\" /><rect x=\"78\" y=\"335\" width=\"105\" height=\"27\" fill=\"#dceae7\" stroke=\"#567b76\" /><rect x=\"354\" y=\"340\" width=\"59\" height=\"32\" fill=\"#dceae7\" stroke=\"#567b76\" /><g transform=\"translate(250 218) scale(.154717 .15283) translate(-70 -110)\"><path d=\"M70 640V110H1130V640Z\" fill=\"#f4f8fa\" />\n<path d=\"M70 640V110H1130V640H860M730 640H335M205 640H70M600 110V640\" stroke=\"#2d495d\" stroke-width=\"7\" fill=\"none\" />\n</g></g><g data-layer=\"furnishings\"><g transform=\"translate(250 218) scale(.154717 .15283) translate(-70 -110)\"><rect x=\"75\" y=\"115\" width=\"160\" height=\"316\" rx=\"6\" fill=\"#cee5ed\" stroke=\"#7192a1\" stroke-width=\"2\" />\n<rect x=\"87\" y=\"128\" width=\"136\" height=\"289\" rx=\"53\" class=\"fixture\" /><circle cx=\"155\" cy=\"155\" r=\"6\" fill=\"#799aa5\" />\n<rect x=\"74\" y=\"448\" width=\"126\" height=\"188\" fill=\"#d9eae3\" stroke=\"#709b8a\" stroke-width=\"2\" />\n<path d=\"M899 115H1125V411H1080Z\" fill=\"#cee5ed\" stroke=\"#7192a1\" stroke-width=\"2\" />\n<path d=\"M933 133H1107V390H1091Q986 252 933 133Z\" class=\"fixture\" />\n<rect x=\"899\" y=\"411\" width=\"226\" height=\"225\" fill=\"#dbedf4\" stroke=\"#7192a1\" stroke-width=\"3\" /><path d=\"M900 412L1124 635M1124 412L900 635\" stroke=\"#bad7e2\" />\n<g transform=\"translate(600 0) scale(-1 1)\"><rect x=\"5\" y=\"267\" width=\"129\" height=\"318\" fill=\"#eadfcf\" stroke=\"#ac9575\" stroke-width=\"2\" /><path d=\"M14 284V570\" stroke=\"#73a2b3\" stroke-width=\"7\" /><ellipse cx=\"78\" cy=\"349\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 349h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"349\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"78\" cy=\"503\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 503h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"503\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"86\" cy=\"192\" rx=\"52\" ry=\"38\" class=\"fixture\" /><ellipse cx=\"88\" cy=\"192\" rx=\"35\" ry=\"25\" class=\"fixture\" /><rect x=\"8\" y=\"144\" width=\"35\" height=\"96\" rx=\"7\" class=\"fixture\" /></g><g transform=\"translate(600 0) scale(1 1)\"><rect x=\"5\" y=\"267\" width=\"129\" height=\"318\" fill=\"#eadfcf\" stroke=\"#ac9575\" stroke-width=\"2\" /><path d=\"M14 284V570\" stroke=\"#73a2b3\" stroke-width=\"7\" /><ellipse cx=\"78\" cy=\"349\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 349h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"349\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"78\" cy=\"503\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 503h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"503\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"86\" cy=\"192\" rx=\"52\" ry=\"38\" class=\"fixture\" /><ellipse cx=\"88\" cy=\"192\" rx=\"35\" ry=\"25\" class=\"fixture\" /><rect x=\"8\" y=\"144\" width=\"35\" height=\"96\" rx=\"7\" class=\"fixture\" /></g></g><g stroke=\"#8ca4b3\" stroke-width=\".8\"><rect x=\"575\" y=\"290\" width=\"63\" height=\"62\" rx=\"3\" fill=\"#dbe6ee\" /><rect x=\"617\" y=\"294\" width=\"17\" height=\"25\" rx=\"3\" fill=\"white\" /><rect x=\"617\" y=\"323\" width=\"17\" height=\"25\" rx=\"3\" fill=\"white\" /><path d=\"M610 290V352\" /></g><text x=\"594\" y=\"323\" class=\"note\">Bed</text></g><g data-layer=\"labels\"><text x=\"185\" y=\"257\" class=\"note\" transform=\"rotate(-90 185 257)\">Closets</text><text x=\"113\" y=\"351\" class=\"note\" transform=\"rotate(0 113 351)\">Closet</text><text x=\"374\" y=\"358\" class=\"note\" transform=\"rotate(0 374 358)\">Closet</text><text x=\"166.0\" y=\"45\" class=\"roomlabel\">Vaulted family room below</text><text x=\"110\" y=\"250\" class=\"roomlabel\">Jackson</text><text x=\"125.0\" y=\"385\" class=\"roomlabel\">Madison</text><text x=\"228\" y=\"242\" class=\"roomlabel\" style=\"font-size:6px\">Hall closet</text><text x=\"290.0\" y=\"213\" class=\"roomlabel\">Kids bath</text><text x=\"372.0\" y=\"213\" class=\"roomlabel\">Master bath</text><text x=\"447.0\" y=\"235\" class=\"roomlabel\" style=\"font-size:6px\">Walk-in closet</text><text x=\"228\" y=\"347\" class=\"roomlabel\" style=\"font-size:6px\">Landing</text><text x=\"287.5\" y=\"316\" class=\"roomlabel\">6 ft hallway</text><text x=\"414\" y=\"331\" class=\"roomlabel\">Master hall</text><text x=\"277.5\" y=\"356\" class=\"roomlabel\">Open foyer</text><text x=\"360\" y=\"389\" class=\"roomlabel\">Hailey</text><text x=\"449\" y=\"376\" class=\"roomlabel\">Small closet</text><text x=\"560.0\" y=\"270\" class=\"roomlabel\">Master bedroom</text><text x=\"325\" y=\"13\" class=\"orientation\">BACK OF HOUSE</text><text x=\"354\" y=\"467\" class=\"orientation\">FRONT OF HOUSE</text></g>",
-      "rooms": {},
-      "markers": [
-        {
-          "id": "second-floor-0",
-          "kind": "switch",
-          "label": "Master bedroom camera control",
-          "x": 521,
-          "y": 254,
-          "breaker": null,
-          "status": "Single switch left of rear windows · Camera load #12 · Switch feed unverified",
-          "box": 7,
-          "count": 1
-        },
-        {
-          "id": "second-floor-1",
-          "kind": "switch",
-          "label": "Top of landing",
-          "x": 229,
-          "y": 382,
-          "breaker": "14 6",
-          "status": "Position provisional",
-          "box": 18,
-          "count": 2
-        },
-        {
-          "id": "second-floor-2",
-          "kind": "switch",
-          "label": "Master suite entrance",
-          "x": 325,
-          "y": 320,
-          "breaker": "1 6",
-          "status": "Position provisional",
-          "box": 19,
-          "count": 2
-        },
-        {
-          "id": "second-floor-3",
-          "kind": "switch",
-          "label": "Far end of master hallway",
-          "x": 470,
-          "y": 305,
-          "breaker": "1",
-          "status": "Position provisional",
-          "box": 20,
-          "count": 2
-        },
-        {
-          "id": "second-floor-4",
-          "kind": "switch",
-          "label": "Opposite walk-in closet",
-          "x": 470,
-          "y": 333,
-          "breaker": "1",
-          "status": "Position provisional",
-          "box": 21,
-          "count": 1
-        },
-        {
-          "id": "second-floor-5",
-          "kind": "switch",
-          "label": "Master bedroom main box",
-          "x": 487,
-          "y": 290,
-          "breaker": "2",
-          "status": "Bedroom side of walk-in closet wall",
-          "box": 22,
-          "count": 3,
-          "rotate": 90
-        },
-        {
-          "id": "second-floor-6",
-          "kind": "switch",
-          "label": "Master bedroom above main box",
-          "x": 487,
-          "y": 274,
-          "breaker": null,
-          "status": "Bedroom side of walk-in closet wall",
-          "box": 23,
-          "count": 1,
-          "rotate": 90
-        },
-        {
-          "id": "second-floor-7",
-          "kind": "switch",
-          "label": "Master bathroom",
-          "x": 349,
-          "y": 294,
-          "breaker": "2",
-          "status": "Left of the door on entry · Position approximate",
-          "box": 24,
-          "count": 4
-        },
-        {
-          "id": "second-floor-8",
-          "kind": "switch",
-          "label": "Kids shared bathroom",
-          "x": 298,
-          "y": 294,
-          "breaker": null,
-          "status": "Right of the door on entry · Position approximate",
-          "box": 25,
-          "count": 3
-        },
-        {
-          "id": "second-floor-9",
-          "kind": "switch",
-          "label": "Madison bedroom entrance",
-          "x": 195,
-          "y": 378,
-          "breaker": null,
-          "status": "Left wall on entry · Order confirmed · Position approximate",
-          "box": 26,
-          "count": 2
-        },
-        {
-          "id": "second-floor-10",
-          "kind": "switch",
-          "label": "Madison closet",
-          "x": 66,
-          "y": 349,
-          "breaker": null,
-          "status": "Position provisional",
-          "box": 27,
-          "count": 1
-        },
-        {
-          "id": "second-floor-11",
-          "kind": "switch",
-          "label": "Jackson bedroom entrance",
-          "x": 195,
-          "y": 326,
-          "breaker": "6",
-          "status": "Left wall on entry · Order confirmed · Position approximate",
-          "box": 28,
-          "count": 2
-        },
-        {
-          "id": "second-floor-12",
-          "kind": "switch",
-          "label": "Jackson closet",
-          "x": 196,
-          "y": 302,
-          "breaker": "6",
-          "status": "Position provisional",
-          "box": 29,
-          "count": 1
-        },
-        {
-          "id": "second-floor-13",
-          "kind": "switch",
-          "label": "Hailey bedroom entrance",
-          "x": 346,
-          "y": 347,
-          "breaker": null,
-          "status": "Left wall on entry · Order confirmed · Position approximate",
-          "box": 30,
-          "count": 2
-        },
-        {
-          "id": "second-floor-14",
-          "kind": "switch",
-          "label": "Hailey closet",
-          "x": 406,
-          "y": 379,
-          "breaker": null,
-          "status": "Position provisional",
-          "box": 31,
-          "count": 1
-        },
-        {
-          "id": "second-floor-15",
-          "kind": "camera",
-          "label": "Backyard Ring camera",
-          "x": 521,
-          "y": 235,
-          "breaker": 12,
-          "status": "Exterior camera load · Upstairs switch wiring unverified",
-          "box": 7,
-          "slot": 0,
-          "group": 4
-        },
-        {
-          "id": "second-floor-16",
-          "kind": "chandelier",
-          "label": "Foyer chandelier",
-          "x": 277,
-          "y": 394,
-          "breaker": 14,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 18,
-          "slot": 0,
-          "group": 5
-        },
-        {
-          "id": "second-floor-17",
-          "kind": "sconce",
-          "label": "Landing sconces",
-          "x": 232,
-          "y": 367,
-          "breaker": 6,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 18,
-          "slot": 1,
-          "group": 7
-        },
-        {
-          "id": "second-floor-18",
-          "kind": "light",
-          "label": "Master hall · Flush mount by bathroom",
-          "x": 369,
-          "y": 316,
-          "breaker": 1,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 19,
-          "slot": 1,
-          "group": 8
-        },
-        {
-          "id": "second-floor-19",
-          "kind": "light",
-          "label": "Walk-in closet light",
-          "x": 450,
-          "y": 266,
-          "breaker": 1,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 20,
-          "slot": 1
-        },
-        {
-          "id": "second-floor-20",
-          "kind": "light",
-          "label": "Closet light",
-          "x": 447,
-          "y": 400,
-          "breaker": 1,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 21,
-          "slot": 0
-        },
-        {
-          "id": "second-floor-21",
-          "kind": "fan",
-          "label": "Ceiling fan and light",
-          "x": 560,
-          "y": 321,
-          "breaker": 2,
-          "status": "Select either control below. Motor breaker unverified.",
-          "box": 22,
-          "slot": 0,
-          "paired": "second-floor-24"
-        },
-        {
-          "id": "second-floor-22",
-          "kind": "recessed",
-          "label": "Main recessed light 1",
-          "x": 516,
-          "y": 282,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 22,
-          "slot": 1
-        },
-        {
-          "id": "second-floor-23",
-          "kind": "recessed",
-          "label": "Alcove recessed light 1",
-          "x": 560,
-          "y": 410,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 22,
-          "slot": 2
-        },
-        {
-          "id": "second-floor-24",
-          "kind": "fan",
-          "label": "Ceiling fan motor",
-          "x": 560,
-          "y": 321,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 23,
-          "slot": 0,
-          "combinedWith": "second-floor-21"
-        },
-        {
-          "id": "second-floor-25",
-          "kind": "sconce",
-          "label": "Master vanity · Downlight 1",
-          "x": 334,
-          "y": 249,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 24,
-          "slot": 0,
-          "compact": true
-        },
-        {
-          "id": "second-floor-26",
-          "kind": "sconce",
-          "label": "Toilet sconce",
-          "x": 357,
-          "y": 222,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 24,
-          "slot": 1
-        },
-        {
-          "id": "second-floor-27",
-          "kind": "light",
-          "label": "Master shower · Exhaust fan and light",
-          "x": 396,
-          "y": 279,
-          "breaker": 2,
-          "status": "Select either control below. Separate fan and light switches.",
-          "box": 24,
-          "slot": 2,
-          "paired": "second-floor-28",
-          "exhaust": true
-        },
-        {
-          "id": "second-floor-28",
-          "kind": "fan",
-          "label": "Exhaust fan",
-          "x": 396,
-          "y": 279,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 24,
-          "slot": 3,
-          "combinedWith": "second-floor-27"
-        },
-        {
-          "id": "second-floor-29",
-          "kind": "sconce",
-          "label": "Kids vanity · Downlight 1",
-          "x": 329,
-          "y": 249,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 25,
-          "slot": 0,
-          "compact": true
-        },
-        {
-          "id": "second-floor-30",
-          "kind": "light",
-          "label": "Kids bath · Exhaust fan and light",
-          "x": 292,
-          "y": 231,
-          "breaker": null,
-          "status": "Select either control below. Separate fan and light switches.",
-          "box": 25,
-          "slot": 1,
-          "paired": "second-floor-31",
-          "exhaust": true
-        },
-        {
-          "id": "second-floor-31",
-          "kind": "fan",
-          "label": "Exhaust fan",
-          "x": 292,
-          "y": 231,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 25,
-          "slot": 2,
-          "combinedWith": "second-floor-30"
-        },
-        {
-          "id": "second-floor-32",
-          "kind": "light",
-          "label": "Madison bedroom · Center flush-mount ceiling light",
-          "x": 125,
-          "y": 405,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 26,
-          "slot": 0
-        },
-        {
-          "id": "second-floor-33",
-          "kind": "light",
-          "label": "Madison closet light",
-          "x": 149,
-          "y": 349,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 27,
-          "slot": 0
-        },
-        {
-          "id": "second-floor-34",
-          "kind": "light",
-          "label": "Jackson bedroom · Center flush-mount ceiling light",
-          "x": 111,
-          "y": 277,
-          "breaker": 6,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 28,
-          "slot": 0
-        },
-        {
-          "id": "second-floor-35",
-          "kind": "light",
-          "label": "Jackson closet light",
-          "x": 195,
-          "y": 249,
-          "breaker": 6,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 29,
-          "slot": 0
-        },
-        {
-          "id": "second-floor-36",
-          "kind": "light",
-          "label": "Hailey bedroom · Center flush-mount ceiling light",
-          "x": 362,
-          "y": 407,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 30,
-          "slot": 0
-        },
-        {
-          "id": "second-floor-37",
-          "kind": "light",
-          "label": "Hailey closet light",
-          "x": 400,
-          "y": 356,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 31,
-          "slot": 0
-        },
-        {
-          "id": "second-floor-38",
-          "kind": "plug",
-          "label": "Second-floor kids shared bathroom outlets",
-          "x": 305,
-          "y": 278,
-          "breaker": 20,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-39",
-          "kind": "plug",
-          "label": "Master bathroom outlets",
-          "x": 354,
-          "y": 279,
-          "breaker": 20,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-40",
-          "kind": "plug",
-          "label": "Legacy bathroom outlet · Room unverified",
-          "x": 385,
-          "y": 420,
-          "breaker": null,
-          "status": "Provisional staging position; Unknown",
-          "unplaced": true
-        },
-        {
-          "id": "second-floor-41",
-          "kind": "plug",
-          "label": "Master bedroom outlets · Bed wall",
-          "x": 633,
-          "y": 278,
-          "breaker": 1,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-42",
-          "kind": "plug",
-          "label": "All Jackson bedroom wall outlets",
-          "x": 104,
-          "y": 225,
-          "breaker": 6,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-43",
-          "kind": "plug",
-          "label": "Madison wall outlets — #4 suspected",
-          "x": 52,
-          "y": 400,
-          "breaker": null,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-44",
-          "kind": "plug",
-          "label": "Hailey wall outlets — #4 suspected",
-          "x": 317,
-          "y": 409,
-          "breaker": null,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-45",
-          "kind": "recessed",
-          "label": "Main recessed light 2",
-          "x": 604,
-          "y": 282,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 22,
-          "slot": 1
-        },
-        {
-          "id": "second-floor-46",
-          "kind": "recessed",
-          "label": "Main recessed light 3",
-          "x": 516,
-          "y": 360,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 22,
-          "slot": 1
-        },
-        {
-          "id": "second-floor-47",
-          "kind": "recessed",
-          "label": "Main recessed light 4",
-          "x": 604,
-          "y": 360,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 22,
-          "slot": 1
-        },
-        {
-          "id": "second-floor-48",
-          "kind": "recessed",
-          "label": "Master hall · Recessed by walk-in",
-          "x": 448,
-          "y": 316,
-          "breaker": 1,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 19,
-          "slot": 1,
-          "group": 8
-        },
-        {
-          "id": "second-floor-49",
-          "kind": "recessed",
-          "label": "Alcove recessed light 2",
-          "x": 560,
-          "y": 432,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 22,
-          "slot": 2
-        },
-        {
-          "id": "second-floor-50",
-          "kind": "plug",
-          "label": "Master bedroom outlets · Bed wall",
-          "x": 633,
-          "y": 365,
-          "breaker": 1,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-51",
-          "kind": "plug",
-          "label": "Master bedroom outlets · Rear wall",
-          "x": 605,
-          "y": 252,
-          "breaker": 1,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-52",
-          "kind": "plug",
-          "label": "Master bedroom outlets · Entry wall",
-          "x": 487,
-          "y": 258,
-          "breaker": 1,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-53",
-          "kind": "plug",
-          "label": "Master bedroom outlets · Alcove",
-          "x": 540,
-          "y": 440,
-          "breaker": 1,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-54",
-          "kind": "plug",
-          "label": "Master bedroom outlets · Alcove",
-          "x": 517,
-          "y": 421,
-          "breaker": 1,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-55",
-          "kind": "plug",
-          "label": "Master bedroom outlets · Alcove",
-          "x": 603,
-          "y": 421,
-          "breaker": 1,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-56",
-          "kind": "plug",
-          "label": "All Jackson bedroom wall outlets",
-          "x": 52,
-          "y": 275,
-          "breaker": 6,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-57",
-          "kind": "plug",
-          "label": "All Jackson bedroom wall outlets",
-          "x": 106,
-          "y": 327,
-          "breaker": 6,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-58",
-          "kind": "plug",
-          "label": "Madison wall outlets — #4 suspected",
-          "x": 125,
-          "y": 441,
-          "breaker": null,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-59",
-          "kind": "plug",
-          "label": "Madison wall outlets — #4 suspected",
-          "x": 198,
-          "y": 413,
-          "breaker": null,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-60",
-          "kind": "plug",
-          "label": "Hailey wall outlets — #4 suspected",
-          "x": 362,
-          "y": 441,
-          "breaker": null,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-61",
-          "kind": "plug",
-          "label": "Hailey wall outlets — #4 suspected",
-          "x": 407,
-          "y": 411,
-          "breaker": null,
-          "status": "Wall coverage · Location approximate"
-        },
-        {
-          "id": "second-floor-62",
-          "kind": "sconce",
-          "label": "Master vanity · Downlight 2",
-          "x": 334,
-          "y": 261,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 24,
-          "slot": 0,
-          "compact": true
-        },
-        {
-          "id": "second-floor-63",
-          "kind": "sconce",
-          "label": "Master vanity · Downlight 3",
-          "x": 334,
-          "y": 272,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 24,
-          "slot": 0,
-          "compact": true
-        },
-        {
-          "id": "second-floor-64",
-          "kind": "sconce",
-          "label": "Master vanity · Downlight 4",
-          "x": 334,
-          "y": 284,
-          "breaker": 2,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 24,
-          "slot": 0,
-          "compact": true
-        },
-        {
-          "id": "second-floor-65",
-          "kind": "sconce",
-          "label": "Kids vanity · Downlight 2",
-          "x": 329,
-          "y": 261,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 25,
-          "slot": 0,
-          "compact": true
-        },
-        {
-          "id": "second-floor-66",
-          "kind": "sconce",
-          "label": "Kids vanity · Downlight 3",
-          "x": 329,
-          "y": 272,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 25,
-          "slot": 0,
-          "compact": true
-        },
-        {
-          "id": "second-floor-67",
-          "kind": "sconce",
-          "label": "Kids vanity · Downlight 4",
-          "x": 329,
-          "y": 284,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 25,
-          "slot": 0,
-          "compact": true
-        }
-      ],
-      "note": "Reviewed layout · Outlet symbols indicate wall coverage where counts are unknown. Select a fixture for its switches. Fan motors and lights have separate controls.",
-      "views": {
-        "Jackson": [
-          27,
-          198,
-          196,
-          156
-        ],
-        "Madison": [
-          27,
-          314,
-          196,
-          154
-        ],
-        "Hall closet": [
-          187,
-          198,
-          81,
-          121
-        ],
-        "Kids bath": [
-          232,
-          198,
-          116,
-          121
-        ],
-        "Master bath": [
-          312,
-          198,
-          120,
-          121
-        ],
-        "Walk-in closet": [
-          396,
-          198,
-          102,
-          121
-        ],
-        "Landing": [
-          187,
-          279,
-          76,
-          131
-        ],
-        "6 ft hallway": [
-          227,
-          279,
-          121,
-          80
-        ],
-        "Master hall": [
-          312,
-          279,
-          186,
-          80
-        ],
-        "Hailey": [
-          292,
-          319,
-          140,
-          149
-        ],
-        "Small closet": [
-          396,
-          319,
-          102,
-          149
-        ],
-        "Master bedroom": [
-          455,
-          207,
-          205,
-          263
-        ],
-        "Master suite": [
-          320,
-          195,
-          338,
-          265
-        ],
-        "Both bathrooms": [
-          237,
-          197,
-          190,
-          120
-        ],
-        "Bedroom alcove": [
-          490,
-          365,
-          140,
-          98
-        ],
-        "Open foyer": [
-          190,
-          290,
-          133,
-          175
-        ]
-      }
-    },
-    "Basement": {
-      "svg": "<g class=\"bs-drawing\"><g data-layer=\"architecture\"><path d=\"M45 20H287V210H480V440H45V317L15 298V250L45 230Z\" fill=\"#f5f8fa\" stroke=\"#284759\" stroke-width=\"2\" />\n<path d=\"M45 210H58M87 210H103M203 210H287M145 20H211\" class=\"bs-wall\" />\n<path d=\"M145 20H211\" stroke=\"white\" stroke-width=\"3\" />\n<path d=\"M94 210V324H45\" class=\"bs-wall\" />\n<rect x=\"107.5\" y=\"213\" width=\"42.5\" height=\"108\" fill=\"#dcf1ed\" />\n<path d=\"M109 216H148M109 212v8M148 212v8\" stroke=\"#267b72\" fill=\"none\" />\n<path d=\"M268 210V310\" class=\"bs-wall\" />\n<path d=\"M268 310H300M326 310H392M420 310H480M376 210V310M450 310V313M450 336V339M323 339H480\" class=\"bs-wall\" />\n<path d=\"M45 407H78V418M78 435V440\" class=\"bs-wall\" />\n<rect x=\"444\" y=\"374\" width=\"35\" height=\"65\" fill=\"#e2ebef\" /><path class=\"bs-wall\" d=\"M480 374H444V397M444 418V440\" /><path d=\"M234 334H323V394H289V357H240Z\" fill=\"#d9e9ed\" />\n<rect x=\"289\" y=\"394\" width=\"34\" height=\"36\" fill=\"#d8efe7\" />\n<path d=\"M249 334v23M258 334v23M267 334v23M276 334v23M285 334v23M289 358H323M289 367H323M289 376H323M289 385H323M289 394H323\" stroke=\"#99b6c2\" fill=\"none\" stroke-width=\".6\" />\n<path class=\"bs-wall\" d=\"M234 336V334H323V343M323 363V398M323 426V440M289 394V357H234V356\" />\n<path d=\"M289 334V357\" stroke=\"#284759\" stroke-width=\"1.2\" />\n<path d=\"M234 336H214M214 336A20 20 0 0 0 234 356M323 343H303M323 363A20 20 0 0 1 303 343M323 426H351M323 398A28 28 0 0 1 351 426\" fill=\"none\" stroke=\"#658699\" stroke-width=\".85\" />\n<path d=\"M313 354H333\" stroke=\"#546c7b\" stroke-width=\".65\" fill=\"none\" />\n<path d=\"M245 339H298V390\" stroke=\"#13776c\" stroke-width=\"1.5\" fill=\"none\" />\n<path d=\"M294 386L298 393L302 386Z\" fill=\"#13776c\" />\n<path d=\"M58 210V239M87 210A29 29 0 0 1 58 239\" stroke=\"#658699\" fill=\"none\" stroke-width=\".85\" /><path d=\"M300 310V284M300 284A26 26 0 0 1 326 310\" fill=\"none\" stroke=\"#658699\" stroke-width=\".85\" /><rect x=\"269\" y=\"276\" width=\"24\" height=\"33\" fill=\"#dbeae4\" stroke=\"#6c9486\" /><rect x=\"451\" y=\"311\" width=\"27\" height=\"27\" fill=\"#dceae5\" opacity=\".14\" />\n<path d=\"M392 310V282M392 282A28 28 0 0 1 420 310M450 313H427M427 313A23 23 0 0 0 450 336\" fill=\"none\" stroke=\"#658699\" stroke-width=\".8\" />\n<path d=\"M45 76H67V181H45\" fill=\"#dfe6eb\" stroke=\"#284759\" stroke-width=\"1.6\" />\n<g fill=\"#d5f1ff\" stroke=\"#387ea0\"><rect x=\"42\" y=\"32\" width=\"6\" height=\"33\" /><rect x=\"57\" y=\"17\" width=\"49\" height=\"6\" /><path d=\"M45 32V65M57 20H106\" /></g>\n<path d=\"M145 20V53M211 20V53\" stroke=\"#284759\" stroke-width=\"1.6\" />\n<path d=\"M145 53A33 33 0 0 0 178 20A33 33 0 0 0 211 53\" fill=\"none\" stroke=\"#7491a1\" />\n</g><g data-layer=\"furnishings\"><rect x=\"299\" y=\"22\" width=\"191\" height=\"163\" rx=\"5\" fill=\"#edf4f5\" />\n<text x=\"394\" y=\"39\" class=\"bs-room\">Beverage nook · 5 ft</text>\n<text x=\"394\" y=\"51\" class=\"bs-note\">Facing the counter from the lounge</text>\n<path d=\"M321 64v60\" class=\"bs-wall\" />\n<text x=\"314\" y=\"94\" transform=\"rotate(-90 314 94)\" class=\"bs-note\">Closet end</text>\n<rect x=\"323\" y=\"95\" width=\"150\" height=\"4\" class=\"bs-wood\" />\n<rect x=\"323\" y=\"99\" width=\"150\" height=\"52\" class=\"bs-wood\" />\n<rect x=\"360.5\" y=\"99\" width=\"75\" height=\"52\" fill=\"#d1e5f0\" stroke=\"#637e91\" />\n<text x=\"341\" y=\"122\">15″</text><text x=\"341\" y=\"133\" class=\"bs-note\">Base</text>\n<text x=\"454\" y=\"122\">15″</text><text x=\"454\" y=\"133\" class=\"bs-note\">Base</text>\n<text x=\"398\" y=\"112\">Mini fridge</text>\n<text x=\"398\" y=\"143\" class=\"bs-note\">Low outlet behind fridge</text>\n<text x=\"426\" y=\"66\" class=\"bs-note\">Reserved fridge outlets</text>\n<text x=\"395\" y=\"171\" class=\"bs-note\">Same outlets as on the plan · Locations approximate</text>\n\n<rect x=\"94\" y=\"226\" width=\"13\" height=\"84\" class=\"bs-wood\" />\n<path d=\"M94 231H107M94 300H107\" stroke=\"#ac8956\" />\n<text transform=\"translate(103 266) rotate(-90)\">Built-ins</text>\n<rect x=\"151\" y=\"219\" width=\"37\" height=\"91\" class=\"bs-wood\" />\n<rect x=\"165\" y=\"285\" width=\"22\" height=\"24\" fill=\"#c5dce9\" stroke=\"#53758c\" />\n<path d=\"M165 219v66\" stroke=\"#ac8956\" />\n<text transform=\"translate(160 265) rotate(-90)\" style=\"font-size:5px;font-weight:bold\">Front bar</text>\n<text transform=\"translate(179 252) rotate(-90)\">Lower prep</text>\n<text x=\"176\" y=\"293\" class=\"bs-note\">Fridge</text>\n<rect x=\"245\" y=\"219\" width=\"23\" height=\"91\" class=\"bs-wood\" />\n<text transform=\"translate(259 264) rotate(-90)\" style=\"font-size:5px\">Back counter</text>\n<rect x=\"48\" y=\"335\" width=\"27\" height=\"61\" rx=\"4\" fill=\"#d3e1e8\" stroke=\"#809da9\" /><path d=\"M53 335v61M53 341h22M53 390h22\" stroke=\"#809da9\" fill=\"none\" /><text transform=\"translate(66 365) rotate(-90)\" class=\"bs-note\">Couch</text><rect x=\"234\" y=\"358\" width=\"54\" height=\"20\" class=\"bs-wood\" />\n<rect x=\"247.5\" y=\"358\" width=\"27\" height=\"20\" fill=\"#d1e5f0\" stroke=\"#637e91\" />\n<text x=\"261\" y=\"376\" class=\"bs-note\">Fridge</text>\n<rect x=\"382\" y=\"212\" width=\"48\" height=\"44\" fill=\"#d7eaf1\" stroke=\"#7e9eaf\" />\n<path d=\"M382 212L430 256M430 212L382 256\" stroke=\"#acc6d0\" stroke-width=\".7\" />\n<text x=\"406\" y=\"249\" class=\"bs-note\">Shower</text>\n<g fill=\"white\" stroke=\"#7899aa\" stroke-width=\".9\"><ellipse cx=\"459\" cy=\"235\" rx=\"10\" ry=\"13\" /><ellipse cx=\"459\" cy=\"236\" rx=\"7\" ry=\"9\" /><rect x=\"447\" y=\"214\" width=\"24\" height=\"9\" rx=\"2\" /></g>\n<rect x=\"445\" y=\"287\" width=\"28\" height=\"22\" class=\"bs-wood\" />\n<ellipse cx=\"459\" cy=\"296\" rx=\"10\" ry=\"6\" fill=\"white\" stroke=\"#7899aa\" />\n<path d=\"M459 303v-5\" stroke=\"#7899aa\" stroke-width=\"1.5\" />\n<text x=\"459\" y=\"284\" class=\"bs-note\">30″ sink</text>\n<rect x=\"68\" y=\"99\" width=\"4\" height=\"58\" fill=\"#233745\" rx=\"1\" />\n<text transform=\"translate(82 128) rotate(-90)\">TV</text>\n<path d=\"M46 21H137V42L67 75H46Z\" fill=\"#e9d7b9\" stroke=\"#a38e70\" />\n<text x=\"85\" y=\"49\" class=\"bs-note\">Window seat</text>\n<rect x=\"251\" y=\"68\" width=\"32\" height=\"115\" rx=\"5\" fill=\"#dce8ef\" stroke=\"#83a1b1\" />\n<path d=\"M277 68V183M251 75H277M251 176H277M251 108H277M251 143H277\" stroke=\"#83a1b1\" />\n<text transform=\"translate(266 126) rotate(-90)\">Couch</text>\n</g><g data-layer=\"labels\"><text x=\"49\" y=\"261\" class=\"bs-room\">Tool room/</text><text x=\"49\" y=\"273\">boiler room</text>\n<text x=\"128\" y=\"207\" class=\"bs-room\">4 ft</text>\n<text transform=\"translate(131 265) rotate(-90)\" style=\"font-size:6px\">Walkway</text>\n<text transform=\"translate(217 265) rotate(-90)\" class=\"bs-room\">Standing area</text>\n<text x=\"322\" y=\"244\" class=\"bs-room\">Small bedroom</text><text x=\"437\" y=\"269\" class=\"bs-room\">Full bath</text><text x=\"465\" y=\"334\" class=\"bs-note\" fill=\"#20394b\">Closet</text>\n<text x=\"366\" y=\"323\">Hall</text>\n<text x=\"61\" y=\"423\" class=\"bs-note\">Panel</text><text x=\"61\" y=\"432\" class=\"bs-note\"></text>\n<text x=\"133\" y=\"374\" class=\"bs-room\">Front lounge</text>\n<text x=\"393\" y=\"372\" class=\"bs-room\">Gym</text><text transform=\"translate(474 407) rotate(-90)\" class=\"bs-note\">Oil tank closet</text><text transform=\"translate(490 376) rotate(-90)\" class=\"bs-note\">GARAGE SIDE</text>\n<text x=\"271\" y=\"350\" class=\"bs-note\">Closet</text>\n<text x=\"345\" y=\"351\" class=\"bs-note\">Cubby</text><text x=\"345\" y=\"359\" class=\"bs-note\">Low side</text>\n<text x=\"257\" y=\"325\" class=\"bs-note\">Basement stairs</text>\n<text x=\"306\" y=\"409\" class=\"bs-note\">Bottom</text><text x=\"306\" y=\"417\" class=\"bs-note\">landing</text>\n<text x=\"369\" y=\"415\" class=\"bs-note\">Gym entry</text>\n<text x=\"261\" y=\"388\" class=\"bs-note\">Beverage nook</text>\n<text x=\"199\" y=\"349\" class=\"bs-note\">Door</text>\n<text x=\"281\" y=\"295\" class=\"bs-note\">Closet</text><text x=\"56\" y=\"132\" class=\"bs-note\">2 ft</text>\n<text x=\"178\" y=\"13\" class=\"bs-note\">French doors · Walkout</text>\n<text x=\"254\" y=\"12\" class=\"bs-note\">Exterior light</text>\n<text x=\"168\" y=\"122\" class=\"bs-room\">Family / TV room</text>\n</g><g class=\"bs-key\"><rect x=\"507\" y=\"22\" width=\"145\" height=\"418\" rx=\"7\" fill=\"#eaf2f5\"/><text x=\"519\" y=\"43\" style=\"font-weight:bold;font-size:10px\">Basement circuits</text><text x=\"519\" y=\"58\">Select to highlight loads</text><g role=\"button\" tabindex=\"0\" aria-label=\"Highlight breaker 7\" data-breaker-select=\"7\" data-impact=\"7\" aria-pressed=\"false\"><rect x=\"515\" y=\"69\" width=\"129\" height=\"37\" rx=\"4\" fill=\"#fff\" stroke=\"#c0d2de\"/><text x=\"521\" y=\"91\" style=\"font-size:10px;font-weight:bold\">#7</text><text x=\"547\" y=\"84\" style=\"font-weight:bold\">Front lounge</text><text x=\"547\" y=\"96\">Stairs · panel light</text></g><g role=\"button\" tabindex=\"0\" aria-label=\"Highlight breaker 12\" data-breaker-select=\"12\" data-impact=\"12\" aria-pressed=\"false\"><rect x=\"515\" y=\"111\" width=\"129\" height=\"37\" rx=\"4\" fill=\"#fff\" stroke=\"#c0d2de\"/><text x=\"521\" y=\"133\" style=\"font-size:10px;font-weight:bold\">#12</text><text x=\"547\" y=\"126\" style=\"font-weight:bold\">TV room lighting</text><text x=\"547\" y=\"138\">Walkout light</text></g><g role=\"button\" tabindex=\"0\" aria-label=\"Highlight breaker 14\" data-breaker-select=\"14\" data-impact=\"14\" aria-pressed=\"false\"><rect x=\"515\" y=\"153\" width=\"129\" height=\"37\" rx=\"4\" fill=\"#fff\" stroke=\"#c0d2de\"/><text x=\"521\" y=\"175\" style=\"font-size:10px;font-weight:bold\">#14</text><text x=\"547\" y=\"168\" style=\"font-weight:bold\">Walkway · gym light</text><text x=\"547\" y=\"180\">Hall sconces · front bar</text></g><g role=\"button\" tabindex=\"0\" aria-label=\"Highlight breaker 16\" data-breaker-select=\"16\" data-impact=\"16\" aria-pressed=\"false\"><rect x=\"515\" y=\"195\" width=\"129\" height=\"37\" rx=\"4\" fill=\"#fff\" stroke=\"#c0d2de\"/><text x=\"521\" y=\"217\" style=\"font-size:10px;font-weight:bold\">#16</text><text x=\"547\" y=\"210\" style=\"font-weight:bold\">Panel closet power</text><text x=\"547\" y=\"222\">Network · front outlets</text></g><g role=\"button\" tabindex=\"0\" aria-label=\"Highlight breaker 32\" data-breaker-select=\"32\" data-impact=\"32\" aria-pressed=\"false\"><rect x=\"515\" y=\"237\" width=\"129\" height=\"37\" rx=\"4\" fill=\"#fff\" stroke=\"#c0d2de\"/><text x=\"521\" y=\"259\" style=\"font-size:10px;font-weight:bold\">#32</text><text x=\"547\" y=\"252\" style=\"font-weight:bold\">Gym outlets</text><text x=\"547\" y=\"264\">Oil closet · nook fridge</text></g><g role=\"button\" tabindex=\"0\" aria-label=\"Highlight breaker 34\" data-breaker-select=\"34\" data-impact=\"34\" aria-pressed=\"false\"><rect x=\"515\" y=\"279\" width=\"129\" height=\"37\" rx=\"4\" fill=\"#fff\" stroke=\"#c0d2de\"/><text x=\"521\" y=\"301\" style=\"font-size:10px;font-weight:bold\">#34</text><text x=\"547\" y=\"294\" style=\"font-weight:bold\">Bar · bedroom · bath</text><text x=\"547\" y=\"306\">Tool room/boiler room</text></g><g role=\"button\" tabindex=\"0\" aria-label=\"Highlight breaker 40\" data-breaker-select=\"40\" data-impact=\"40\" aria-pressed=\"false\"><rect x=\"515\" y=\"321\" width=\"129\" height=\"37\" rx=\"4\" fill=\"#fff\" stroke=\"#c0d2de\"/><text x=\"521\" y=\"343\" style=\"font-size:10px;font-weight:bold\">#40</text><text x=\"547\" y=\"336\" style=\"font-weight:bold\">TV room outlets</text><text x=\"547\" y=\"348\">Window seat lights</text></g><text x=\"519\" y=\"382\">Dotted ring · Approximate</text><text x=\"519\" y=\"397\">Select a symbol for details.</text><text x=\"519\" y=\"417\">Highlights show mapped</text><text x=\"519\" y=\"429\">loads only. Verify power.</text></g></g>",
-      "rooms": {},
-      "markers": [
-        {
-          "id": "basement-0",
-          "kind": "switch",
-          "label": "Stair switch · First floor (shown for reference)",
-          "x": 205,
-          "y": 322,
-          "breaker": "7",
-          "status": "Upper landing switch shown for reference · Position approximate",
-          "box": 32,
-          "count": 1,
-          "estimate": true
-        },
-        {
-          "id": "basement-1",
-          "kind": "switch",
-          "label": "Bar hallway entrance / shelves",
-          "x": 100,
-          "y": 318,
-          "breaker": "14 34 7",
-          "status": "Reviewed location · Position approximate",
-          "box": 33,
-          "count": 3,
-          "rotate": 90
-        },
-        {
-          "id": "basement-2",
-          "kind": "switch",
-          "label": "Family room entrance / end of shelves",
-          "x": 100,
-          "y": 218,
-          "breaker": "12 14",
-          "status": "Reviewed location · Position approximate",
-          "box": 34,
-          "count": 2,
-          "rotate": 90
-        },
-        {
-          "id": "basement-3",
-          "kind": "switch",
-          "label": "Right of basement walkout door",
-          "x": 224,
-          "y": 27,
-          "breaker": "12",
-          "status": "Reviewed location · Position approximate",
-          "box": 35,
-          "count": 2
-        },
-        {
-          "id": "basement-4",
-          "kind": "switch",
-          "label": "Behind bar",
-          "x": 236,
-          "y": 228,
-          "breaker": "34",
-          "status": "Behind bar · Exact mounting position unverified",
-          "box": 36,
-          "count": 2,
-          "estimate": true,
-          "rotate": 90
-        },
-        {
-          "id": "basement-5",
-          "kind": "switch",
-          "label": "Tool room/boiler room",
-          "x": 88,
-          "y": 231,
-          "breaker": "34",
-          "status": "Reviewed location · Position approximate",
-          "box": 37,
-          "count": 1,
-          "rotate": 90
-        },
-        {
-          "id": "basement-6",
-          "kind": "switch",
-          "label": "Gym",
-          "x": 329,
-          "y": 391,
-          "breaker": "14",
-          "status": "Reviewed location · Position approximate",
-          "box": 38,
-          "count": 1,
-          "rotate": 90
-        },
-        {
-          "id": "basement-7",
-          "kind": "switch",
-          "label": "Gym oil tank closet",
-          "x": 438,
-          "y": 429,
-          "breaker": "32",
-          "status": "Reviewed location · Position approximate",
-          "box": 39,
-          "count": 1,
-          "rotate": 90
-        },
-        {
-          "id": "basement-8",
-          "kind": "switch",
-          "label": "Under-stair cubby / closet",
-          "x": 329,
-          "y": 369,
-          "breaker": "34",
-          "status": "Reviewed location · Position approximate",
-          "box": 40,
-          "count": 1,
-          "rotate": 90
-        },
-        {
-          "id": "basement-9",
-          "kind": "switch",
-          "label": "Basement hallway",
-          "x": 279,
-          "y": 317,
-          "breaker": "14",
-          "status": "Approximate placement · Verify exact position",
-          "box": 41,
-          "count": 1,
-          "estimate": true
-        },
-        {
-          "id": "basement-10",
-          "kind": "switch",
-          "label": "Far end of basement hallway",
-          "x": 431,
-          "y": 333,
-          "breaker": "32",
-          "status": "Reviewed location · Position approximate",
-          "box": 42,
-          "count": 1
-        },
-        {
-          "id": "basement-11",
-          "kind": "switch",
-          "label": "Panel closet pull chain",
-          "x": 52,
-          "y": 413,
-          "breaker": "7",
-          "status": "Pull chain inside closet · Position approximate",
-          "box": 43,
-          "count": 1,
-          "estimate": true
-        },
-        {
-          "id": "basement-12",
-          "kind": "switch",
-          "label": "Basement bedroom",
-          "x": 338,
-          "y": 303,
-          "breaker": "34",
-          "status": "Reviewed location · Position approximate",
-          "box": 44,
-          "count": 2
-        },
-        {
-          "id": "basement-13",
-          "kind": "switch",
-          "label": "Basement bathroom",
-          "x": 432,
-          "y": 303,
-          "breaker": "34",
-          "status": "Three switches · Verify fan and shower light order",
-          "box": 45,
-          "count": 3
-        },
-        {
-          "id": "basement-14",
-          "kind": "light",
-          "label": "Stair light",
-          "x": 309,
-          "y": 381,
-          "breaker": 7,
-          "status": "Approximate placement · Verify exact position",
-          "box": 32,
-          "slot": 0,
-          "group": 9,
-          "estimate": true
-        },
-        {
-          "id": "basement-15",
-          "kind": "recessed",
-          "label": "Bar hallway recessed lights",
-          "x": 128,
-          "y": 235,
-          "breaker": 14,
-          "status": "Reviewed location · Position approximate",
-          "box": 33,
-          "slot": 1,
-          "group": 10
-        },
-        {
-          "id": "basement-16",
-          "kind": "light",
-          "label": "Built-in shelving · Tea lights",
-          "x": 100,
-          "y": 233,
-          "breaker": 34,
-          "status": "Approximate placement · Verify exact position",
-          "box": 33,
-          "slot": 2,
-          "estimate": true
-        },
-        {
-          "id": "basement-17",
-          "kind": "recessed",
-          "label": "Family room recessed lights",
-          "x": 114,
-          "y": 80,
-          "breaker": 12,
-          "status": "Reviewed location · Position approximate",
-          "box": 34,
-          "slot": 1,
-          "group": 11
-        },
-        {
-          "id": "basement-18",
-          "kind": "sconce",
-          "label": "Exterior walkout light",
-          "x": 224,
-          "y": 13,
-          "breaker": 12,
-          "status": "Reviewed location · Position approximate",
-          "box": 35,
-          "slot": 1
-        },
-        {
-          "id": "basement-19",
-          "kind": "light",
-          "label": "Bar pendant A",
-          "x": 158,
-          "y": 235,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 36,
-          "slot": 0,
-          "pendant": true
-        },
-        {
-          "id": "basement-20",
-          "kind": "recessed",
-          "label": "Rear prep recessed lights",
-          "x": 256,
-          "y": 235,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 36,
-          "slot": 1,
-          "mini": true
-        },
-        {
-          "id": "basement-21",
-          "kind": "light",
-          "label": "Tool room/boiler room · Ceiling light",
-          "x": 57,
-          "y": 286,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 37,
-          "slot": 0
-        },
-        {
-          "id": "basement-22",
-          "kind": "light",
-          "label": "Main ceiling light",
-          "x": 393,
-          "y": 389,
-          "breaker": 14,
-          "status": "Reviewed location · Position approximate",
-          "box": 38,
-          "slot": 0
-        },
-        {
-          "id": "basement-23",
-          "kind": "light",
-          "label": "Light",
-          "x": 456,
-          "y": 403,
-          "breaker": 32,
-          "status": "Reviewed location · Position approximate",
-          "box": 39,
-          "slot": 0
-        },
-        {
-          "id": "basement-24",
-          "kind": "light",
-          "label": "Light",
-          "x": 309,
-          "y": 367,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 40,
-          "slot": 0
-        },
-        {
-          "id": "basement-25",
-          "kind": "sconce",
-          "label": "Wall sconces",
-          "x": 289,
-          "y": 328,
-          "breaker": 14,
-          "status": "Reviewed location · Position approximate",
-          "box": 41,
-          "slot": 0,
-          "rotate": 0
-        },
-        {
-          "id": "basement-26",
-          "kind": "light",
-          "label": "Closet light",
-          "x": 465,
-          "y": 320,
-          "breaker": 32,
-          "status": "Reviewed location · Position approximate",
-          "box": 42,
-          "slot": 0
-        },
-        {
-          "id": "basement-27",
-          "kind": "light",
-          "label": "Pull-chain light",
-          "x": 71,
-          "y": 413,
-          "breaker": 7,
-          "status": "Pull chain requires the front lounge lighting circuit switched on.",
-          "box": 43,
-          "slot": 0
-        },
-        {
-          "id": "basement-28",
-          "kind": "light",
-          "label": "Bedroom center flush mount",
-          "x": 322,
-          "y": 260,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 44,
-          "slot": 0
-        },
-        {
-          "id": "basement-29",
-          "kind": "recessed",
-          "label": "Recessed lights",
-          "x": 287,
-          "y": 222,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 44,
-          "slot": 1
-        },
-        {
-          "id": "basement-30",
-          "kind": "sconce",
-          "label": "Vanity uplight 1",
-          "x": 451,
-          "y": 306,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 45,
-          "slot": 0,
-          "compact": true
-        },
-        {
-          "id": "basement-31",
-          "kind": "light",
-          "label": "Shower exhaust fan and light",
-          "x": 406,
-          "y": 230,
-          "breaker": 34,
-          "status": "Separate controls · Fan and light order unverified",
-          "box": 45,
-          "slot": 1,
-          "exhaust": true,
-          "paired": "basement-81",
-          "group": 51
-        },
-        {
-          "id": "basement-32",
-          "kind": "plug",
-          "label": "Basement front bar outlets",
-          "x": 158,
-          "y": 221,
-          "breaker": 14,
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-33",
-          "kind": "plug",
-          "label": "Breaker closet outlets",
-          "x": 52,
-          "y": 433,
-          "breaker": 16,
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-34",
-          "kind": "plug",
-          "label": "Basement front lounge front wall outlets",
-          "x": 155,
-          "y": 433,
-          "breaker": 16,
-          "status": "Approximate placement · Verify exact position",
-          "estimate": true
-        },
-        {
-          "id": "basement-35",
-          "kind": "appliance",
-          "label": "Internet and home networking equipment",
-          "x": 70,
-          "y": 433,
-          "breaker": 16,
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-36",
-          "kind": "plug",
-          "label": "Gym wall outlets",
-          "x": 382,
-          "y": 433,
-          "breaker": 32,
-          "status": "Approximate placement · Verify exact position",
-          "estimate": true
-        },
-        {
-          "id": "basement-37",
-          "kind": "plug",
-          "label": "Beverage nook left outlet",
-          "x": 240,
-          "y": 364,
-          "breaker": 32,
-          "status": "Beverage counter · Select Show counter detail for the enlarged view."
-        },
-        {
-          "id": "basement-38",
-          "kind": "plug",
-          "label": "Low outlet for nook mini fridge",
-          "x": 261,
-          "y": 364,
-          "breaker": 32,
-          "status": "Beverage counter · Select Show counter detail for the enlarged view."
-        },
-        {
-          "id": "basement-39",
-          "kind": "plug",
-          "label": "Beverage counter · Right outlet A",
-          "x": 274,
-          "y": 364,
-          "breaker": 34,
-          "status": "Beverage counter · Select Show counter detail for the enlarged view."
-        },
-        {
-          "id": "basement-40",
-          "kind": "plug",
-          "label": "Outlets above front lounge couch",
-          "x": 51,
-          "y": 330,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-41",
-          "kind": "plug",
-          "label": "Under-stair cubby outlet",
-          "x": 310,
-          "y": 346,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-42",
-          "kind": "plug",
-          "label": "Rear bar countertop outlets",
-          "x": 264,
-          "y": 221,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-43",
-          "kind": "plug",
-          "label": "Shelving outlets · Upper and lower",
-          "x": 101,
-          "y": 302,
-          "breaker": 34,
-          "status": "Approximate placement · Verify exact position",
-          "estimate": true
-        },
-        {
-          "id": "basement-44",
-          "kind": "plug",
-          "label": "Tool room/boiler room · Shelving wall outlet B",
-          "x": 88,
-          "y": 303,
-          "breaker": 34,
-          "status": "Wall confirmed · Quantity and position approximate",
-          "unplaced": false,
-          "estimate": true
-        },
-        {
-          "id": "basement-45",
-          "kind": "plug",
-          "label": "Tool room/boiler room · Built-in wall A",
-          "x": 88,
-          "y": 252,
-          "breaker": 34,
-          "status": "Wall confirmed · Quantity and position approximate",
-          "estimate": true
-        },
-        {
-          "id": "basement-46",
-          "kind": "plug",
-          "label": "Bar hallway outlets",
-          "x": 117,
-          "y": 316,
-          "breaker": 34,
-          "status": "Approximate placement · Verify exact position",
-          "estimate": true
-        },
-        {
-          "id": "basement-47",
-          "kind": "plug",
-          "label": "Basement bedroom outlets",
-          "x": 369,
-          "y": 268,
-          "breaker": 34,
-          "status": "Approximate placement · Verify exact position",
-          "estimate": true
-        },
-        {
-          "id": "basement-48",
-          "kind": "plug",
-          "label": "Basement hallway outlets",
-          "x": 382,
-          "y": 333,
-          "breaker": 34,
-          "status": "Approximate placement · Verify exact position",
-          "estimate": true
-        },
-        {
-          "id": "basement-49",
-          "kind": "plug",
-          "label": "Basement bathroom outlet",
-          "x": 474,
-          "y": 271,
-          "breaker": 34,
-          "status": "Approximate placement · Verify exact position",
-          "estimate": true
-        },
-        {
-          "id": "basement-50",
-          "kind": "plug",
-          "label": "Basement TV room wall outlets",
-          "x": 79,
-          "y": 158,
-          "breaker": 40,
-          "status": "Approximate placement · Verify exact position",
-          "estimate": true
-        },
-        {
-          "id": "basement-51",
-          "kind": "plug",
-          "label": "Corner seating nook outlet",
-          "x": 54,
-          "y": 31,
-          "breaker": 40,
-          "status": "Approximate placement · Verify exact position",
-          "estimate": true
-        },
-        {
-          "id": "basement-52",
-          "kind": "light",
-          "label": "LED accents · Plugged into nook outlet",
-          "x": 125,
-          "y": 31,
-          "breaker": 40,
-          "status": "Approximate placement · Verify exact position",
-          "estimate": true,
-          "related": "basement-51"
-        },
-        {
-          "id": "basement-53",
-          "kind": "light",
-          "label": "Front lounge ceiling light A",
-          "x": 109,
-          "y": 355,
-          "breaker": 7,
-          "status": "Reviewed location · Position approximate",
-          "box": 32,
-          "slot": 0,
-          "group": 9
-        },
-        {
-          "id": "basement-54",
-          "kind": "light",
-          "label": "Front lounge ceiling light B",
-          "x": 172,
-          "y": 355,
-          "breaker": 7,
-          "status": "Reviewed location · Position approximate",
-          "box": 32,
-          "slot": 0,
-          "group": 9
-        },
-        {
-          "id": "basement-55",
-          "kind": "plug",
-          "label": "Beverage counter · Right outlet B",
-          "x": 284,
-          "y": 364,
-          "breaker": 34,
-          "status": "Beverage counter · Select Show counter detail for the enlarged view."
-        },
-        {
-          "id": "basement-56",
-          "x": 64,
-          "y": 348,
-          "label": "Couch recessed A",
-          "breaker": 34,
-          "kind": "recessed",
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-57",
-          "x": 64,
-          "y": 383,
-          "label": "Couch recessed B",
-          "breaker": 34,
-          "kind": "recessed",
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-58",
-          "x": 57,
-          "y": 286,
-          "label": "Tool room light",
-          "breaker": 34,
-          "kind": "light",
-          "status": "Reviewed location · Position approximate",
-          "unplaced": true,
-          "combinedWith": "basement-21"
-        },
-        {
-          "id": "basement-59",
-          "x": 254,
-          "y": 348,
-          "label": "Storage closet light",
-          "breaker": 34,
-          "kind": "light",
-          "status": "Reviewed location · Position approximate",
-          "box": 50,
-          "slot": 0
-        },
-        {
-          "id": "basement-60",
-          "x": 61,
-          "y": 52,
-          "label": "Window seat recessed light 1",
-          "breaker": 40,
-          "kind": "recessed",
-          "status": "Reviewed location · Position approximate",
-          "box": 51,
-          "slot": 0
-        },
-        {
-          "id": "basement-61",
-          "kind": "recessed",
-          "label": "Bar hallway recessed lights",
-          "x": 128,
-          "y": 295,
-          "breaker": 14,
-          "status": "Reviewed location · Position approximate",
-          "box": 33,
-          "slot": 1,
-          "group": 10
-        },
-        {
-          "id": "basement-62",
-          "kind": "recessed",
-          "label": "Family room recessed lights",
-          "x": 219,
-          "y": 80,
-          "breaker": 12,
-          "status": "Reviewed location · Position approximate",
-          "box": 34,
-          "slot": 1,
-          "group": 11
-        },
-        {
-          "id": "basement-63",
-          "kind": "recessed",
-          "label": "Family room recessed lights",
-          "x": 114,
-          "y": 163,
-          "breaker": 12,
-          "status": "Reviewed location · Position approximate",
-          "box": 34,
-          "slot": 1,
-          "group": 11
-        },
-        {
-          "id": "basement-64",
-          "kind": "recessed",
-          "label": "Family room recessed lights",
-          "x": 219,
-          "y": 163,
-          "breaker": 12,
-          "status": "Reviewed location · Position approximate",
-          "box": 34,
-          "slot": 1,
-          "group": 11
-        },
-        {
-          "id": "basement-65",
-          "kind": "light",
-          "label": "Bar pendant B",
-          "x": 158,
-          "y": 295,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 36,
-          "slot": 0,
-          "pendant": true
-        },
-        {
-          "id": "basement-66",
-          "kind": "recessed",
-          "label": "Rear prep recessed lights",
-          "x": 256,
-          "y": 295,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 36,
-          "slot": 1,
-          "mini": true
-        },
-        {
-          "id": "basement-67",
-          "kind": "sconce",
-          "label": "Wall sconces",
-          "x": 352,
-          "y": 333,
-          "breaker": 14,
-          "status": "Reviewed location · Position approximate",
-          "box": 41,
-          "slot": 0,
-          "rotate": 0
-        },
-        {
-          "id": "basement-68",
-          "kind": "sconce",
-          "label": "Wall sconces",
-          "x": 413,
-          "y": 333,
-          "breaker": 14,
-          "status": "Reviewed location · Position approximate",
-          "box": 41,
-          "slot": 0,
-          "rotate": 0
-        },
-        {
-          "id": "basement-69",
-          "kind": "recessed",
-          "label": "Recessed lights",
-          "x": 322,
-          "y": 222,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 44,
-          "slot": 1
-        },
-        {
-          "id": "basement-70",
-          "kind": "recessed",
-          "label": "Recessed lights",
-          "x": 357,
-          "y": 222,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 44,
-          "slot": 1
-        },
-        {
-          "id": "basement-71",
-          "kind": "plug",
-          "label": "Basement front bar outlets",
-          "x": 158,
-          "y": 308,
-          "breaker": 14,
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-72",
-          "kind": "plug",
-          "label": "Outlets above front lounge couch",
-          "x": 51,
-          "y": 401,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-73",
-          "kind": "plug",
-          "label": "Rear bar countertop outlets",
-          "x": 264,
-          "y": 308,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-74",
-          "kind": "plug",
-          "label": "Tool room outlets",
-          "x": 88,
-          "y": 303,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate"
-        },
-        {
-          "id": "basement-75",
-          "kind": "sconce",
-          "label": "Vanity uplight 2",
-          "x": 459,
-          "y": 306,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 45,
-          "slot": 0,
-          "compact": true
-        },
-        {
-          "id": "basement-76",
-          "kind": "sconce",
-          "label": "Vanity uplight 3",
-          "x": 467,
-          "y": 306,
-          "breaker": 34,
-          "status": "Reviewed location · Position approximate",
-          "box": 45,
-          "slot": 0,
-          "compact": true
-        },
-        {
-          "id": "basement-77",
-          "x": 94,
-          "y": 36,
-          "label": "Window seat recessed light 2",
-          "breaker": 40,
-          "kind": "recessed",
-          "status": "Reviewed location · Position approximate",
-          "box": 51,
-          "slot": 0
-        },
-        {
-          "id": "basement-78",
-          "kind": "switch",
-          "label": "Beverage nook storage closet",
-          "x": 242,
-          "y": 351,
-          "breaker": "34",
-          "status": "Reviewed location · Position approximate",
-          "box": 50,
-          "count": 1,
-          "rotate": 90
-        },
-        {
-          "id": "basement-79",
-          "kind": "switch",
-          "label": "Window seat",
-          "x": 60,
-          "y": 70,
-          "breaker": 40,
-          "status": "Reviewed location · Position approximate",
-          "box": 51,
-          "count": 1,
-          "rotate": 0
-        },
-        {
-          "id": "basement-80",
-          "kind": "appliance",
-          "label": "Front bar beverage fridge",
-          "x": 177,
-          "y": 305,
-          "breaker": null,
-          "status": "Breaker unknown · Separate from the beverage nook fridge"
-        },
-        {
-          "id": "basement-81",
-          "kind": "light",
-          "label": "Shower light",
-          "x": 406,
-          "y": 230,
-          "breaker": 34,
-          "status": "Separate controls · Fan and light order unverified",
-          "box": 45,
-          "slot": 2,
-          "exhaust": true,
-          "combinedWith": "basement-31"
-        },
-        {
-          "id": "basement-82",
-          "kind": "plug",
-          "label": "Inset · Beverage nook left outlet",
-          "x": 335,
-          "y": 81,
-          "breaker": 32,
-          "status": "Detail view · Same connection as the beverage counter on the floor plan.",
-          "inset": true,
-          "original": "basement-37",
-          "short": null
-        },
-        {
-          "id": "basement-83",
-          "kind": "plug",
-          "label": "Inset · Low outlet for nook mini fridge",
-          "x": 388,
-          "y": 126,
-          "breaker": 32,
-          "status": "Detail view · Same connection as the beverage counter on the floor plan.",
-          "inset": true,
-          "original": "basement-38",
-          "short": null
-        },
-        {
-          "id": "basement-84",
-          "kind": "plug",
-          "label": "Inset · Beverage counter · Right outlet A",
-          "x": 407,
-          "y": 81,
-          "breaker": 34,
-          "status": "Detail view · Same connection as the beverage counter on the floor plan.",
-          "inset": true,
-          "original": "basement-39",
-          "short": null
-        },
-        {
-          "id": "basement-85",
-          "kind": "plug",
-          "label": "Inset · Beverage counter · Right outlet B",
-          "x": 443,
-          "y": 81,
-          "breaker": 34,
-          "status": "Detail view · Same connection as the beverage counter on the floor plan.",
-          "inset": true,
-          "original": "basement-55",
-          "short": null
-        }
-      ],
-      "note": "Reviewed basement · Dotted outlines indicate approximate positions. Some symbols represent grouped outlets. The inset repeats the four nook connections. Select a symbol to see its circuits and controls.",
-      "views": {
-        "Basement overview": [
-          0,
-          0,
-          507,
-          453
-        ],
-        "Family room and walkout": [
-          28,
-          0,
-          278,
-          229
-        ],
-        "Window seat": [
-          30,
-          5,
-          130,
-          90
-        ],
-        "Bar and shelves": [
-          82,
-          195,
-          198,
-          142
-        ],
-        "Front lounge and panel": [
-          29,
-          307,
-          200,
-          147
-        ],
-        "Beverage nook detail": [
-          290,
-          14,
-          210,
-          180
-        ],
-        "Stairs and cubby": [
-          195,
-          300,
-          161,
-          154
-        ],
-        "Gym and oil closet": [
-          299,
-          323,
-          199,
-          132
-        ],
-        "Hall and closet": [
-          226,
-          282,
-          268,
-          88
-        ],
-        "Bedroom": [
-          255,
-          195,
-          134,
-          131
-        ],
-        "Bathroom": [
-          360,
-          194,
-          135,
-          133
-        ],
-        "Tool room/boiler room": [
-          3,
-          187,
-          117,
-          151
-        ]
-      }
-    },
-    "Pool house": {
-      "svg": "<g data-layer=\"architecture\"><rect x=\"95\" y=\"110\" width=\"245\" height=\"210\" class=\"room\" /><rect x=\"340\" y=\"110\" width=\"150\" height=\"210\" class=\"room\" /></g><g data-layer=\"furnishings\" /><g data-layer=\"labels\"><text x=\"217.5\" y=\"127\" class=\"roomlabel\">Pool house kitchen</text><text x=\"415.0\" y=\"127\" class=\"roomlabel\">Storage room</text><text x=\"290\" y=\"90\" class=\"orientation\">Pool house — orientation provisional</text></g>",
-      "rooms": {},
-      "markers": [
-        {
-          "id": "pool-house-0",
-          "kind": "switch",
-          "label": "Storage room",
-          "x": 355,
-          "y": 140,
-          "breaker": null,
-          "status": "Position provisional",
-          "box": 46,
-          "count": 3
-        },
-        {
-          "id": "pool-house-1",
-          "kind": "switch",
-          "label": "Kitchen",
-          "x": 110,
-          "y": 140,
-          "breaker": null,
-          "status": "Position provisional",
-          "box": 47,
-          "count": 4
-        },
-        {
-          "id": "pool-house-2",
-          "kind": "switch",
-          "label": "Kitchen opposite end",
-          "x": 320,
-          "y": 300,
-          "breaker": null,
-          "status": "Position provisional",
-          "box": 48,
-          "count": 1
-        },
-        {
-          "id": "pool-house-3",
-          "kind": "light",
-          "label": "Ceiling light",
-          "x": 373,
-          "y": 158,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 46,
-          "slot": 0
-        },
-        {
-          "id": "pool-house-4",
-          "kind": "light",
-          "label": "Exterior door light",
-          "x": 383,
-          "y": 158,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 46,
-          "slot": 1
-        },
-        {
-          "id": "pool-house-5",
-          "kind": "light",
-          "label": "Rear spotlight",
-          "x": 393,
-          "y": 158,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 46,
-          "slot": 2
-        },
-        {
-          "id": "pool-house-6",
-          "kind": "light",
-          "label": "Ceiling light",
-          "x": 128,
-          "y": 158,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 47,
-          "slot": 0
-        },
-        {
-          "id": "pool-house-7",
-          "kind": "light",
-          "label": "Exterior door light",
-          "x": 138,
-          "y": 158,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 47,
-          "slot": 1
-        },
-        {
-          "id": "pool-house-8",
-          "kind": "recessed",
-          "label": "Exterior recessed light over bar stools",
-          "x": 148,
-          "y": 158,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 47,
-          "slot": 2
-        },
-        {
-          "id": "pool-house-9",
-          "kind": "plug",
-          "label": "Switched globe lights outlet",
-          "x": 158,
-          "y": 158,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 47,
-          "slot": 3
-        },
-        {
-          "id": "pool-house-10",
-          "kind": "light",
-          "label": "Grill slab exterior light",
-          "x": 338,
-          "y": 318,
-          "breaker": null,
-          "status": "Provisional position; grouped load, count not inferred",
-          "box": 48,
-          "slot": 0
-        }
-      ],
-      "note": "Room relationship and all device positions provisional; branch assignments unverified.",
-      "views": {
-        "Pool house kitchen": [
-          77,
-          90,
-          281,
-          250
-        ],
-        "Storage room": [
-          322,
-          90,
-          186,
-          250
-        ]
-      }
-    }
-  },
   "basement_history": {
     "v14.2": "Tool room, storage and boiler room are one space behind the built-ins. #34 serves lighting and outlets there. Gym closet holds the oil tank only. Its light is #32. No boiler equipment assignment.",
     "original_box_37": {

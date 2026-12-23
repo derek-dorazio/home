@@ -1,0 +1,75 @@
+.slot[data-control-group] {
+  cursor: pointer;
+  position: relative;
+}
+.slot[data-control-group]:hover {
+  outline: 2px solid #60a5fa;
+}
+.slot[data-control-group].linked-active {
+  background: #fff0b8 !important;
+  outline: 3px solid #d97706;
+  box-shadow: 0 0 0 4px #fbbf2440;
+}
+a.linked-active {
+  background: #fff0b8;
+  color: #78350f;
+}
+#linked-controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff8e4;
+  border: 1px solid #d97706;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 10px 0;
+  box-shadow: 0 3px 12px #0002;
+}
+#linked-controls[hidden] {
+  display: none;
+}
+#linked-controls a {
+  display: inline-block;
+  margin: 4px 12px 4px 0;
+}
+@media print {
+  #linked-controls {
+    display: none !important;
+  }
+}
+[data-breaker-select] {
+  cursor: pointer;
+}
+.impact-active {
+  background: #dbeafe !important;
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+.impact-active[data-tentative] {
+  outline-style: dashed;
+}
+.impact-card {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 2px #2563eb;
+}
+#impact-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #eff6ff;
+  border: 1px solid #2563eb;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0;
+  color: #172554;
+}
+#impact-toolbar button,
+#impact-toolbar a {
+  margin: 5px 10px 0 0;
+}
+@media print {
+  #impact-toolbar {
+    display: none !important;
+  }
+}
