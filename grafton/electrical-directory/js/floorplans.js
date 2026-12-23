@@ -875,7 +875,7 @@ export function initFloorPlans(data, index) {
         showBox(Number(button.dataset.boxDetails), button, byKeyboard(e));
     }
   });
-  for (const f of ["Second floor", "Basement"]) {
+  for (const f of ["First floor", "Second floor", "Basement"]) {
     const numbers = new Set(plans[f].markers.flatMap(num));
     for (const n of numbers) {
       const card = q("b" + n);
