@@ -78,6 +78,13 @@ export function initBreakerImpact(data) {
       choose(cell, e.detail === 0 && e.isTrusted);
       return;
     }
+    // "Show everything on #N" buttons act like "#N" links.
+    const show = e.target.closest("[data-breaker-open]");
+    if (show) {
+      open(show.dataset.breakerOpen);
+      opened(show, e.detail === 0 && e.isTrusted);
+      return;
+    }
     // Every plain "#N" link opens the panel. Links with other text go to the circuit card.
     const a = e.target.closest('a[href^="#b"]');
     const n = a?.getAttribute("href").match(/^#b(\d+)$/)?.[1];

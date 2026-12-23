@@ -1,7 +1,7 @@
 // The panel that lists everything affected by the selected breakers.
 import { h, link, q } from "./dom.js";
 import { icon } from "./icons.js";
-import { affectedBy, circuitCertainty } from "./impact-data.js";
+import { affectedBy, ampsText, circuitCertainty } from "./impact-data.js";
 import { CATEGORY_COLORS } from "./panel.js";
 
 const LOAD_TYPES = {
@@ -108,14 +108,13 @@ function labelOnlySection(items, several, tags) {
 function circuitSummary(c, collapse) {
   const certainty = circuitCertainty(c);
   const main = c.positions[0];
-  const amps = c.amps_verified === false ? "?" : (c.amps ?? "?");
   // Not a bare "#N" link: this one goes to the circuit card instead of reopening the panel.
   const details = link("Circuit card", "b" + main);
   details.addEventListener("click", collapse);
   return h(
     "div",
     { class: "impact-circuit" },
-    h("strong", null, `#${c.positions.join("/")} ${c.label} · ${amps}A`),
+    h("strong", null, `#${c.positions.join("/")} ${c.label} · ${ampsText(c)}`),
     " ",
     h("span", { class: "badge " + certainty.level }, certainty.text),
     " ",

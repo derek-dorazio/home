@@ -1,15 +1,16 @@
 // Switch box directory. A box's index in switch_box_groups is its stable ID (#gangN, box-N photo folders).
 import { breakerNumbers, h, join, link, q } from "./dom.js";
 import { deviceDrawing } from "./icons.js";
-import { FLOORS } from "./impact-data.js";
+import { FLOORS, isWireless, upstreamFeeder } from "./impact-data.js";
 
-const isWireless = (f) => /wireless|pico/i.test(f.control || "");
-
-function slot(box, f, boxId, slotId, groups) {
+function slot(box, f, boxId, slotId, data) {
   const control = f.control || "Wired switch (type not verified)";
   const breakers = breakerNumbers(f.breaker);
-  const loadBreakers = breakerNumbers(f.load_breaker);
-  const linked = groups.flatMap((g, i) =>
+  // An unverified feed still highlights, but as tentative (dashed): with the load it controls, or with the
+  // feeder upstream of the pool house.
+  const feeder = upstreamFeeder(data, box.floor, f.breaker);
+  const tentative = breakers.length ? [] : [...breakerNumbers(f.load_breaker), ...(feeder ? [feeder] : [])];
+  const linked = data.highlight_groups.flatMap((g, i) =>
     g.members.some((m) => m.box === boxId && m.slot === slotId) ? [i] : [],
   );
   const interactive = linked.length
@@ -20,9 +21,8 @@ function slot(box, f, boxId, slotId, groups) {
     {
       id: `control-${boxId}-${slotId}`,
       class: "slot" + (breakers.length ? "" : " unknown") + (isWireless(f) ? " wireless" : ""),
-      // An unverified feed still highlights with the load it controls, but as tentative (dashed).
-      "data-impact": (breakers.length ? breakers : loadBreakers).join(" "),
-      "data-tentative": !breakers.length && loadBreakers.length ? "true" : null,
+      "data-impact": [...breakers, ...tentative].join(" "),
+      "data-tentative": tentative.length ? "true" : null,
       ...interactive,
     },
     deviceDrawing(control),
@@ -67,8 +67,7 @@ function gallery(photos) {
   );
 }
 
-function card(box, id, groups) {
-  // Picos control loads wirelessly, so they say nothing about which circuits are wired into the box.
+function card(box, id, data) {
   const wired = box.functions.filter((f) => !isWireless(f));
   const known = [...new Set(wired.flatMap((f) => breakerNumbers(f.breaker)))].sort((a, b) => a - b);
   const loadOnly = [...new Set(box.functions.flatMap((f) => breakerNumbers(f.load_breaker)))];
@@ -104,7 +103,7 @@ function card(box, id, groups) {
     h(
       "div",
       { class: "gangslots" },
-      box.functions.map((f, i) => slot(box, f, id, i, groups)),
+      box.functions.map((f, i) => slot(box, f, id, i, data)),
     ),
     box.notes && h("p", null, box.notes),
     h("button", { class: "locate-box", "data-locate": id }, "Locate on floor plan"),
@@ -114,12 +113,13 @@ function card(box, id, groups) {
   );
 }
 
-export function renderSwitchBoxes({ switch_box_groups: boxes, highlight_groups: groups }) {
+export function renderSwitchBoxes(data) {
+  const boxes = data.switch_box_groups;
   const floors = [...new Set([...FLOORS, ...boxes.map((b) => b.floor)])];
   q("switch-boxes").replaceChildren(
     ...floors.flatMap((floor) => [
       h("h3", { class: "floorheading" }, floor),
-      ...boxes.flatMap((b, i) => (b.floor === floor ? [card(b, i, groups)] : [])),
+      ...boxes.flatMap((b, i) => (b.floor === floor ? [card(b, i, data)] : [])),
     ]),
   );
 }

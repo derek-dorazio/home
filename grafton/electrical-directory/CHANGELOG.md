@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Floor plans: selecting a device shows its breaker first and large, with the circuit's rating and how well it was tested, or a clear "Breaker unknown". "Show everything on #N" opens the breaker impact panel. A fan and light with different feeds show each one (#4).
+- Selecting #36/38 highlights the pool house markers, device list and switches as tentative (dashed). Their breaker is still unknown (#22).
 - Breaker impact panel: floor plan devices known only from the panel label (the washer on #21) appear in a separate "Label only, not tested" section. Selecting #36/38 also lists the pool house switch boxes, branch unknown, and its branches are called "Subpanel branch" instead of "Appliance" (#18).
 - Escape closes one thing at a time: photo, then linked-controls highlight, then impact panel. The badge for tested circuits now says "Tested · other loads possible" (#19).
 - Breaker impact panel: selecting a breaker, or any `#N` link, lists everything affected by floor and room, with how certain the list is and what is *not* on the circuit. Several breakers combine into one list (#3).
