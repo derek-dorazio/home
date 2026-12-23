@@ -1,0 +1,184 @@
+/* The print dialog, and what differs on paper: js/print.js sets body.print-short for the short version. Certainty is
+   always in words and line style, because paper may be black and white. */
+#print-dialog {
+  width: min(440px, 92vw);
+  padding: 16px;
+  border: 1px solid #aab6c2;
+  border-radius: 10px;
+  color: #263445;
+}
+#print-dialog::backdrop {
+  background: #0006;
+}
+#print-dialog h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 18px;
+}
+#print-dialog p {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  color: #536477;
+}
+.print-choice {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 8px;
+  background: #eff6ff;
+  color: #172554;
+  border-color: #b8d0de;
+  text-align: left;
+}
+.print-choice small {
+  display: block;
+}
+#print-cancel {
+  min-height: 44px;
+  margin: 0;
+}
+.print-only,
+#print-circuits {
+  display: none;
+}
+
+@media print {
+  .print-only {
+    display: block;
+  }
+  #print-dialog {
+    display: none !important;
+  }
+  #print-stamp {
+    margin: 0 0 8px;
+  }
+  .print-certainty {
+    display: block;
+    margin-top: 2px;
+    font-size: 8pt;
+  }
+  .untested .print-certainty,
+  .print-untested {
+    font-style: italic;
+  }
+  .untested .print-certainty::before {
+    content: "? ";
+    font-weight: 700;
+  }
+  /* The whole panel fits under the heading on the first page */
+  #panel-grid td {
+    padding: 2px 6px;
+    line-height: 1.15;
+  }
+  #panel-grid td a {
+    padding: 0 5px;
+  }
+  #panel-grid .ico {
+    width: 14px;
+    height: 14px;
+  }
+  #panel-grid td.untested {
+    outline: 1.5px dashed #263445;
+    outline-offset: -1px;
+  }
+  /* Keep a heading with what follows it */
+  summary,
+  h3,
+  h4,
+  #pool-feeder {
+    break-after: avoid;
+  }
+  /* Lists that are closed, and buttons, leave only a heading on paper */
+  #floor-plans > details:not([open]),
+  #floor-plans > details:has(#plan-switch-buttons) {
+    display: none;
+  }
+  /* Circuit cards across the whole page, so that a long one isn't split */
+  .detailpair {
+    display: block;
+    margin: 0;
+  }
+  .detailpair article {
+    margin: 0 0 8px;
+  }
+  .polecontinuation {
+    display: none;
+  }
+  .loadgroup,
+  .excluded ul {
+    columns: 2;
+  }
+  .loadgroup h4 {
+    column-span: all;
+  }
+  .load,
+  .excluded li {
+    break-inside: avoid;
+  }
+
+  body.print-short > :not(.in-short) {
+    display: none !important;
+  }
+  body.print-short #print-circuits {
+    display: block;
+  }
+  .print-short h2 {
+    margin: 14px 0 8px;
+  }
+  #print-list table {
+    table-layout: auto;
+    border-collapse: collapse;
+    border-spacing: 0;
+    break-inside: auto;
+  }
+  #print-list thead {
+    display: table-header-group;
+  }
+  #print-list tr {
+    break-inside: avoid;
+  }
+  #print-list th,
+  #print-list td {
+    padding: 4px 6px;
+    border-radius: 0;
+    text-align: left;
+    vertical-align: top;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+  #print-list thead td {
+    padding: 0 0 4px;
+  }
+  #print-list thead strong {
+    display: block;
+  }
+  #print-list thead th {
+    border-bottom: 1.5pt solid #263445;
+  }
+  #print-list tbody :is(th, td) {
+    border-bottom: 0.5pt solid #64748b;
+  }
+  #print-list tbody th {
+    white-space: nowrap;
+    font-size: 11pt;
+  }
+  #print-list th small {
+    display: block;
+    font-weight: 400;
+  }
+  #print-list td:nth-child(2) {
+    width: 27%;
+  }
+  #print-list p {
+    margin: 0 0 2px;
+  }
+  #print-pending {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 9pt;
+  }
+  #print-pending li {
+    break-inside: avoid;
+  }
+}
