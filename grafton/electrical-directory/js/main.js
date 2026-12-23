@@ -7,6 +7,7 @@ import { initFloorPlans } from "./floorplans.js";
 import { initLinkedControls } from "./linked-controls.js";
 import { renderPanel, renderPoolSubpanel } from "./panel.js";
 import { initPhotoViewer } from "./photo-viewer.js";
+import { initPrint } from "./print.js";
 import { renderReference } from "./reference.js";
 import { buildIndex } from "./search-index.js";
 import { initSearch } from "./search.js";
@@ -35,6 +36,7 @@ async function start() {
   const openOnPlan = initFloorPlans(data, index);
   initSearch(data, index, openOnPlan); // after the side panels, which get the Escape key first
 
+  initPrint(data);
   initSections();
 
   // The browser looked for the #target before it was rendered, so go to it now.

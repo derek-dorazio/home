@@ -203,16 +203,19 @@
   stroke-width: 2px;
   stroke-linejoin: round;
 }
-.map-marker.selected .hit,
-.map-marker:focus .hit {
-  fill: #dbeafe;
-  stroke: #2563eb;
-  stroke-width: 1.4;
-}
-.map-marker.impact-active .hit {
-  fill: #dbeafe;
-  stroke: #2563eb;
-  stroke-width: 1.2;
+/* Only on screen: paper shows the directory without a selection */
+@media screen {
+  .map-marker.selected .hit,
+  .map-marker:focus .hit {
+    fill: #dbeafe;
+    stroke: #2563eb;
+    stroke-width: 1.4;
+  }
+  .map-marker.impact-active .hit {
+    fill: #dbeafe;
+    stroke: #2563eb;
+    stroke-width: 1.2;
+  }
 }
 .map-marker.matched .hit {
   stroke: #7c3aed;
@@ -221,14 +224,17 @@
 .plan-list-row.matched {
   box-shadow: inset 3px 0 #7c3aed;
 }
-.map-marker.linked-active .hit {
-  fill: #fff0b8;
-  stroke: #d97706;
-  stroke-width: 1.2;
-}
-.map-marker.selected .symbol {
-  stroke: #2563eb;
-  stroke-width: 2;
+/* Only on screen: paper shows the directory without a selection */
+@media screen {
+  .map-marker.linked-active .hit {
+    fill: #fff0b8;
+    stroke: #d97706;
+    stroke-width: 1.2;
+  }
+  .map-marker.selected .symbol {
+    stroke: #2563eb;
+    stroke-width: 2;
+  }
 }
 .map-marker.unknown .marker-label {
   fill: #a13c35;
@@ -649,11 +655,13 @@
 .plan-map-svg .bs-key [data-breaker-select] {
   cursor: pointer;
 }
-.plan-map-svg .bs-key [data-breaker-select]:hover rect,
-.plan-map-svg .bs-key [data-breaker-select]:focus rect,
-.plan-map-svg .bs-key [aria-pressed="true"] rect {
-  fill: #c8e4ff;
-  stroke: #276bb5;
+@media screen {
+  .plan-map-svg .bs-key [data-breaker-select]:hover rect,
+  .plan-map-svg .bs-key [data-breaker-select]:focus rect,
+  .plan-map-svg .bs-key [aria-pressed="true"] rect {
+    fill: #c8e4ff;
+    stroke: #276bb5;
+  }
 }
 .plan-map-svg .map-marker.provisional .hit {
   stroke: #678199;

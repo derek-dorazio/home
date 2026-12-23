@@ -11,6 +11,10 @@ Which plugs, switches, lights and appliances are on each breaker, and which brea
 
 Type a device, a room or a breaker number in the search at the top: "fridge", "foyer light", "#14". Each result shows the breaker, its rating and how sure that is. Select a result to open it on the floor plan, or "Show everything on #N" to see what else that breaker feeds. Use the arrow keys and Enter to move through the results.
 
+## Printing
+
+**Print / Save PDF** offers a short version (breaker panel and circuit list, about 5 pages) to keep by the panel, or the full page (about 40 pages, with the floor plan that is showing). Choose "Save as PDF" in the print window for a file. Both show the version and the print date; compare them with the site before relying on an old copy.
+
 ## Using the floor plans
 
 - Select First floor, Second floor, Basement or Pool house.
