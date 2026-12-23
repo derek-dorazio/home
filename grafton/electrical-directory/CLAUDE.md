@@ -13,8 +13,8 @@ Enhancements are tracked as GitHub issues labelled `electrical-directory`.
 `index.html` is a thin shell. `js/main.js` fetches the two data files and renders everything else from them, so a data change means editing the JSON only. No build step.
 
 - `data/panel-data.json`: circuits, switch boxes, rooms, control groups, tracker. `data/floorplans.json`: floor plans and markers. Each fact lives in one place; don't add copies.
-- `js/`: ES modules. `main.js` (startup order, search), `data.js` (loading), `dom.js` (helpers), `icons.js`, `panel.js` (grid, pool subpanel), `circuits.js` (detail cards), `switch-boxes.js`, `reference.js` (multi-location table, investigations), `linked-controls.js`, `breaker-impact.js`, `directory.js` (rooms, relationships, tracker), `floorplans.js`.
-- `css/`: `base`, `cards`, `highlights`, `directory`, `floorplans`, linked in that order (later files override earlier ones).
+- `js/`: ES modules. `main.js` (startup order, search), `data.js` (loading), `dom.js` (helpers), `icons.js`, `panel.js` (grid, pool subpanel), `circuits.js` (detail cards), `switch-boxes.js`, `reference.js` (multi-location table, investigations), `linked-controls.js`, `breaker-impact.js` (selection and highlighting), `impact-data.js` (what is on a breaker), `impact-panel.js`, `directory.js` (rooms, relationships, tracker), `floorplans.js`.
+- `css/`: `base`, `cards`, `highlights`, `impact-panel`, `directory`, `floorplans`, linked in that order (later files override earlier ones).
 - The "Version 13" notes in `index.html` are frozen history. Current open items are `pending` in the JSON.
 
 Modules talk through DOM attributes (`data-impact`, `data-control-group`, `data-breaker-select`, `data-locate`) and the `breaker-selection` / `linked-selection` window events. Render elements before initializing the modules that use them. Build elements with the `dom.js` helpers so data is inserted as text, not HTML.
@@ -25,7 +25,7 @@ Modules talk through DOM attributes (`data-impact`, `data-control-group`, `data-
 
 - `circuits[]`: `positions` (breaker numbers; 240V circuits have two), `amps`, `label`, `category`, `status`, `devices`, `confirmed_devices`, `display_groups` {switch, plug, appliance} (the loads shown on the card), `load_controls` {load name: {`boxes`, optional `highlight_group`}} (links a `display_groups` load to its switch boxes, main one first), `amps_verified: false` (panel shows `?A`), `excluded_devices[]` {description, actual_breaker}, `notes`.
 - `switch_box_groups[]`: index = **stable box ID** (`box-N` photo folders and floor plan `box` refer to it). `location`, `floor`, `gangs`, `functions[]` {description, breaker, control, optional `position` label, optional `load_breaker` (circuit of the controlled load when the switch's own feed is unverified; keep `breaker: null`)} in left-to-right order, `order_verified`, `order_note`, `notes`, `photo_details[]` {path, label}.
-- `room_index[]`: flat lookup {floor, room, type: switch|plug|appliance, label, breaker, status}.
+- `room_index[]`: flat lookup {floor, room, type: switch|plug|appliance, label, breaker, status}. The breaker impact panel lists loads from here, so every `display_groups` load needs an entry (`check.py` enforces it).
 - `floorplans.json` {floor}: `svg` (architecture), `rooms`, `views` (zoom boxes), `markers[]` {id, kind, label, x, y, breaker, box, status}. All floors share a 660 × 485 coordinate system.
 - Also: `control_relationships`, `highlight_groups`, `pool_subpanel`, `replacement_tracker`, `spatial_notes`, `wiring_reference`.
 

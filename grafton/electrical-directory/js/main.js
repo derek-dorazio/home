@@ -36,7 +36,7 @@ async function start() {
 
   initSearch();
   initLinkedControls(data);
-  const refreshImpact = initBreakerImpact();
+  const refreshImpact = initBreakerImpact(data);
   initRoomDirectory(data, refreshImpact);
   initRelationships(data);
   initTracker(data);
