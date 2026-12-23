@@ -1,7 +1,7 @@
 // Breaker panel grid and pool subpanel table.
 import { h, link, q } from "./dom.js";
 import { icon } from "./icons.js";
-import { ampsText } from "./impact-data.js";
+import { ampsText, circuitCertainty } from "./impact-data.js";
 
 export const CATEGORY_COLORS = {
   mixed: "#64748b",
@@ -18,9 +18,11 @@ function cell(circuits, position) {
   const main = c.positions[0];
   const color = CATEGORY_COLORS[c.category];
   const ico = icon(c.category);
+  const certainty = circuitCertainty(c);
   return h(
     "td",
     {
+      class: certainty.level,
       role: "button",
       tabindex: 0,
       "aria-pressed": "false",
@@ -32,6 +34,7 @@ function cell(circuits, position) {
     " ",
     ico && h("span", { class: "panelico", style: `color:${color}` }, ico),
     ` ${c.label} (${ampsText(c)})`,
+    h("span", { class: "print-only print-certainty" }, certainty.text),
   );
 }
 

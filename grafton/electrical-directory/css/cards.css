@@ -168,9 +168,12 @@
 .loadlocations a {
   color: #235c90;
 }
-.ganggrid article:target {
-  outline: 3px solid #3986bb;
-  outline-offset: 3px;
+/* Only on screen: paper shows the directory without a selection */
+@media screen {
+  .ganggrid article:target {
+    outline: 3px solid #3986bb;
+    outline-offset: 3px;
+  }
 }
 .detailpair article[hidden] {
   visibility: hidden;

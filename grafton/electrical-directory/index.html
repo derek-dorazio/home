@@ -13,10 +13,12 @@
     <link rel="stylesheet" href="css/directory.css" />
     <link rel="stylesheet" href="css/floorplans.css" />
     <link rel="stylesheet" href="css/touch.css" />
+    <link rel="stylesheet" href="css/print.css" />
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <h1>Grafton electrical directory</h1>
+    <h1 class="in-short">Grafton electrical directory</h1>
+    <p class="print-only in-short" id="print-stamp"></p>
     <p class="warn" id="load-status" role="status">
       Loading circuit data… If this message stays, the page can't load its data. When running locally, serve
       it with
@@ -37,11 +39,13 @@
       <p id="search-status" role="status"></p>
       <div hidden="" id="search-results"></div>
     </search>
-    <p class="safety">
+    <p class="safety in-short">
       <strong>Verify absence of voltage on every conductor before work.</strong>
       Ratings and positions preliminary.
     </p>
     <nav class="v12nav" id="v12nav">
+      <!-- At the left, so that an open side panel doesn't cover it -->
+      <button aria-haspopup="dialog" id="print-open">Print / Save PDF</button>
       <a href="#panel">Panel</a>
       ·
       <a href="#floor-plans">Floor plans</a>
@@ -57,9 +61,8 @@
       <a href="#relationship-view">Control relationships</a>
       ·
       <a href="#replacement-view">Replacement tracker</a>
-      <button onclick="print()">Print / Save PDF</button>
     </nav>
-    <h2 id="panel">Panel</h2>
+    <h2 class="in-short" id="panel">Panel</h2>
     <div class="multi">
       <!-- At the left, so that an open side panel doesn't cover it -->
       <button aria-describedby="multi-help" aria-pressed="false" id="multi-toggle">
@@ -67,7 +70,7 @@
       </button>
       <span id="multi-help">Turn on to see what several breakers affect together.</span>
     </div>
-    <div class="legend">
+    <div class="legend in-short">
       <span style="border-color: #64748b">Mixed use</span>
       <span style="border-color: #39846e">Lighting</span>
       <span style="border-color: #b28a24">Outlets</span>
@@ -75,10 +78,22 @@
       <span style="border-color: #357da9">HVAC / mechanical</span>
       <span style="border-color: #8766a8">Specialty</span>
     </div>
-    <table id="panel-grid"></table>
-    <h2 id="pool">Pool subpanel</h2>
-    <p id="pool-feeder"></p>
-    <table id="pool-branches"></table>
+    <table class="in-short" id="panel-grid"></table>
+    <h2 class="in-short" id="pool">Pool subpanel</h2>
+    <p class="in-short" id="pool-feeder"></p>
+    <table class="in-short" id="pool-branches"></table>
+    <!-- Only in the short printed version -->
+    <section class="in-short" id="print-circuits">
+      <h2>Circuit list</h2>
+      <p>
+        "Tested" means these loads lost power when the breaker was off. "Confirmed by panel label" means the owner
+        relies on a clear label without a test. Other loads may still be on it. A device that isn't listed may be
+        on any breaker.
+      </p>
+      <div id="print-list"></div>
+      <h2>Still to verify</h2>
+      <ul id="print-pending"></ul>
+    </section>
     <section id="floor-plans">
       <span id="basement"></span>
       <h2>Interactive floor plans</h2>
@@ -223,6 +238,19 @@
       <p>These are close together. Zooming in on the plan also helps.</p>
       <ul id="marker-choices"></ul>
       <button id="marker-cancel">None of these</button>
+    </dialog>
+    <dialog aria-labelledby="print-title" id="print-dialog">
+      <h2 id="print-title">Print or save as PDF</h2>
+      <p>For a PDF, choose "Save as PDF" in the print window that opens.</p>
+      <button class="print-choice" id="print-short">
+        <strong>Short version</strong>
+        <small>Breaker panel and circuit list, to keep by the panel</small>
+      </button>
+      <button class="print-choice" id="print-full">
+        <strong>Full page</strong>
+        <small>Everything, with the floor plan that is showing now. About 40 pages.</small>
+      </button>
+      <button id="print-cancel">Cancel</button>
     </dialog>
     <p class="sr-only" id="panel-announcement" role="status"></p>
     <aside class="side-panel" hidden="" id="impact-panel"></aside>

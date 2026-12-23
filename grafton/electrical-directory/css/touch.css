@@ -1,6 +1,6 @@
 /* Finger-sized controls, at least 44px, on phones and other touch screens. Links inside sentences keep their size.
    Markers on the floor plan stay small: js/marker-picker.js finds the nearest one to a tap. */
-@media (max-width: 700px), (pointer: coarse) {
+@media screen and (max-width: 700px), screen and (pointer: coarse) {
   button,
   select,
   input:not([type="checkbox"]),

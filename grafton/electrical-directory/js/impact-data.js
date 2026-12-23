@@ -154,7 +154,8 @@ export function affectedBy(data, selected) {
     const { rooms } = floorEntry(r.floor);
     if (!rooms.has(r.room)) rooms.set(r.room, { room: r.room, loads: [] });
     const note = r.status === "Confirmed" ? null : r.status;
-    rooms.get(r.room).loads.push({ type: r.type, label: r.label, breakers, note, tentative: !isConfirmed(r.status) });
+    const tentative = !isConfirmed(r.status);
+    rooms.get(r.room).loads.push({ type: r.type, label: r.label, breakers, note, tentative });
   }
 
   data.switch_box_groups.forEach((box, id) => {
