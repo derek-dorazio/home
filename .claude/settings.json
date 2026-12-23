@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 grafton/electrical-directory/tools/check.py:*)",
+      "Bash(python3 tools/check.py:*)",
+      "Bash(python3 -m http.server:*)",
+      "Bash(node --check:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ]
+  }
+}

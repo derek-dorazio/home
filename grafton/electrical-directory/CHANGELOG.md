@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+- Development moved into this repository: CLAUDE.md, `tools/check.py`, GitHub issues for planned enhancements. AGENTS.md rules folded into CLAUDE.md.
+- Keep only the newest standalone export.
+
+## v14.3 — 2026-12-22
+- Floor plans: zoom, pan, fit floor, room menu, architecture-only view and device filters.
+- Second floor reviewed; basement v21 layout with circuit key; direct `#second-floor` and `#basement` views.
+
+
 ## v13 — 2026-12-22
 Confirmed #1, #2, #6; garage and front door orientation; garage and master switch upgrades; photo associations; updated pending items and spatial notes.
 

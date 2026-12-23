@@ -1,6 +1,11 @@
-# Grafton electrical directory — v14.3
+# Grafton electrical directory
 
-Open `index.html` from the extracted project folder. It works offline with the adjacent `assets/` directory. `exports/electrical-panel-v14.3.html` is a standalone version with embedded photos. Keep the project private; home layouts and security device locations are sensitive.
+Which plugs, switches, lights and appliances are on each breaker, and which breaker to turn off to work on them.
+
+- Live: https://derek-dorazio.github.io/home/grafton/electrical-directory/
+- Locally: open `index.html` directly (everything is embedded), or run `python3 -m http.server 8000` from the repo root and open `/grafton/electrical-directory/`.
+- Offline copy: `exports/electrical-panel-v14.3.html` is a single file with photos embedded.
+- Planned work: GitHub issues labelled `electrical-directory`. Developer notes: `CLAUDE.md`.
 
 ## Using the floor plans
 
@@ -14,7 +19,7 @@ Open `index.html` from the extracted project folder. It works offline with the a
 
 `index.html` contains embedded JSON, CSS and JavaScript. `data/panel-data.json`, `data/floorplans.json`, `css/` and `js/` are synchronized reference snapshots; changing them alone does not change the runtime. `data/panel-data-v13.json` is the baseline backup. Historical exports remain unchanged. First-floor room relationships are reviewed, but dimensions are conceptual. Second floor reviewed. Positions are approximate. Basement v21 layout incorporated. Outlets may represent a group. Dotted rings mark approximate placements. Pool house orientation and branch circuits remain tentative. Some markers represent grouped loads rather than a known individual fixture count. Unknown circuits are shown as `?`.
 
-Checks for the prior package included valid JSON, unique HTML IDs, valid internal anchors, photo paths, group references and JavaScript syntax. Live browser testing was blocked by the environment's local-file policy; verify in your own browser before committing.
+Run `python3 tools/check.py` before committing. It checks JSON validity, snapshot sync, photo paths, unique HTML IDs, internal anchors, breaker references and JavaScript syntax; `--sync` refreshes the snapshots from `index.html`.
 
 Use the room menu or + and − to zoom. Drag to pan. Fit floor restores the overview. Architecture only hides furnishings and electrical symbols. Device filters affect the drawing. Selecting a device from the directory reveals its layer. The SVG uses a fixed 660 × 485 coordinate system. The embedded data and scripts in index.html run offline.
 
