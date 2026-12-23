@@ -6,6 +6,7 @@ import { q } from "./dom.js";
 import { initFloorPlans } from "./floorplans.js";
 import { initLinkedControls } from "./linked-controls.js";
 import { renderPanel, renderPoolSubpanel } from "./panel.js";
+import { initPhotoViewer } from "./photo-viewer.js";
 import { renderReference } from "./reference.js";
 import { initSidePanels } from "./side-panels.js";
 import { renderSwitchBoxes } from "./switch-boxes.js";
@@ -43,6 +44,7 @@ async function start() {
   initRelationships(data);
   initTracker(data);
   q("load-status").hidden = true; // before the floor plans, which may scroll into view
+  initPhotoViewer();
   initFloorPlans(data);
 
   // The browser looked for the #target before it was rendered, so navigate to it again.

@@ -342,9 +342,29 @@
 #photo-full {
   display: block;
   max-width: 85vw;
-  max-height: 72vh;
+  max-height: 64vh;
   object-fit: contain;
   margin: auto;
+}
+#photo-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+#photo-nav[hidden] {
+  display: none;
+}
+#photo-nav button {
+  min-height: 44px;
+  margin: 0;
+}
+.wiring-pages h4 {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+.wiring-pages p {
+  margin: 0;
 }
 #photo-original {
   display: block;
