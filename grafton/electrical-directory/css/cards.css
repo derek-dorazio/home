@@ -41,6 +41,23 @@
   width: 15px;
   height: 17px;
 }
+.excluded {
+  margin-top: 10px;
+  color: #536477;
+  font-size: 13px;
+}
+.excluded h4 {
+  margin: 0 0 3px;
+  font-size: 13px;
+}
+.excluded ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.excluded li {
+  padding: 1px 0;
+}
 .gangrefs {
   font-size: 12px;
   border-top: 1px solid #dbe3eb;

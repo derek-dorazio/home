@@ -123,12 +123,12 @@ for floor, f in floorplans.items():
             check_index(m["box"], boxes, f"{floor} marker '{m['id']}'")
 
 # The breaker impact panel lists loads from room_index and the switch boxes, so every marker on a breaker must
-# be covered there or be marked label_only. Marker labels differ from room_index labels, so a marker without a
-# box only needs some entry of its type on the same floor and breaker: this can't tell two such loads apart.
+# be covered there or be marked label_only. A marker without a box names the room_index entry it draws in `load`.
 def numbers(value):
     return set(re.findall(r"\d+", str(value if value is not None else "")))
 
-ROOM_TYPES = {"plug": {"plug"}, "smartplug": {"plug", "appliance"}, "appliance": {"appliance"}}
+# An outlet may be listed as the appliance in it; a light without a box may be plugged in
+LOAD_TYPES = {"plug": {"plug", "appliance"}, "smartplug": {"plug", "appliance"}, "appliance": {"appliance"}}
 for floor, f in floorplans.items():
     for m in f["markers"]:
         where = f"{floor} marker '{m['id']}' ({m['label']})"
@@ -145,6 +145,8 @@ for floor, f in floorplans.items():
                 fail(f"{where}: suspected_breaker {suspected} isn't the main position of a circuit")
             if m.get("breaker") is not None or m.get("label_only"):
                 fail(f"{where}: suspected_breaker is only for markers whose breaker is unknown (null)")
+        if "load" in m and (not mapped or m.get("box") is not None or m.get("label_only")):
+            fail(f"{where}: load is only for markers with a breaker, no switch box and no label_only")
         if m.get("label_only"):
             if not mapped or m.get("box") is not None:
                 fail(f"{where}: label_only needs a breaker and no switch box")
@@ -161,13 +163,15 @@ for floor, f in floorplans.items():
                     continue
                 functions = [functions[m["slot"]]]
             covered = {n for x in functions for n in numbers(x.get("breaker")) or numbers(x.get("load_breaker"))}
+            advice = "map the switch, or correct the marker"
         else:
-            # Lights without a box are either switched loads or plugged in
-            types = ROOM_TYPES.get(m["kind"], {"switch", "plug"})
-            covered = {n for r in panel["room_index"] if r["floor"] == floor and r["type"] in types
+            types = LOAD_TYPES.get(m["kind"], {"switch", "plug"})
+            covered = {n for r in panel["room_index"]
+                       if r["floor"] == floor and r["label"] == m.get("load") and r["type"] in types
                        for n in numbers(r["breaker"])}
+            advice = f"load {m.get('load')!r} must be a room_index entry of a matching type on this floor and breaker"
         for n in sorted(mapped - covered):
-            fail(f"{where}: #{n} impact panel doesn't list it; map the load, or set label_only if it's untested")
+            fail(f"{where}: #{n} impact panel doesn't list it; {advice}, or set label_only if it's untested")
 
 # A switch box card opens the details of its plan marker, so every box needs one on its own floor
 for i, b in enumerate(boxes):

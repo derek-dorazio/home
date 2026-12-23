@@ -23,6 +23,7 @@
 - Development moved into this repository: CLAUDE.md, `tools/check.py`, GitHub issues for planned enhancements. AGENTS.md rules folded into CLAUDE.md.
 - Keep only the newest standalone export.
 - Removed the standalone offline HTML copy and its build script; the site is published only on GitHub Pages (#31).
+- Circuit cards list devices that are on another breaker as neutral pointers ("Garbage disposal → #17"), and the impact panel words them the same way. Red warnings now name each switch box that can stay partly live because it also has another breaker, or a switch whose breaker is unknown (#10).
 
 ## v14.3 — 2026-12-22
 - Floor plans: zoom, pan, fit floor, room menu, architecture-only view and device filters.
