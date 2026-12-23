@@ -1,5 +1,5 @@
 // Circuit detail cards, laid out in odd/even pairs like the panel.
-import { h, join, link, q } from "./dom.js";
+import { h, link, q } from "./dom.js";
 import { icon } from "./icons.js";
 import { circuitCertainty, partlyLiveBoxes } from "./impact-data.js";
 import { CATEGORY_COLORS } from "./panel.js";
@@ -24,10 +24,11 @@ function load(circuit, name, others = []) {
         "small",
         null,
         "Also switched at ",
-        join(
-          others.map(({ id, location }) => link(location, "gang" + id)),
-          ", ",
-        ),
+        // The commas are hidden on touch screens, where each link has its own line (touch.css).
+        others.flatMap(({ id, location }, i) => [
+          i > 0 && h("span", null, ", "),
+          link(location, "gang" + id),
+        ]),
       ),
   );
 }

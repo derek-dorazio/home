@@ -111,11 +111,9 @@
   .loadgroup h4 {
     column-span: all;
   }
-  .load {
+  .load,
+  .loadbox {
     break-inside: avoid;
-  }
-  .loadbox h5 {
-    break-after: avoid;
   }
 
   body.print-short > :not(.in-short) {
