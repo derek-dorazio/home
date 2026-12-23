@@ -1542,7 +1542,8 @@
       "room": "Bar",
       "type": "appliance",
       "label": "Front bar beverage fridge",
-      "breaker": null
+      "breaker": 14,
+      "status": "Confirmed"
     },
     {
       "id": "master-bedroom-ceiling-fan-motor",
