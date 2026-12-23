@@ -655,9 +655,9 @@
 .plan-map-svg .bs-key [data-breaker-select] {
   cursor: pointer;
 }
-.plan-map-svg .bs-key [data-breaker-select]:hover rect,
-.plan-map-svg .bs-key [data-breaker-select]:focus rect,
 @media screen {
+  .plan-map-svg .bs-key [data-breaker-select]:hover rect,
+  .plan-map-svg .bs-key [data-breaker-select]:focus rect,
   .plan-map-svg .bs-key [aria-pressed="true"] rect {
     fill: #c8e4ff;
     stroke: #276bb5;
