@@ -1,7 +1,7 @@
 // Switch box directory. A box's index in switch_box_groups is its stable ID (#gangN, box-N photo folders).
 import { breakerNumbers, h, join, link, q } from "./dom.js";
 import { deviceDrawing } from "./icons.js";
-import { FLOORS, isWireless, tentativeBreakers } from "./impact-data.js";
+import { FLOORS, isWireless, tentativeBreakers, wiredBreakers } from "./impact-data.js";
 
 function slot(box, f, boxId, slotId, data) {
   const control = f.control || "Wired switch (type not verified)";
@@ -65,10 +65,8 @@ function gallery(photos) {
 }
 
 function card(box, id, data) {
-  const wired = box.functions.filter((f) => !isWireless(f));
-  const known = [...new Set(wired.flatMap((f) => breakerNumbers(f.breaker)))].sort((a, b) => a - b);
+  const { known, unknown } = wiredBreakers(box);
   const loadOnly = [...new Set(box.functions.flatMap((f) => breakerNumbers(f.load_breaker)))];
-  const anyUnknown = wired.some((f) => !breakerNumbers(f.breaker).length);
   return h(
     "article",
     { id: "gang" + id },
@@ -105,7 +103,7 @@ function card(box, id, data) {
     box.notes && h("p", null, box.notes),
     h("button", { class: "locate-box", "data-box-details": id }, "Open details"),
     h("button", { class: "locate-box", "data-locate": id }, "Locate on floor plan"),
-    (known.length > 1 || anyUnknown) &&
+    (known.length > 1 || unknown) &&
       h("p", { class: "warn" }, "Multiple or unidentified circuits: verify every conductor before work."),
     gallery(box.photo_details),
   );

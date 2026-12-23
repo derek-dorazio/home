@@ -1,6 +1,6 @@
 // The panel that lists everything affected by the selected breakers.
 import { h, link } from "./dom.js";
-import { exclusionList, sharedBoxWarnings } from "./exclusions.js";
+import { exclusionList, partlyLiveWarnings } from "./exclusions.js";
 import { icon } from "./icons.js";
 import { affectedBy, ampsText, circuitCertainty } from "./impact-data.js";
 import { CATEGORY_COLORS } from "./panel.js";
@@ -123,7 +123,7 @@ export function renderImpactPanel(data, selected, panel) {
     panel.remove();
     return;
   }
-  const { circuits, floors, labelOnly, suspected, exclusions } = affectedBy(data, selected);
+  const { circuits, floors, labelOnly, suspected, partlyLive, exclusions } = affectedBy(data, selected);
   const several = selected.length > 1;
   const these = several ? "these circuits" : "this circuit";
   const tags = (breakers) =>
@@ -137,7 +137,7 @@ export function renderImpactPanel(data, selected, panel) {
       " This is a simulation from mapped data. Devices that aren't listed are not proven energized or safe.",
     ),
     ...circuits.map(circuitSummary),
-    ...sharedBoxWarnings(exclusions),
+    ...partlyLiveWarnings(partlyLive),
     selected.includes("16") &&
       h("p", null, "Indirect impact: home networking and connected devices may lose connectivity."),
     selected.includes("36") && h("p", null, "Pool feeder: everything on the pool subpanel is affected."),

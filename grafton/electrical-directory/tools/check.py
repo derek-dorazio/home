@@ -113,6 +113,8 @@ for floor, f in floorplans.items():
 def numbers(value):
     return set(re.findall(r"\d+", str(value if value is not None else "")))
 
+# An outlet may be listed as the appliance in it; a light without a box may be plugged in
+LOAD_TYPES = {"plug": {"plug", "appliance"}, "smartplug": {"plug", "appliance"}, "appliance": {"appliance"}}
 for floor, f in floorplans.items():
     for m in f["markers"]:
         where = f"{floor} marker '{m['id']}' ({m['label']})"
@@ -149,9 +151,11 @@ for floor, f in floorplans.items():
             covered = {n for x in functions for n in numbers(x.get("breaker")) or numbers(x.get("load_breaker"))}
             advice = "map the switch, or correct the marker"
         else:
-            covered = {n for r in panel["room_index"] if r["floor"] == floor and r["label"] == m.get("load")
+            types = LOAD_TYPES.get(m["kind"], {"switch", "plug"})
+            covered = {n for r in panel["room_index"]
+                       if r["floor"] == floor and r["label"] == m.get("load") and r["type"] in types
                        for n in numbers(r["breaker"])}
-            advice = f"load {m.get('load')!r} must be the label of a room_index entry on this floor and breaker"
+            advice = f"load {m.get('load')!r} must be a room_index entry of a matching type on this floor and breaker"
         for n in sorted(mapped - covered):
             fail(f"{where}: #{n} impact panel doesn't list it; {advice}, or set label_only if it's untested")
 
