@@ -245,6 +245,7 @@ export function buildIndex(data) {
     return item({
       kind: "device",
       pool,
+      warning: d.warning,
       title: d.label,
       floor: d.floor,
       room: d.room,
@@ -266,6 +267,7 @@ export function buildIndex(data) {
     const drawn = markers.filter(({ floor, m }) => floor === box.floor && m.kind === "switch" && m.box === i);
     return item({
       kind: "box",
+      warning: box.warning,
       title: box.location,
       floor: box.floor,
       place: `Switch box · ${box.floor}`,

@@ -1750,7 +1750,10 @@
       "label": "Pool house two exterior recessed lights over bar",
       "breaker": 36,
       "pool_breaker": 8,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "also_called": [
+        "Recessed lights over the bar stools"
+      ]
     },
     {
       "id": "pool-house-switched-globe-lights-outlet",
@@ -1793,7 +1796,8 @@
       "label": "Pool house bar outlet by the sink",
       "breaker": 36,
       "pool_breaker": 7,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "in_box": 48
     },
     {
       "id": "pool-house-tv-outlets",
@@ -1811,6 +1815,16 @@
       "room": "Kitchen",
       "type": "plug",
       "label": "Pool house toaster and microwave outlets",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-counter-outlet-left-of-tv",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Pool house counter outlet left of the TV",
       "breaker": 36,
       "pool_breaker": 7,
       "status": "Confirmed"
@@ -3020,7 +3034,6 @@
       "location": "Kitchen opposite end",
       "gangs": 1,
       "where": "By the sink, at the opposite end of the bar from the 4-gang box, facing the back of the pool house. In a two-gang box, left of an outlet.",
-      "warning": "The outlet in the same box is on pool breaker P7. Turning off only P8 leaves part of the box live.",
       "order_verified": true,
       "functions": [
         {

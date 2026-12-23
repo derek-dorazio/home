@@ -2634,7 +2634,7 @@
         "kind": "plug",
         "device": "pool-house-toaster-microwave-outlets",
         "x": 330,
-        "y": 150
+        "y": 136
       },
       {
         "id": "pool-house-15",
@@ -2649,6 +2649,13 @@
         "device": "pool-house-counter-outlet-right-of-tv",
         "x": 330,
         "y": 229
+      },
+      {
+        "id": "pool-house-17",
+        "kind": "plug",
+        "device": "pool-house-counter-outlet-left-of-tv",
+        "x": 330,
+        "y": 168
       }
     ],
     "note": "Room relationship and all device positions provisional.",

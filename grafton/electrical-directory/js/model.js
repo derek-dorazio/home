@@ -27,6 +27,7 @@ function circuitStatus(circuit, devices, pool) {
 /**
  * The data with these fields added:
  *   devices[]:           `status` "Unknown" without a breaker, `switches` [{ box, slot }], main one first
+ *                        and `warning` when it shares a box with a switch on another breaker (its box has one too)
  *   switch box functions: `description`, `breaker` (what the devices it controls are on), or `load_breaker` instead
  *                        when the switch's own feed is unverified, `control` always filled in
  *                        and `pool_breakers`, the names of the pool subpanel breakers these devices are on
@@ -73,6 +74,19 @@ export function buildModel(
       };
     }),
   }));
+  // An outlet in a switch box, on another breaker than the switches: the box and the outlet both warn about it.
+  const nearest = ({ breaker, pool_breakers: names }) =>
+    names.length ? names.map((p) => `pool breaker ${p}`) : breakerNumbers(breaker).map((n) => "#" + n);
+  for (const d of devices.filter((d) => d.in_box != null)) {
+    const box = boxes[d.in_box];
+    const own = nearest({ breaker: d.breaker, pool_breakers: poolNames([d]) }).join(" and ") || "an unknown breaker";
+    const others = [...new Set(box.functions.flatMap(nearest))].join(" and ") || "an unknown breaker";
+    if (own === others && own !== "an unknown breaker") continue;
+    const live = "Turning off only one leaves part of the box live.";
+    d.warning = `This is in the same box as a switch on ${others}, but is itself on ${own}. ${live}`;
+    const outlet = `${d.label} is in the same box, on ${own}. The switches are on ${others}. ${live}`;
+    box.warning = [box.warning, outlet].filter(Boolean).join(" ");
+  }
   const at = ({ box, slot }) => boxes[box].functions[slot];
   for (const d of devices) d.switches.sort((a, b) => rank(at(a)) - rank(at(b)) || a.box - b.box);
 
@@ -112,6 +126,7 @@ export function buildModel(
       ...main,
       breaker: d.breaker,
       pool_breakers: poolNames([d]),
+      warning: d.warning,
       suspected_breaker: d.suspected_breaker,
       feed_unverified: d.breaker != null && !isConfirmed(d.status),
       ...(main && { group: groups.findIndex((g) => g.device === d.id) }),

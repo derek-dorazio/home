@@ -172,6 +172,7 @@ export function initFloorPlans(data, index) {
     }
     panel.append(
       deviceBreakers(data, f, parts(m, f)),
+      ...parts(m, f).flatMap((p) => (p.warning ? [h("p", { class: "warn" }, "⚠ ", p.warning)] : [])),
       el("p", m.status || "Position on the plan is approximate."),
     );
     for (const part of parts(m, f)) {

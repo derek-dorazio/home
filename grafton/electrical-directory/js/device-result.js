@@ -77,7 +77,7 @@ export function resultItem(data, item, open) {
     const missing = item.kind === "device" && h("small", null, "Not on the floor plan");
     main = h("div", { class: "search-open", tabindex: -1 }, [...text, missing]);
   }
-  const warnings = [];
+  const warnings = item.warning ? [item.warning] : [];
   const list = (numbers) => numbers.map((n) => "#" + n).join(" + ");
   for (const p of item.parts)
     warnings.push(
