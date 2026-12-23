@@ -1,14 +1,16 @@
 // Simulates breakers being off: highlights everything with a matching data-impact and opens the impact panel.
 // Dispatches "breaker-selection" on window with the selected breaker numbers.
-import { q } from "./dom.js";
+import { h, q } from "./dom.js";
 import { renderImpactPanel } from "./impact-panel.js";
 import { sidePanel } from "./side-panels.js";
 
 /** Returns a function that reapplies the highlighting, for use after rendering new elements. */
 export function initBreakerImpact(data) {
   const toggle = q("multi-toggle");
+  // The same switch inside the panel, for when the page is scrolled away from the first one.
+  const inPanel = h("button", { type: "button", class: "multi-in-panel" });
   const active = new Set();
-  const panel = sidePanel("impact-panel", { noun: "list", onClose: clear });
+  const panel = sidePanel("impact-panel", { noun: "list", onClose: clear, keepVisible: true });
   let multi = false;
 
   function highlight() {
@@ -30,7 +32,7 @@ export function initBreakerImpact(data) {
   function update() {
     highlight();
     window.dispatchEvent(new CustomEvent("breaker-selection", { detail: [...active] }));
-    renderImpactPanel(data, [...active], panel);
+    renderImpactPanel(data, [...active], panel, inPanel);
   }
 
   function clear() {
@@ -58,12 +60,21 @@ export function initBreakerImpact(data) {
     opened(cell, byKeyboard);
   }
 
-  toggle.onclick = () => {
+  function label() {
+    const text = "Multi-breaker selection: " + (multi ? "on" : "off");
+    for (const b of [toggle, inPanel]) {
+      b.textContent = text;
+      b.setAttribute("aria-pressed", String(multi));
+    }
+  }
+
+  function switchMulti() {
     multi = !multi;
-    toggle.textContent = "Multi-breaker selection: " + (multi ? "on" : "off");
-    toggle.setAttribute("aria-pressed", String(multi));
-    if (!multi && active.size > 1) clear();
-  };
+    label();
+    if (!multi && active.size > 1) panel.close();
+  }
+  toggle.onclick = inPanel.onclick = switchMulti;
+  label();
 
   document.addEventListener("click", (e) => {
     const cell = e.target.closest("[data-breaker-select]");

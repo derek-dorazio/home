@@ -1,0 +1,113 @@
+/* Finger-sized controls, at least 44px, on phones and other touch screens. Links inside sentences keep their size.
+   Markers on the floor plan stay small: js/marker-picker.js finds the nearest one to a tap. */
+@media (max-width: 700px), (pointer: coarse) {
+  button,
+  select,
+  input:not([type="checkbox"]),
+  summary {
+    min-height: 44px;
+  }
+  summary {
+    padding: 10px 0;
+  }
+  .plan-tabs button,
+  .plan-tools button,
+  #plan-switch-buttons button,
+  .plan-list-row button,
+  .locate-box,
+  .panel-head button,
+  .panel-back,
+  .multi-in-panel {
+    min-height: 44px;
+  }
+  .plan-list-row {
+    align-items: center;
+  }
+  [data-breaker-select]:is(td) {
+    height: 44px;
+  }
+
+  /* Links that stand on their own */
+  .v12nav a,
+  .loadlink,
+  .loadlocations a,
+  .gangrefs a,
+  .slot b a,
+  .roomrow a,
+  #room-results p a,
+  .trackerrow a,
+  .polecontinuation a,
+  .excluded a,
+  .impact-circuit > a,
+  .impact-boxes a,
+  #linked-controls a,
+  #photo-original,
+  #detail-panel a:not(.photo-open) {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .slot b a,
+  .excluded a {
+    justify-content: center;
+  }
+  .excluded li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Make up for the taller buttons: one row of floors, and marker editing in one row that scrolls sideways */
+  .plan-tabs,
+  .plan-tools:not(.explorer) {
+    flex-wrap: nowrap;
+  }
+  .plan-tabs button {
+    flex: 1;
+    padding: 4px;
+  }
+  .plan-tools:not(.explorer) {
+    overflow-x: auto;
+    padding: 2px 0;
+  }
+  .plan-tools:not(.explorer) > * {
+    flex: none;
+  }
+  .plan-tools label {
+    min-height: 44px;
+    padding-right: 6px;
+  }
+  .plan-tools input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+  }
+  #floor-plans .explorer {
+    gap: 4px;
+    padding: 4px 0;
+  }
+  .explorer button {
+    padding: 4px 9px;
+  }
+  .explorer button[aria-pressed] {
+    flex: auto;
+    padding: 4px 6px;
+  }
+  .explorer select {
+    flex: 1 0 120px;
+  }
+  #floor-plans h2 {
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+  }
+  #floor-plans .plan-note {
+    margin: 4px 0;
+  }
+  .explorer small {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .v12nav {
+    row-gap: 0;
+  }
+}

@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Phones: tapping near a floor plan device selects the nearest one, and asks which one you meant when several are about as close. Buttons, menus and stand-alone links are at least 44px high (#9).
+- The multi-breaker switch can be reached while a panel is open, and there is one inside the impact panel (#24).
+- The selected device stays visible beside or above the details, also with a phone on its side (#36). Going back to the breaker list always shows it, and hidden details still say which breakers are selected (#35).
+- Screen readers are told when a panel opens (#37). The photo dialog says when a photo is loading or could not be loaded, with "Try again" (#40).
 - Search at the top of the page: type a device, room or breaker number to get its breaker, rating and how sure that is, then open it on the floor plan. It replaces the "Search circuit details" box, which only hid cards (#2).
 - Photo dialog: previous/next buttons, arrow keys and swiping page through one switch box's photos, with "n of m" (#7).
 - Five first-floor switch boxes link to their pages in `Wiring Photos.pdf` from the details panel (#8).

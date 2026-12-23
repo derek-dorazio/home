@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/side-panels.css" />
     <link rel="stylesheet" href="css/directory.css" />
     <link rel="stylesheet" href="css/floorplans.css" />
+    <link rel="stylesheet" href="css/touch.css" />
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
@@ -40,6 +41,8 @@
       <div hidden="" id="search-results"></div>
     </search>
     <div class="v12nav" id="v12nav">
+      <!-- First, so that an open side panel doesn't cover it -->
+      <button aria-pressed="false" id="multi-toggle">Multi-breaker selection: off</button>
       <a href="#floor-plans">Floor plans</a>
       ·
       <a href="#basement">Basement</a>
@@ -51,7 +54,6 @@
       <a href="#relationship-view">Control relationships</a>
       ·
       <a href="#replacement-view">Replacement tracker</a>
-      <button aria-pressed="false" id="multi-toggle">Multi-breaker selection: off</button>
     </div>
     <section id="floor-plans">
       <span id="basement"></span>
@@ -124,9 +126,20 @@
         <span aria-live="polite" id="photo-count"></span>
         <button id="photo-next">Next ›</button>
       </div>
+      <div id="photo-message">
+        <p id="photo-status" role="status"></p>
+        <button hidden="" id="photo-retry">Try again</button>
+      </div>
       <img alt="Selected photograph" id="photo-full" />
       <a id="photo-original" rel="noopener" target="_blank">Open full-resolution image</a>
     </dialog>
+    <dialog aria-labelledby="marker-question" id="marker-picker">
+      <h2 id="marker-question">Which one did you tap?</h2>
+      <p>These are close together. Zooming in on the plan also helps.</p>
+      <ul id="marker-choices"></ul>
+      <button id="marker-cancel">None of these</button>
+    </dialog>
+    <p class="sr-only" id="panel-announcement" role="status"></p>
     <aside class="side-panel" hidden="" id="impact-panel"></aside>
     <aside class="side-panel" hidden="" id="detail-panel"></aside>
     <div aria-live="polite" hidden="" id="linked-controls"></div>

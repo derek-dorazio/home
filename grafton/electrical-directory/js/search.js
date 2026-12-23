@@ -3,7 +3,7 @@ import { h, isFreeEscape, q } from "./dom.js";
 import { feedHeading } from "./device-breakers.js";
 import { circuitCertainty, circuitFor } from "./impact-data.js";
 import { buildIndex, search } from "./search-index.js";
-import { isPhone } from "./side-panels.js";
+import { isSheet } from "./side-panels.js";
 
 const FIRST = 12; // results per group before "Show all"
 
@@ -148,7 +148,7 @@ export function initSearch(data, openOnPlan) {
 
   input.oninput = update;
   // Leaves the most room for results above an on-screen keyboard.
-  input.onfocus = () => isPhone() && box.scrollIntoView({ block: "start" });
+  input.onfocus = () => (isSheet() || innerHeight < 500) && box.scrollIntoView({ block: "start" });
   box.addEventListener("keydown", (e) => {
     const by = { ArrowDown: 1, ArrowUp: -1 }[e.key] ?? (e.key === "Enter" && e.target === input ? 1 : 0);
     if (!by || e.isComposing) return;

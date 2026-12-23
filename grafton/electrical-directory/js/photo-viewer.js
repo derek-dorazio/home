@@ -2,19 +2,42 @@
 import { q } from "./dom.js";
 
 const SWIPE = 50; // px
+const QUIET = 400; // ms before saying that a photo is loading
+const SLOW = 10000; // ms before offering to try again
 
 export function initPhotoViewer() {
   const dialog = q("photo-dialog");
   const image = q("photo-full");
   let photos = [];
   let index = 0;
+  let timers = [];
+
+  function say(text, retry = false) {
+    q("photo-status").textContent = text;
+    q("photo-retry").hidden = !retry;
+  }
+  function settled() {
+    timers.forEach(clearTimeout);
+    say("");
+  }
+
+  /** Browsers keep showing the old photo until the new one loads, so it is hidden meanwhile. */
+  function load(href) {
+    settled();
+    image.style.visibility = "hidden";
+    image.hidden = false;
+    image.removeAttribute("src"); // so that trying again asks for the same photo again
+    image.src = href;
+    timers = [
+      setTimeout(() => say("Loading photo…"), QUIET),
+      setTimeout(() => say("This photo is taking a long time to load.", true), SLOW),
+    ];
+  }
 
   function show(i) {
     index = (i + photos.length) % photos.length;
     const { href, caption } = photos[index];
-    // Browsers keep showing the old photo until the new one loads, which would put it under the wrong caption.
-    image.style.visibility = "hidden";
-    image.src = href;
+    load(href);
     image.alt = caption;
     q("photo-caption").textContent = caption;
     q("photo-count").textContent = `${index + 1} of ${photos.length}`;
@@ -22,7 +45,20 @@ export function initPhotoViewer() {
   }
   const step = (by) => photos.length > 1 && show(index + by);
 
-  image.onload = image.onerror = () => (image.style.visibility = "");
+  image.onload = () => {
+    settled();
+    image.style.visibility = "";
+  };
+  image.onerror = () => {
+    settled();
+    image.hidden = true;
+    say("This photo could not be loaded. Check your connection.", true);
+  };
+  q("photo-retry").onclick = () => {
+    load(photos[index].href);
+    q("photo-close").focus(); // the button just went away
+  };
+  dialog.onclose = settled;
   q("photo-close").onclick = () => dialog.close();
   q("photo-previous").onclick = () => step(-1);
   q("photo-next").onclick = () => step(1);
