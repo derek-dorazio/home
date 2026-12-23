@@ -23,7 +23,7 @@ function slot(box, f, boxId, slotId, data) {
       ...interactive,
     },
     deviceDrawing(control),
-    h("small", null, f.position || `${slotId + 1} · ${box.order_verified ? "LTR" : "order TBD"}`),
+    h("small", null, f.position || `${slotId + 1} · ${box.order_verified ? "LTR" : "order not confirmed"}`),
     h(
       "b",
       null,

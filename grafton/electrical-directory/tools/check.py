@@ -35,6 +35,14 @@ for p in sorted(set(re.findall(r'(?:src|href)="([^"#:]+)"', html))):
 # One copy of each fact
 if "floorplans" in panel:
     fail("panel-data.json: floorplans belong in data/floorplans.json")
+# Retired lists that repeated facts from the circuits, switch boxes and room_index, or held open questions
+for k in ("pending", "control_relationships", "replacement_tracker", "spatial_notes", "wiring_reference", "rooms"):
+    if k in panel:
+        fail(f"panel-data.json: {k} is retired; record the fact on its device or switch box, and open questions in a GitHub issue")
+for c in circuits:
+    for k in ("devices", "confirmed_devices"):
+        if k in c:
+            fail(f"circuit #{c['positions'][0]}: {k} is retired; use display_groups")
 
 # Every referenced photo exists
 for b in boxes:
@@ -68,8 +76,6 @@ def check_breaker(value, where):
 
 for r in panel["room_index"]:
     check_breaker(r.get("breaker"), f"room_index '{r['label']}'")
-for r in panel["control_relationships"]:
-    check_breaker(r.get("breaker"), f"control_relationships '{r['load']}'")
 for b in boxes:
     for f in b["functions"]:
         where = f"{b['location']} / {f['description']}"
@@ -88,7 +94,7 @@ def check_index(i, seq, where):
 for c in circuits:
     name = f"circuit #{c['positions'][0]}"
     if "excluded_devices" in c:
-        fail(f"{name}: excluded_devices is retired; record the device on its own circuit, or in pending if unknown")
+        fail(f"{name}: excluded_devices is retired; record the device on its own circuit, or in room_index with a null breaker if unknown")
     shown = [d for loads in c.get("display_groups", {}).values() for d in loads]
     # The breaker impact panel lists loads from room_index, so a gap there would hide an affected device
     for label in shown:
@@ -109,8 +115,6 @@ for g in groups:
     for m in g["members"]:
         if check_index(m["box"], boxes, f"highlight group '{g['name']}'"):
             check_index(m["slot"], boxes[m["box"]]["functions"], f"highlight group '{g['name']}' slot")
-for r in panel["replacement_tracker"]:
-    check_index(r["box"], boxes, f"replacement_tracker '{r['label']}'")
 
 # Floor plan markers
 marker_ids = [m["id"] for f in floorplans.values() for m in f["markers"]]

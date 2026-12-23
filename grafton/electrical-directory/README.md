@@ -34,6 +34,6 @@ Run `python3 tools/check.py` before committing. It checks JSON validity, photo p
 
 Use the room menu or + and − to zoom. Drag to pan. Fit floor restores the overview. Architecture only hides furnishings and electrical symbols. Device filters affect the drawing. Selecting a device from the directory reveals its layer. The SVG uses a fixed 660 × 485 coordinate system.
 
-Direct views use #second-floor and #basement. Combined fixtures show both controls. One unplaced legacy bathroom outlet remains in the data pending clarification.
+Direct views use #second-floor and #basement. Combined fixtures show both controls.
 
-The basement circuit key toggles load highlighting. Choose a device to navigate to its switch, circuit or paired controls. Tool room/boiler room includes storage. The gym closet contains the oil tank. The bathroom fan and light positions need confirmation. Do not import older basement coordinates unless you intend to override this revision.
+The basement circuit key toggles load highlighting. Choose a device to navigate to its switch, circuit or paired controls. Tool room/boiler room includes storage. The gym closet contains the oil tank. The order of the bathroom fan and light switches is not confirmed. Do not import older basement coordinates unless you intend to override this revision.

@@ -57,10 +57,6 @@
       <a href="#switch-directory">Switch boxes</a>
       ·
       <a href="#circuit-cards">Circuit details</a>
-      ·
-      <a href="#relationship-view">Control relationships</a>
-      ·
-      <a href="#replacement-view">Replacement tracker</a>
     </nav>
     <h2 class="in-short" id="panel">Panel</h2>
     <div class="multi">
@@ -91,8 +87,8 @@
         on any breaker.
       </p>
       <div id="print-list"></div>
-      <h2>Still to verify</h2>
-      <ul id="print-pending"></ul>
+      <h2>Breaker not known</h2>
+      <div id="print-unknown"></div>
     </section>
     <section id="floor-plans">
       <span id="basement"></span>
@@ -174,48 +170,6 @@
     <div class="ganggrid" id="switch-boxes"></div>
     <h2 id="circuit-cards">Circuit details</h2>
     <div class="details" id="circuit-details"></div>
-    <div id="v12views">
-      <details class="support">
-        <summary><h2 id="relationship-view">Visual control relationships</h2></summary>
-        <article>
-          <label>
-            Control group
-            <select id="relationship-select"></select>
-          </label>
-          <div id="relationship-diagram"></div>
-          <p>Functional relationships only; not a wiring diagram.</p>
-        </article>
-      </details>
-      <details class="support">
-        <summary><h2>Multi-location controls</h2></summary>
-        <table id="multi-location"></table>
-        <p>Functional associations only; exact conductor topology not verified.</p>
-      </details>
-      <details class="support">
-        <summary><h2>Kitchen wiring reference</h2></summary>
-        <p id="kitchen-wiring"></p>
-      </details>
-      <details class="support">
-        <summary><h2 id="replacement-view">Smart switch replacement tracker</h2></summary>
-        <article>
-          <p>
-            Planning record only. Current installation status is not assumed. Edits can be exported as JSON
-            for the next revision.
-          </p>
-          <div id="tracker-rows"></div>
-          <button id="tracker-export">Export tracker JSON</button>
-        </article>
-      </details>
-      <details class="support">
-        <summary><h2>Outstanding investigations</h2></summary>
-        <ul id="investigations"></ul>
-      </details>
-      <details class="support" id="v13-notes">
-        <summary><h2>House layout notes and history</h2></summary>
-        <ul id="layout-notes"></ul>
-        <p>Older printed references are historical. Mapped loads do not establish safe isolation.</p>
-      </details>
-    </div>
     <footer>
       Version
       <span id="version"></span>

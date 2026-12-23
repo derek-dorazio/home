@@ -2,7 +2,7 @@
 // list, and the version and date on paper. Only CSS changes what is printed (print.css), so the page itself keeps
 // its selection, open panel and floor.
 import { h, q } from "./dom.js";
-import { affectedBy, ampsText, circuitCertainty, partlyLiveBoxes } from "./impact-data.js";
+import { FLOORS, affectedBy, ampsText, circuitCertainty, partlyLiveBoxes } from "./impact-data.js";
 
 const LOAD_TYPES = [
   ["switch", "Lights and switched loads"],
@@ -63,7 +63,26 @@ const stamp = (data) => [
   h("span", { class: "print-date" }),
 ];
 
-function renderPrintList(data) {
+/** Everything whose breaker nobody has found, by floor. The pool branches have their own table. */
+function unknownList(data, index) {
+  const unknown = index.devices.filter((x) => !x.feed.breakers.length);
+  const names = (floor) => [
+    ...unknown
+      .filter((x) => x.floor === floor)
+      .map((x) => (x.room && !x.title.startsWith(x.room) ? `${x.title} (${x.room})` : x.title)),
+    // A switch whose load is known but not its own feed
+    ...data.switch_box_groups
+      .filter((b) => b.floor === floor)
+      .flatMap((b) => b.functions.filter((f) => f.load_breaker != null).map(() => `${b.location} (switch)`)),
+  ];
+  return FLOORS.map((floor) =>
+    line(floor === "Pool house" ? "Pool house, fed by " + feederText(data) : floor, names(floor), "print-floor"),
+  ).filter(Boolean);
+}
+
+const feederText = ({ pool_subpanel: pool }) => "#" + pool.feeder.join("/");
+
+function renderPrintList(data, index) {
   q("print-list").replaceChildren(
     h(
       "table",
@@ -93,12 +112,13 @@ function renderPrintList(data) {
       ),
     ),
   );
-  q("print-pending").replaceChildren(...data.pending.map((x) => h("li", null, x)));
+  q("print-unknown").replaceChildren(...unknownList(data, index));
 }
 
-export function initPrint(data) {
+/** `index` is what the search can find; the devices without a breaker come from it. */
+export function initPrint(data, index) {
   q("print-stamp").replaceChildren(...stamp(data));
-  renderPrintList(data);
+  renderPrintList(data, index);
 
   const setDate = () => {
     for (const x of document.querySelectorAll(".print-date")) x.textContent = longDate(new Date());

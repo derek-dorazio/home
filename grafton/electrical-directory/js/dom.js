@@ -31,10 +31,6 @@ export function svgFrom(markup) {
   return t.content.firstElementChild;
 }
 
-export function setOptions(select, values) {
-  select.replaceChildren(...values.map((v) => el("option", v)));
-}
-
 export function downloadJson(name, value) {
   const a = el("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }));

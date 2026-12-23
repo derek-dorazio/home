@@ -9,13 +9,6 @@
       "amps": 15,
       "label": "Master outlets / hallway / closets",
       "category": "mixed",
-      "devices": [
-        "All master bedroom wall outlets",
-        "Both master hallway ceiling lights",
-        "Walk-in closet light",
-        "Small closet light"
-      ],
-      "verified": false,
       "display_groups": {
         "switch": [
           "Both master hallway ceiling lights",
@@ -28,12 +21,6 @@
         "appliance": []
       },
       "original_label": "Master bedroom + smokes",
-      "confirmed_devices": [
-        "All master bedroom wall outlets",
-        "Both master hallway ceiling lights",
-        "Walk-in closet light",
-        "Small closet light"
-      ],
       "status": "Tested loads; other loads possible",
       "notes": "Smoke detectors label only; unverified.",
       "load_controls": {
@@ -62,16 +49,6 @@
       "amps": 15,
       "label": "Master bedroom / bathroom lighting",
       "category": "lighting",
-      "devices": [
-        "Ceiling fan light",
-        "Main recessed lights",
-        "Alcove recessed lights",
-        "Main lights",
-        "Toilet sconce",
-        "Shower fan light",
-        "Exhaust fan"
-      ],
-      "verified": false,
       "display_groups": {
         "switch": [
           "Ceiling fan light",
@@ -86,15 +63,6 @@
         "appliance": []
       },
       "original_label": "Master bedroom",
-      "confirmed_devices": [
-        "Ceiling fan light",
-        "Main recessed lights",
-        "Alcove recessed lights",
-        "Main lights",
-        "Toilet sconce",
-        "Shower fan light",
-        "Exhaust fan"
-      ],
       "status": "Tested loads; other loads possible",
       "notes": "Separate ceiling fan motor unverified.",
       "load_controls": {
@@ -142,14 +110,7 @@
       "amps": 15,
       "label": "Dishwasher",
       "category": "appliance",
-      "devices": [
-        "Kitchen dishwasher"
-      ],
-      "verified": false,
       "original_label": "Disposal",
-      "confirmed_devices": [
-        "Kitchen dishwasher"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [],
@@ -166,8 +127,6 @@
       "amps": 15,
       "label": "Two small bedrooms",
       "category": "mixed",
-      "devices": [],
-      "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -181,8 +140,6 @@
       "amps": 15,
       "label": "Attic air handler",
       "category": "hvac",
-      "devices": [],
-      "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -196,13 +153,6 @@
       "amps": 15,
       "label": "Jackson bedroom / landing sconces",
       "category": "mixed",
-      "devices": [
-        "Jackson ceiling light",
-        "Jackson closet light",
-        "All Jackson bedroom wall outlets",
-        "Upstairs landing sconces"
-      ],
-      "verified": false,
       "display_groups": {
         "switch": [
           "Jackson ceiling light",
@@ -215,12 +165,6 @@
         "appliance": []
       },
       "original_label": "Back bedroom",
-      "confirmed_devices": [
-        "Jackson ceiling light",
-        "Jackson closet light",
-        "All Jackson bedroom wall outlets",
-        "Upstairs landing sconces"
-      ],
       "status": "Tested loads; other loads possible",
       "notes": "Reserved fan switch unverified.",
       "load_controls": {
@@ -250,18 +194,7 @@
       "amps": 15,
       "label": "Basement front lighting",
       "category": "lighting",
-      "devices": [
-        "Basement front lounge main ceiling lights",
-        "Breaker closet light",
-        "Basement staircase light"
-      ],
-      "verified": false,
       "original_label": "Basement",
-      "confirmed_devices": [
-        "Basement front lounge main ceiling lights",
-        "Breaker closet light",
-        "Basement staircase light"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [
@@ -299,15 +232,8 @@
       "amps": 15,
       "label": "Powder room lighting",
       "category": "lighting",
-      "devices": [
-        "First-floor half bath lighting switches"
-      ],
-      "verified": false,
       "original_label": "Powder room / kitchen lights",
       "status": "Tested loads; other loads possible",
-      "confirmed_devices": [
-        "First-floor half bath lighting switches"
-      ],
       "notes": "Original label also mentions kitchen lights; those are confirmed on #9, #12 and #13.",
       "display_groups": {
         "switch": [
@@ -331,22 +257,7 @@
       "amps": 15,
       "label": "Family / kitchen table lights",
       "category": "lighting",
-      "devices": [
-        "Kitchen table chandelier",
-        "Family room main recessed lights",
-        "Family room ceiling fan motor and light",
-        "Family room fireplace accent lights",
-        "Exterior outlet beside slider"
-      ],
-      "verified": false,
       "original_label": "Family / kitchen lights",
-      "confirmed_devices": [
-        "Kitchen table chandelier",
-        "Family room main recessed lights",
-        "Family room ceiling fan motor and light",
-        "Family room fireplace accent lights",
-        "Exterior outlet beside slider"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [
@@ -395,14 +306,7 @@
       "amps": 20,
       "label": "Microwave",
       "category": "appliance",
-      "devices": [
-        "Kitchen microwave"
-      ],
-      "verified": false,
       "original_label": "Family room plugs",
-      "confirmed_devices": [
-        "Kitchen microwave"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [],
@@ -419,8 +323,6 @@
       "amps": 15,
       "label": "Burner",
       "category": "hvac",
-      "devices": [],
-      "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -434,42 +336,9 @@
       "amps": 15,
       "label": "Garage / kitchen / family / exterior",
       "category": "mixed",
-      "devices": [
-        "Main kitchen recessed lights including two by refrigerator",
-        "Recessed lights over sink",
-        "Main upper and lower cabinet lights",
-        "Laundry room light",
-        "Garage interior lights",
-        "Front garage exterior lights",
-        "Side garage door exterior light",
-        "Both garage door openers",
-        "Garage Ring camera and switch",
-        "Back deck lights",
-        "Backyard Ring camera",
-        "Family room wall outlets",
-        "Basement TV room main recessed lights",
-        "Basement walkout exterior light and switch"
-      ],
-      "verified": false,
       "original_label": "Garage lights",
       "status": "Tested loads; other loads possible",
-      "confirmed_devices": [
-        "Main kitchen recessed lights including two by refrigerator",
-        "Recessed lights over sink",
-        "Main upper and lower cabinet lights",
-        "Laundry room light",
-        "Garage interior lights",
-        "Front garage exterior lights",
-        "Side garage door exterior light",
-        "Both garage door openers",
-        "Garage Ring camera and switch",
-        "Back deck lights",
-        "Backyard Ring camera",
-        "Family room wall outlets",
-        "Basement TV room main recessed lights",
-        "Basement walkout exterior light and switch"
-      ],
-      "notes": "Backyard Ring camera also has a control switch in master bedroom; wiring there not tested. Kitchen: under-sink left box controls sink and main recessed lights; under-sink right box controls upper and lower cabinet lights. Wireless Picos control lighting groups, not branch wiring.",
+      "notes": "The Backyard Ring camera's second three-way switch, in the master bedroom, was not tested. Kitchen: under-sink left box controls sink and main recessed lights; under-sink right box controls upper and lower cabinet lights. Wireless Picos control lighting groups, not branch wiring.",
       "display_groups": {
         "switch": [
           "Main kitchen recessed lights including two by refrigerator",
@@ -571,20 +440,7 @@
       "amps": 15,
       "label": "Dining / hall / kitchen lighting",
       "category": "lighting",
-      "devices": [
-        "Dining room chandelier and recessed lights",
-        "Back hallway lights",
-        "Kitchen island recessed lights",
-        "Upper and lower cabinet lights by refrigerator"
-      ],
-      "verified": false,
       "original_label": "Dining / kitchen lights",
-      "confirmed_devices": [
-        "Dining room chandelier and recessed lights",
-        "Back hallway lights",
-        "Kitchen island recessed lights",
-        "Upper and lower cabinet lights by refrigerator"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [
@@ -631,29 +487,6 @@
       "amps": 15,
       "label": "Living / foyer / basement",
       "category": "mixed",
-      "devices": [
-        "Living room lights and four wall outlets",
-        "Garage entry hallway outlet",
-        "Foyer chandelier",
-        "Front door exterior lights",
-        "Left front exterior outlet (switched Christmas lights; facing out)",
-        "Basement front bar outlets",
-        "Recessed lights between bar and glass shelves",
-        "Gym main ceiling lights",
-        "Basement hallway lights"
-      ],
-      "verified": false,
-      "confirmed_devices": [
-        "Living room lights and four wall outlets",
-        "Garage entry hallway outlet",
-        "Foyer chandelier",
-        "Front door exterior lights",
-        "Left front exterior outlet (switched Christmas lights; facing out)",
-        "Basement front bar outlets",
-        "Recessed lights between bar and glass shelves",
-        "Gym main ceiling lights",
-        "Basement hallway lights"
-      ],
       "status": "Tested loads; other loads possible",
       "original_label": "Living room / foyer / entry",
       "display_groups": {
@@ -725,8 +558,6 @@
       "amps": 15,
       "label": "Basement air handler",
       "category": "hvac",
-      "devices": [],
-      "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -740,20 +571,7 @@
       "amps": 15,
       "label": "GFI / networking / exterior",
       "category": "outlets",
-      "devices": [
-        "Breaker closet outlets",
-        "Internet and home networking equipment",
-        "Basement front lounge front wall outlets",
-        "Right front exterior outlet (unswitched; facing out)"
-      ],
-      "verified": false,
       "original_label": "Panel GFI / outside",
-      "confirmed_devices": [
-        "Breaker closet outlets",
-        "Internet and home networking equipment",
-        "Basement front lounge front wall outlets",
-        "Right front exterior outlet (unswitched; facing out)"
-      ],
       "status": "Tested loads; other loads possible",
       "notes": "Critical: switching off interrupts Internet and networking; cameras may lose connectivity without losing electrical power. Sticky note: Outside Right; facing out front door.",
       "display_groups": {
@@ -775,14 +593,7 @@
       "amps": 20,
       "label": "Garbage disposal",
       "category": "appliance",
-      "devices": [
-        "Kitchen garbage disposal"
-      ],
-      "verified": false,
       "original_label": "Dishwasher",
-      "confirmed_devices": [
-        "Kitchen garbage disposal"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [],
@@ -799,9 +610,7 @@
       "amps": 20,
       "label": "Spa",
       "category": "specialty",
-      "devices": [],
-      "verified": false,
-      "notes": "Likely master bathroom Jacuzzi; deferred.",
+      "notes": "Likely master bathroom Jacuzzi; untested.",
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -815,16 +624,7 @@
       "amps": 20,
       "label": "Fridge-area / island outlets",
       "category": "outlets",
-      "devices": [
-        "Under-cabinet power strips by refrigerator",
-        "Island outlet"
-      ],
-      "verified": false,
       "original_label": "Kitchen plugs",
-      "confirmed_devices": [
-        "Under-cabinet power strips by refrigerator",
-        "Island outlet"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [],
@@ -842,18 +642,7 @@
       "amps": 20,
       "label": "Bathroom GFCI outlets",
       "category": "outlets",
-      "devices": [
-        "First-floor half bath GFCI outlet",
-        "Second-floor kids shared bathroom outlets",
-        "Master bathroom outlets"
-      ],
-      "verified": false,
       "original_label": "Bath GFI plugs",
-      "confirmed_devices": [
-        "First-floor half bath GFCI outlet",
-        "Second-floor kids shared bathroom outlets",
-        "Master bathroom outlets"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [],
@@ -872,10 +661,6 @@
       "amps": 20,
       "label": "Washer",
       "category": "appliance",
-      "devices": [
-        "Washer"
-      ],
-      "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -892,16 +677,7 @@
       "amps": 20,
       "label": "Dinette / dining side outlets",
       "category": "outlets",
-      "devices": [
-        "Kitchen table wall outlets",
-        "Both dining room side exterior wall outlets"
-      ],
-      "verified": false,
       "original_label": "Dinette",
-      "confirmed_devices": [
-        "Kitchen table wall outlets",
-        "Both dining room side exterior wall outlets"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [],
@@ -919,16 +695,7 @@
       "amps": 20,
       "label": "Kitchen bar outlets",
       "category": "outlets",
-      "devices": [
-        "Outlet at end of sink bar",
-        "Power strip under bar facing family room"
-      ],
-      "verified": false,
       "original_label": "Kitchen plugs",
-      "confirmed_devices": [
-        "Outlet at end of sink bar",
-        "Power strip under bar facing family room"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [],
@@ -947,8 +714,6 @@
       "amps": 30,
       "label": "A/C condenser - first floor",
       "category": "hvac",
-      "devices": [],
-      "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -962,16 +727,7 @@
       "amps": 20,
       "label": "Main cabinet / pantry outlets",
       "category": "outlets",
-      "devices": [
-        "Main under-cabinet power strips",
-        "Pantry outlet"
-      ],
-      "verified": false,
       "original_label": "Kitchen plugs",
-      "confirmed_devices": [
-        "Main under-cabinet power strips",
-        "Pantry outlet"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [],
@@ -989,14 +745,7 @@
       "amps": 20,
       "label": "Range hood",
       "category": "appliance",
-      "devices": [
-        "Range hood fan and light"
-      ],
-      "verified": false,
       "original_label": "Microwave",
-      "confirmed_devices": [
-        "Range hood fan and light"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [],
@@ -1014,8 +763,6 @@
       "amps": 30,
       "label": "A/C condenser - second floor",
       "category": "hvac",
-      "devices": [],
-      "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -1029,14 +776,7 @@
       "amps": 20,
       "label": "Kitchen refrigerator",
       "category": "appliance",
-      "devices": [
-        "Kitchen refrigerator"
-      ],
-      "verified": false,
       "original_label": "Fridge plug",
-      "confirmed_devices": [
-        "Kitchen refrigerator"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [],
@@ -1053,18 +793,7 @@
       "amps": 20,
       "label": "Dining room outlets",
       "category": "outlets",
-      "devices": [
-        "Front exterior wall outlet",
-        "Wall behind foyer coat closet outlet",
-        "Wall dividing dining room and kitchen outlet"
-      ],
-      "verified": false,
       "original_label": "Dining plugs",
-      "confirmed_devices": [
-        "Front exterior wall outlet",
-        "Wall behind foyer coat closet outlet",
-        "Wall dividing dining room and kitchen outlet"
-      ],
       "status": "Tested loads; other loads possible",
       "notes": "Newer Eaton 20A AFCI, per homeowner.",
       "display_groups": {
@@ -1084,22 +813,7 @@
       "amps": 20,
       "label": "Gym / beverage nook / closets",
       "category": "mixed",
-      "devices": [
-        "Gym wall outlets",
-        "Gym oil tank closet light",
-        "Beverage nook left outlet",
-        "Mini refrigerator under beverage counter",
-        "Closet light at end of basement hallway"
-      ],
-      "verified": false,
       "original_label": "Gym",
-      "confirmed_devices": [
-        "Gym wall outlets",
-        "Gym oil tank closet light",
-        "Beverage nook left outlet",
-        "Mini refrigerator under beverage counter",
-        "Closet light at end of basement hallway"
-      ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
         "switch": [
@@ -1135,10 +849,6 @@
       "amps": 30,
       "label": "Dryer",
       "category": "appliance",
-      "devices": [
-        "Dryer"
-      ],
-      "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -1155,40 +865,9 @@
       "amps": 15,
       "label": "Basement bar / rooms / lounge",
       "category": "mixed",
-      "devices": [
-        "Two right beverage counter outlets",
-        "Storage closet beside beverage nook light",
-        "Two recessed lights above front lounge couch and outlets above couch",
-        "Under-stair cubby light and outlet",
-        "Rear bar recessed lights and countertop outlets",
-        "Bar pendant lights",
-        "Glass shelf lights and upper and lower outlets",
-        "Tool room/boiler room lights and outlets",
-        "Bar hallway outlets",
-        "Playroom closet light",
-        "Basement bedroom lights and outlets",
-        "Basement hallway outlets",
-        "Basement bathroom lights, outlet, exhaust fan and shower light"
-      ],
-      "verified": false,
       "original_label": "Basement refrigerator / lights",
-      "confirmed_devices": [
-        "Two right beverage counter outlets",
-        "Storage closet beside beverage nook light",
-        "Two recessed lights above front lounge couch and outlets above couch",
-        "Under-stair cubby light and outlet",
-        "Rear bar recessed lights and countertop outlets",
-        "Bar pendant lights",
-        "Glass shelf lights and upper and lower outlets",
-        "Tool room/boiler room lights and outlets",
-        "Bar hallway outlets",
-        "Playroom closet light",
-        "Basement bedroom lights and outlets",
-        "Basement hallway outlets",
-        "Basement bathroom lights, outlet, exhaust fan and shower light"
-      ],
       "status": "Tested loads; other loads possible",
-      "notes": "Originally intended for future full-size refrigerator. Rating discrepancy: homeowner recalls 20A; prior transcription 15A. Verify handle rating.",
+      "notes": "Originally intended for future full-size refrigerator. Rating discrepancy: homeowner recalls 20A; prior transcription 15A. Handle rating unverified.",
       "display_groups": {
         "switch": [
           "Storage closet beside beverage nook light",
@@ -1268,18 +947,11 @@
       "amps": 60,
       "label": "Pool",
       "category": "specialty",
-      "devices": [
-        "60A feeder to pool subpanel"
-      ],
-      "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
         "appliance": []
       },
-      "confirmed_devices": [
-        "60A feeder to pool subpanel"
-      ],
       "status": "Feeder confirmed; branch assignments incomplete"
     },
     {
@@ -1290,10 +962,6 @@
       "amps": 50,
       "label": "Range",
       "category": "appliance",
-      "devices": [
-        "Range"
-      ],
-      "verified": false,
       "display_groups": {
         "switch": [],
         "plug": [],
@@ -1310,18 +978,7 @@
       "amps": 15,
       "label": "Basement TV / corner nook",
       "category": "mixed",
-      "devices": [
-        "Basement TV room wall outlets",
-        "Corner seating nook overhead lights and outlet",
-        "LED accent lighting plugged into corner nook outlet"
-      ],
-      "verified": false,
       "original_label": "Basement TV room",
-      "confirmed_devices": [
-        "Basement TV room wall outlets",
-        "Corner seating nook overhead lights and outlet",
-        "LED accent lighting plugged into corner nook outlet"
-      ],
       "status": "Tested loads; other loads possible",
       "notes": "Earlier gym cubby assignment withdrawn; confirmed on #34.",
       "display_groups": {
@@ -1345,68 +1002,6 @@
     }
   ],
   "version": "14.3",
-  "rooms": {
-    "Basement": [
-      "Gym",
-      "Front area / drink area / panel",
-      "Hallway",
-      "Bedroom",
-      "Full bath",
-      "Hall closet",
-      "Bar / rear food prep / shelves",
-      "Family room",
-      "Tool room/boiler room",
-      "Window seat",
-      "Beverage nook",
-      "Oil tank closet"
-    ],
-    "First floor": [
-      "Garage",
-      "Garage exterior",
-      "Entry hallway",
-      "Laundry",
-      "Pantry",
-      "Half bath",
-      "Kitchen / island / table",
-      "Living room",
-      "Foyer",
-      "Dining room",
-      "Family room",
-      "Back deck",
-      "Front entrance"
-    ],
-    "Second floor": [
-      "Open foyer / stairs / landing",
-      "Madison bedroom",
-      "Jackson bedroom",
-      "Hailey bedroom",
-      "Kids full bath",
-      "Hailey bathroom",
-      "Master bath",
-      "Two walk-in closets",
-      "Master bedroom"
-    ],
-    "Pool house": [
-      "Kitchen",
-      "Storage room",
-      "Exterior bar stools",
-      "Grill slab"
-    ]
-  },
-  "pending": [
-    "Laundry countertop outlet (not on #12; seemed to stay on through every test so far; try #16 or #21)",
-    "Two garage wall outlets, behind the laundry counter and on the living room wall (not on #12), and the garage refrigerator",
-    "Kitchen under-bar outlet: not established whether it shares #23 with the power strip under the bar",
-    "Front bar beverage fridge in the basement (not the beverage nook fridge on #32): try #14 first, which feeds the front bar outlets",
-    "Foyer wall outlet (not on #14)",
-    "Hailey bathroom outlets, if separate from the kids shared bathroom outlets on #20",
-    "Under-stair wall outlet near living room if separate from four tested outlets",
-    "HVAC, boiler and likely Jacuzzi #18: known from the panel label only; testing deferred",
-    "Pool subpanel ratings and individual branch assignments; P4/P6 pool house suspected; P2 unknown; landscape lighting outlet not found yet (perhaps P2; an earlier note said the 4th or 5th breaker)",
-    "Garage entry outer switch order; deck companion; Pico order/programming; Hailey bathroom box",
-    "Master fan motor; smoke detectors; Madison and Hailey bedrooms and closets (#4 suspected); kids bathroom lights and fan; hall closet",
-    "Confirm master hallway walk-in box orientation and replacement completion; front door replacement completion"
-  ],
   "switch_box_groups": [
     {
       "location": "Garage entry",
@@ -1419,16 +1014,16 @@
         {
           "description": "Front exterior garage lights",
           "breaker": 12,
-          "control": "Lutron Diva primary; installed in middle; outer order unknown"
+          "control": "Lutron Diva primary; installed"
         },
         {
           "description": "Back hallway lights",
           "breaker": 13
         }
       ],
-      "order_verified": false,
+      "order_verified": true,
       "floor": "First floor",
-      "notes": "Back Hall living-room-side short wall, right of garage entrance facing garage. Middle Diva confirmed; outer order tentative. Ring single-gang directly above.",
+      "notes": "Back Hall living-room-side short wall, right of garage entrance facing garage. Ring single-gang directly above.",
       "photo_details": [
         {
           "path": "assets/photos/box-0/IMG_8668.jpeg",
@@ -1458,7 +1053,7 @@
       ],
       "order_verified": true,
       "floor": "First floor",
-      "notes": "Side-yard door near front of garage; box to left of door facing outside. Installed per owner; verify operation.",
+      "notes": "Side-yard door near front of garage; box to left of door facing outside. Installed per owner.",
       "photo_details": [
         {
           "path": "assets/photos/box-1/IMG_36049DE9-B96A-41CF-BC09-443BDD288A48.jpeg",
@@ -1481,17 +1076,17 @@
         {
           "description": "Family ceiling spots",
           "breaker": 9,
-          "control": "Three-way; Decora"
+          "control": "Lutron companion three-way"
         },
         {
           "description": "Deck lights",
           "breaker": 12,
-          "control": "Three-way; Decora"
+          "control": "Decora single-pole"
         },
         {
           "description": "Backyard Ring camera",
           "breaker": 12,
-          "control": "Three-way; push"
+          "control": "Manual Decora three-way; other switch in master bedroom"
         }
       ],
       "order_verified": true,
@@ -1529,7 +1124,7 @@
         3
       ],
       "floor": "First floor",
-      "notes": "Right of 4-foot kitchen opening. V13 slot order retained; earlier owner description differed, so verify physical order.",
+      "notes": "Right of 4-foot kitchen opening. Switch order not confirmed.",
       "photo_details": []
     },
     {
@@ -1562,12 +1157,12 @@
         {
           "description": "Left exterior outlet (switched Christmas lights; facing out front door)",
           "breaker": 14,
-          "control": "Wemo; replacement planned, receptacle-rated on/off only"
+          "control": "Lutron Caseta Diva smart dimmer"
         },
         {
           "description": "Front exterior lights",
           "breaker": 14,
-          "control": "Wemo; Diva replacement planned"
+          "control": "Lutron Caseta Diva smart dimmer"
         },
         {
           "description": "Foyer chandelier",
@@ -1576,7 +1171,7 @@
       ],
       "order_verified": true,
       "floor": "First floor",
-      "notes": "Front wall, left of front door when facing outside (right on plan). Replacement completion not confirmed.",
+      "notes": "Front wall, left of front door when facing outside (right on plan). The left switch is a dimmer on an outlet, which dimmers aren't rated for.",
       "photo_details": [
         {
           "path": "assets/photos/box-5/IMG_1D2CBE2A-2F11-4911-9167-372A6C79DE9F.webp",
@@ -1591,22 +1186,22 @@
         {
           "description": "Kitchen table chandelier",
           "breaker": 9,
-          "control": "Three-way smart dimmer"
+          "control": "Lutron Caseta Diva smart dimmer, three-way"
         },
         {
           "description": "Family ceiling spots",
           "breaker": 9,
-          "control": "Three-way dimmer"
+          "control": "Lutron Caseta Diva smart dimmer, three-way"
         },
         {
           "description": "Fireplace accent lights",
           "breaker": 9,
-          "control": "“2 way dim” (source wording); smart optional"
+          "control": "Manual Decora dimmer"
         },
         {
           "description": "Ceiling fan light",
           "breaker": 9,
-          "control": "Three-way smart dimmer"
+          "control": "Manual Decora dimmer"
         }
       ],
       "order_verified": false,
@@ -1616,9 +1211,9 @@
         7,
         9
       ],
-      "order_note": "Listed order inferred; confirm physical left-to-right order.",
+      "order_note": "Listed order inferred, not confirmed.",
       "floor": "First floor",
-      "notes": "Fireplace wall near kitchen opening, on kitchen side of nearby window.",
+      "notes": "Fireplace wall near kitchen opening, on kitchen side of nearby window. Switch types are from the owner's memory, not checked at the box.",
       "photo_details": []
     },
     {
@@ -1626,12 +1221,13 @@
       "gangs": 1,
       "functions": [
         {
-          "description": "Backyard Ring camera (associated; wiring unverified)",
+          "description": "Backyard Ring camera",
           "breaker": null,
-          "load_breaker": 12
+          "load_breaker": 12,
+          "control": "Manual Decora three-way; other switch by family room slider"
         }
       ],
-      "order_verified": false,
+      "order_verified": true,
       "floor": "Second floor",
       "order_note": "Single switch left of rear windows.",
       "photo_details": []
@@ -1664,7 +1260,7 @@
         {
           "description": "Ceiling fan motor",
           "breaker": 9,
-          "control": "Lutron smart fan switch planned"
+          "control": "No smart control installed; type not verified"
         }
       ],
       "source": "Wiring Photos.pdf pp. 8–9",
@@ -1741,7 +1337,7 @@
       "floor": "First floor",
       "location": "Kitchen / pantry junction",
       "gangs": 2,
-      "order_verified": false,
+      "order_verified": true,
       "functions": [
         {
           "description": "Main and refrigerator upper / lower cabinet lights",
@@ -1764,7 +1360,7 @@
           "control": "Manual three-way"
         }
       ],
-      "order_note": "Picos are left of wired box; their relative order unknown. Wired left island, right hall.",
+      "order_note": "Two Picos to the left of the wired box: cabinet lights, then recessed lights. Wired switches: island, then hall.",
       "notes": "Two wireless Picos mounted left of two wired switches. Picos control loads, not branch wiring.",
       "photo_details": []
     },
@@ -1785,8 +1381,8 @@
           "control": "Lutron Caseta Diva smart dimmer"
         }
       ],
-      "order_note": "Retain existing controls; physical gang arrangement unknown.",
-      "notes": "Left physical box; internal switch order not verified.",
+      "order_note": "Physical gang arrangement unknown.",
+      "notes": "Left physical box; internal switch order not verified. Kitchen light junctions are above the first recessed spotlight to the right of the sink (Wiring Photos.pdf pp. 11–13); conductors not verified.",
       "photo_details": []
     },
     {
@@ -1806,8 +1402,8 @@
           "control": "Lutron Caseta Diva smart dimmer"
         }
       ],
-      "order_note": "Retain existing controls; physical gang arrangement unknown.",
-      "notes": "Owner corrected to opposite cabinet on plan. Latest report: two controls; older inventory listed separate upper/lower controls. Confirm exact arrangement and order.",
+      "order_note": "Physical gang arrangement unknown.",
+      "notes": "Two controls. Exact arrangement and order not confirmed.",
       "photo_details": []
     },
     {
@@ -1890,21 +1486,20 @@
       "floor": "Second floor",
       "location": "Far end of master hallway",
       "gangs": 2,
-      "order_verified": false,
+      "order_verified": true,
       "functions": [
-        {
-          "description": "Master hallway lights",
-          "breaker": 1,
-          "control": "Three-way"
-        },
         {
           "description": "Walk-in closet light",
           "breaker": 1,
-          "control": "Wired switch"
+          "control": "Manual Decora"
+        },
+        {
+          "description": "Master hallway lights",
+          "breaker": 1,
+          "control": "Manual Decora three-way"
         }
       ],
       "order_note": "",
-      "notes": "Tentative left hallway, right walk-in closet. Manual Decora replacement planned; completion not reported.",
       "photo_details": [
         {
           "path": "assets/photos/box-20/IMG_8711.jpeg",
@@ -2130,7 +1725,7 @@
         {
           "description": "Reserved for fan · No fan installed",
           "breaker": null,
-          "control": "Unused; wiring unverified",
+          "control": "Unused; not connected",
           "position": "Right"
         }
       ],
@@ -2393,16 +1988,16 @@
           "description": "Exhaust fan",
           "breaker": 34,
           "control": "Wired switch",
-          "position": "Position TBD"
+          "position": "Order unknown"
         },
         {
           "description": "Shower light",
           "breaker": 34,
           "control": "Wired switch",
-          "position": "Position TBD"
+          "position": "Order unknown"
         }
       ],
-      "order_note": "Right of the door. Fan and shower light share one fixture. Verify the order of the last two switches.",
+      "order_note": "Right of the door. Fan and shower light share one fixture. Order of the last two switches not confirmed.",
       "photo_details": []
     },
     {
@@ -2526,11 +2121,6 @@
       "order_note": "On the short return beside the TV. The LED strip uses the nook outlet."
     }
   ],
-  "wiring_reference": {
-    "source": "Wiring Photos.pdf",
-    "kitchen_junction": "Above first recessed spotlight to right of sink (pp. 11–13); conductor assignments not verified",
-    "orientation": "Left/right facing switch box; front exterior outlets facing out front door"
-  },
   "pool_subpanel": {
     "feeder": [
       36,
@@ -2576,93 +2166,6 @@
       }
     ]
   },
-  "control_relationships": [
-    {
-      "load": "Living room lights",
-      "locations": "Foyer two-gang left / back hall single",
-      "breaker": 14
-    },
-    {
-      "load": "Dining chandelier",
-      "locations": "Dining three-gang middle / foyer single",
-      "breaker": 13
-    },
-    {
-      "load": "Kitchen table chandelier",
-      "locations": "Dining three-gang left / family main box",
-      "breaker": 9
-    },
-    {
-      "load": "Family recessed",
-      "locations": "Family main box / slider left",
-      "breaker": 9
-    },
-    {
-      "load": "Backyard Ring",
-      "locations": "Slider right / master bedroom",
-      "breaker": 12
-    },
-    {
-      "load": "Foyer chandelier",
-      "locations": "Front door / kitchen entrance / upstairs landing",
-      "breaker": 14
-    },
-    {
-      "load": "Island recessed",
-      "locations": "Kitchen foyer entrance / pantry junction",
-      "breaker": 13
-    },
-    {
-      "load": "Landing sconces",
-      "locations": "Living room / upstairs landing / master entrance",
-      "breaker": 6
-    },
-    {
-      "load": "Master hall",
-      "locations": "Master entrance / far end",
-      "breaker": 1
-    },
-    {
-      "load": "Basement main lights",
-      "locations": "Top of stairs / bar hallway entrance",
-      "breaker": 7
-    },
-    {
-      "load": "Bar hallway recessed",
-      "locations": "Bar hallway entrance / family room entrance",
-      "breaker": 14
-    },
-    {
-      "load": "Basement family recessed",
-      "locations": "Family room entrance / walkout door",
-      "breaker": 12
-    },
-    {
-      "load": "Garage door exterior lights",
-      "locations": "Garage entry middle / garage far side left",
-      "breaker": 12
-    },
-    {
-      "load": "Garage ceiling lights",
-      "locations": "Garage entry outer switch (position unknown) / garage far side right",
-      "breaker": 12
-    },
-    {
-      "load": "Refrigerator recessed — wireless controls",
-      "locations": "Kitchen / pantry junction / Refrigerator — left cabinet on plan, hidden Diva box",
-      "breaker": 12
-    },
-    {
-      "load": "Cabinet lighting — wireless controls",
-      "locations": "Kitchen / pantry junction / Refrigerator — left cabinet on plan, hidden Diva box / Under sink — right hidden Diva box / Under sink — right hidden Diva box",
-      "breaker": "12 + 13"
-    },
-    {
-      "load": "Back Hall and Pantry Hall lights",
-      "locations": "Kitchen / pantry junction / Garage entry",
-      "breaker": 13
-    }
-  ],
   "highlight_groups": [
     {
       "name": "Living room lights",
@@ -2785,7 +2288,7 @@
         },
         {
           "box": 20,
-          "slot": 0
+          "slot": 1
         }
       ]
     },
@@ -2923,7 +2426,7 @@
       "members": [
         {
           "box": 20,
-          "slot": 1
+          "slot": 0
         }
       ]
     },
@@ -3252,7 +2755,6 @@
       "name": "Window seat · Two recessed lights"
     }
   ],
-  "breaker_impact_highlighting": true,
   "room_index": [
     {
       "floor": "First floor",
@@ -3984,33 +3486,9 @@
     },
     {
       "floor": "First floor",
-      "room": "Laundry",
-      "type": "plug",
-      "label": "Outlet(s) - unidentified",
-      "breaker": null,
-      "status": "Unknown"
-    },
-    {
-      "floor": "First floor",
-      "room": "Garage",
-      "type": "plug",
-      "label": "Outlet(s) - unidentified",
-      "breaker": null,
-      "status": "Unknown"
-    },
-    {
-      "floor": "First floor",
       "room": "Foyer",
       "type": "plug",
-      "label": "Outlet(s) - unidentified",
-      "breaker": null,
-      "status": "Unknown"
-    },
-    {
-      "floor": "Second floor",
-      "room": "Hailey bathroom",
-      "type": "plug",
-      "label": "Outlet(s) - unidentified",
+      "label": "Foyer wall outlet",
       "breaker": null,
       "status": "Unknown"
     },
@@ -4226,138 +3704,22 @@
       "label": "Lamp on Lutron smart plug",
       "breaker": 14,
       "status": "Mapped circuit; individual outlet not retested"
-    }
-  ],
-  "features_v12": [
-    "multi-breaker impact",
-    "room directory",
-    "relationship diagrams",
-    "replacement tracker"
-  ],
-  "replacement_tracker": [
-    {
-      "label": "Front exterior lights",
-      "box": 5,
-      "planned": "Lutron compatible control",
-      "status": "Verify current status"
     },
     {
-      "label": "Left exterior switched outlet",
-      "box": 5,
-      "planned": "Receptacle-rated on/off switch, not dimmer",
-      "status": "Verify current status"
+      "floor": "First floor",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Under-bar outlet",
+      "breaker": null,
+      "status": "Unknown"
     },
     {
-      "label": "Hidden kitchen Divas",
-      "box": 14,
-      "planned": "Retain",
-      "status": "Retain"
-    },
-    {
-      "label": "Kitchen Picos",
-      "box": 13,
-      "planned": "More granular programming",
-      "status": "Planned"
-    },
-    {
-      "label": "Garage exterior primary",
-      "box": 0,
-      "planned": "Lutron Diva",
-      "status": "Installed"
-    },
-    {
-      "label": "Garage exterior companion",
-      "box": 1,
-      "planned": "Lutron wired companion",
-      "status": "Installed"
-    },
-    {
-      "label": "Garage side light",
-      "box": 1,
-      "planned": "Lutron Diva",
-      "status": "Installed"
-    },
-    {
-      "label": "Master fan light",
-      "box": 22,
-      "planned": "Caseta Diva",
-      "status": "Installed"
-    },
-    {
-      "label": "Master recessed",
-      "box": 22,
-      "planned": "Relocated manual dimmer",
-      "status": "Installed"
-    },
-    {
-      "label": "Master alcove",
-      "box": 22,
-      "planned": "Manual Decora",
-      "status": "Installed"
-    },
-    {
-      "label": "Small closet",
-      "box": 21,
-      "planned": "Manual Decora; pigtail",
-      "status": "Installed"
-    },
-    {
-      "label": "Master hallway and walk-in",
-      "box": 20,
-      "planned": "Manual Decora",
-      "status": "Planned"
-    }
-  ],
-  "spatial_notes": [
-    "Jackson rear left above kitchen/table; Madison front left above dining; Hailey front right above living room; open foyer between front bedrooms.",
-    "Landing approximately six feet wide; next to Jackson: hall closet, kids full bath, master entrance. Master hall first left bath, second left walk-in closet, opposite closet; bedroom front to back over garage.",
-    "First floor reviewed: family room extension and deck; kitchen half-hexagonal 3-foot table alcove, 8-foot opening, 4-foot clearance to bar, three stools, L cabinets and horizontal island; refrigerator shifted toward foyer. Pantry Hall 6-foot passage between bifold doors, half bath behind, laundry right. Dining 4-foot kitchen opening and 6-foot foyer opening. Foyer 36-inch opening adjacent dining wall; basement stair door opposite kitchen controls; coat closet 3 x 4 ft. Living room open to foyer and 6-foot Back Hall opening. Garage side door and lighting as shown.",
-    "Second floor: Jackson and Madison right walls aligned, both doors open from landing; no room over family room. Master bedroom over garage. Basement no area under garage; family room directly below first-floor family room. Basement internal walls deferred.",
-    "Kitchen: nine recessed lights (main 3, fridge 2, sink 2, island 2), chandelier, separate hardwired dimmers and wireless Pico groupings; app scenes/schedules unspecified."
-  ],
-  "features_v14": [
-    "Interactive floor plans",
-    "Visual switch details",
-    "Before/after photo galleries",
-    "Editable provisional marker positions",
-    "Shared breaker/control highlighting"
-  ],
-  "basement_history": {
-    "v14.2": "Tool room, storage and boiler room are one space behind the built-ins. #34 serves lighting and outlets there. Gym closet holds the oil tank only. Its light is #32. No boiler equipment assignment.",
-    "original_box_37": {
       "floor": "Basement",
-      "location": "Boiler room",
-      "gangs": 1,
-      "order_verified": true,
-      "functions": [
-        {
-          "description": "Light",
-          "breaker": 34,
-          "control": "Wired switch"
-        }
-      ],
-      "order_note": "",
-      "photo_details": []
-    },
-    "original_box_45": {
-      "floor": "Basement",
-      "location": "Basement bathroom",
-      "gangs": 2,
-      "order_verified": true,
-      "functions": [
-        {
-          "description": "Sink light",
-          "breaker": 34,
-          "control": "Wired switch"
-        },
-        {
-          "description": "Shower light / fan combo",
-          "breaker": 34,
-          "control": "Wired switch"
-        }
-      ],
-      "order_note": "",
-      "photo_details": []
+      "room": "Bar",
+      "type": "appliance",
+      "label": "Front bar beverage fridge",
+      "breaker": null,
+      "status": "Unknown"
     }
-  }
+  ]
 }

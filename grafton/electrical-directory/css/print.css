@@ -171,12 +171,8 @@
   #print-list p {
     margin: 0 0 2px;
   }
-  #print-pending {
-    margin: 0;
-    padding-left: 18px;
+  .print-floor {
+    margin: 0 0 4px;
     font-size: 9pt;
-  }
-  #print-pending li {
-    break-inside: avoid;
   }
 }
