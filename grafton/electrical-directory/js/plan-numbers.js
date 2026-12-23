@@ -40,6 +40,12 @@ function overlap(p, q) {
 const distance = (p, q) =>
   Math.hypot(Math.max(0, Math.abs(p.x - q.x) - p.a - q.a), Math.max(0, Math.abs(p.y - q.y) - p.b - q.b));
 
+/** How easily a number at `p` is taken for that of device `d`, which has another one. Worst right above or below it. */
+function misread(p, d) {
+  const closeness = Math.max(0, 1 - distance(p, d) / 6);
+  return closeness * (Math.abs(p.x - d.x) < p.a + d.a ? 6 : 3);
+}
+
 /** Places around a device for a number, the preferred ones first. */
 function places({ x, y, a, b }, [w, h]) {
   const found = [];
@@ -68,7 +74,7 @@ function places({ x, y, a, b }, [w, h]) {
 /**
  * Centre of each number: near its own device, and off other numbers, devices and room names where there is room.
  *   numbers: [{ text, device }]
- *   devices: boxes of every device on the floor, including those in `numbers`
+ *   devices: boxes of every device on the floor, including those in `numbers`, each with the `text` of its number
  *   words:   boxes of the names drawn on the plan
  */
 export function placeNumbers(numbers, devices, words, size, [width, height]) {
@@ -81,7 +87,8 @@ export function placeNumbers(numbers, devices, words, size, [width, height]) {
         let cost = p.cost + (outside ? 100 : 0);
         for (const d of others) {
           cost += 12 * overlap(p, d);
-          if (distance(p, d) < own + 0.5) cost += 1; // could be read as the other device's number
+          if (distance(p, d) < own + 0.5) cost += 1;
+          if (d.text !== text) cost += misread(p, d);
         }
         for (const w of words) cost += 5 * overlap(p, w);
         return { ...p, cost };
@@ -92,15 +99,14 @@ export function placeNumbers(numbers, devices, words, size, [width, height]) {
   const near = numbers.map((n, i) =>
     numbers.flatMap((m, j) => (i !== j && distance(n.device, m.device) < size * 8 ? [j] : [])),
   );
-  // Numbers side by side need a gap, or "34" and "34" read as "3434".
-  const clash = (p, other) => overlap({ ...p, a: p.a + 1.5, b: p.b + 0.5 }, other);
+  // Numbers close together need a gap, or "34" and "34" read as "3434", and "12" above "9" as one label.
+  const clash = (p, other) => {
+    const touching = overlap({ ...p, a: p.a + size * 0.18, b: p.b + size * 0.18 }, other);
+    return touching ? 6 + 20 * touching : overlap({ ...p, b: p.b + size * 0.6 }, other) && 2;
+  };
   for (let round = 0; round < 8; round++)
     options.forEach((o, i) => {
-      const total = (p) =>
-        near[i].reduce((sum, j) => {
-          const c = clash(p, chosen[j]);
-          return sum + (c && 6 + 20 * c);
-        }, p.cost);
+      const total = (p) => near[i].reduce((sum, j) => sum + clash(p, chosen[j]), p.cost);
       chosen[i] = o.reduce((best, p) => (total(p) < total(best) ? p : best), chosen[i]);
     });
   return chosen;

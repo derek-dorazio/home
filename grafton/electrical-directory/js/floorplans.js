@@ -712,7 +712,7 @@ export function initFloorPlans(data, index) {
       return { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, a: (q.x - p.x) / 2, b: (q.y - p.y) / 2 };
     };
     obstacles = {
-      devices: icons.map(({ icon }) => boxIn(icon)),
+      devices: icons.map(({ m, icon }) => ({ ...boxIn(icon), text: numberText(data, floor, parts(m)) })),
       words: [...base.querySelectorAll("text")].map(boxIn),
     };
     const everything = q("plan-breakers").checked;
