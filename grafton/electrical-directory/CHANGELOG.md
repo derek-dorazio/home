@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Pool branch P2 is listed as unknown instead of tentatively landscape lighting, because no record says so. Searching "landscape" still finds it as a possibility (#56).
 - Both garage door openers are confirmed on #12: neither door opened while the owner had the garage lights' circuit off (#29). The outstanding investigations say more about the laundry, garage and under-bar outlets, the front bar beverage fridge and the pool's landscape lighting.
 - Circuit cards and the impact panel no longer list what is *not* on a circuit; each device is recorded on its own circuit only. Warnings about switch boxes with more than one breaker stay. Breakers already ruled out for a device that is still unknown are in the outstanding investigations (#20).
 - The deck outlet by the slider is on #9, with the family room recessed lights; the owner confirmed it when rewiring it.
