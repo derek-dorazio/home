@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Both garage door openers are confirmed on #12: neither door opened while the owner had the garage lights' circuit off (#29). The outstanding investigations say more about the laundry, garage and under-bar outlets and the pool's landscape lighting.
+- Both garage door openers are confirmed on #12: neither door opened while the owner had the garage lights' circuit off (#29). The outstanding investigations say more about the laundry, garage and under-bar outlets, the front bar beverage fridge and the pool's landscape lighting.
 - Circuit cards and the impact panel no longer list what is *not* on a circuit; each device is recorded on its own circuit only. Warnings about switch boxes with more than one breaker stay. Breakers already ruled out for a device that is still unknown are in the outstanding investigations (#20).
 - The deck outlet by the slider is on #9, with the family room recessed lights; the owner confirmed it when rewiring it.
 - Outdated unknowns: the master hallway lights show #1 in the multi-location table. The washer (#21), dryer (#33/35) and range (#37/39) are confirmed by the owner from the panel label, and say that they were not tested. The outstanding investigations no longer list settled rooms and now include unknown devices that were missing.
