@@ -804,7 +804,7 @@
         "id": "first-floor-67",
         "kind": "plug",
         "label": "Under-bar power strip",
-        "x": 159,
+        "x": 173,
         "y": 214,
         "breaker": 23,
         "load": "Power strip under bar facing family room",
