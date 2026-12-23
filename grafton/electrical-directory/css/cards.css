@@ -29,23 +29,32 @@
   color: var(--accent);
   font-size: 13px;
 }
+.loadgroup ul {
+  margin: 0;
+  padding-left: 18px;
+}
 .load {
-  display: flex;
-  gap: 7px;
-  align-items: flex-start;
-  padding: 3px 0;
+  padding: 1px 0;
   font-size: 13px;
 }
-.bolt {
+.load::marker {
   color: var(--accent);
-  width: 15px;
-  height: 17px;
 }
-.gangrefs {
+.load small {
+  display: block;
   font-size: 12px;
-  border-top: 1px solid #dbe3eb;
-  padding-top: 8px;
-  margin-top: 10px;
+  color: #536477;
+}
+.load small a {
+  font-weight: 400;
+}
+.loadbox + .loadbox {
+  margin-top: 8px;
+}
+.loadbox h5 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
 }
 .ganggrid {
   display: grid;
@@ -84,9 +93,6 @@
 }
 .slot.unknown .ico {
   color: #a52d2d;
-}
-.unverified {
-  color: #64748b;
 }
 @media (max-width: 700px) {
   .ganggrid {
@@ -143,31 +149,6 @@
   color: #64748b;
   font-size: 13px;
 }
-.loadlinkbody {
-  min-width: 0;
-  flex: 1;
-}
-.loadlink {
-  display: block;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.loadlink:hover,
-.loadlocations a:hover {
-  color: #235c90;
-  background: #fff;
-}
-.loadlocations {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  font-size: 11px;
-  margin-top: 3px;
-}
-.loadlocations a {
-  color: #235c90;
-}
 /* Only on screen: paper shows the directory without a selection */
 @media screen {
   .ganggrid article:target {
@@ -204,9 +185,6 @@
   }
   .detailpair article {
     margin: 0;
-  }
-  .loadlocations {
-    font-size: 8pt;
   }
 }
 /* Room for the linked-controls bar or a collapsed side panel above a card that a link leads to. */
