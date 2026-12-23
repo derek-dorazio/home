@@ -56,7 +56,12 @@ export function initFloorPlans(data, index) {
   const byKeyboard = (e) => e.detail === 0 && e.isTrusted;
   const num = (m) => breakerNumbers(m.breaker);
   const poolPart = (m) => (m.pool_breakers.length ? m.pool_breakers.join("/") + " on " : "");
-  const suspicion = (m) => (m.suspected_breaker ? `, #${m.suspected_breaker} suspected` : "");
+  const suspicion = (m) =>
+    m.pool_guess
+      ? `, ${m.pool_guess} suspected`
+      : m.suspected_breaker
+        ? `, #${m.suspected_breaker} suspected`
+        : "";
   function ids(m, f = floor) {
     return [...new Set(parts(m, f).flatMap(singleIds))];
   }
@@ -173,6 +178,7 @@ export function initFloorPlans(data, index) {
     panel.append(
       deviceBreakers(data, f, parts(m, f)),
       ...parts(m, f).flatMap((p) => (p.warning ? [h("p", { class: "warn" }, "⚠ ", p.warning)] : [])),
+      ...parts(m, f).flatMap((p) => (p.gfi_note ? [el("p", p.gfi_note)] : [])),
       el("p", m.status || "Position on the plan is approximate."),
     );
     for (const part of parts(m, f)) {

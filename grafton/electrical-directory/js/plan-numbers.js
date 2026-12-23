@@ -14,7 +14,8 @@ export function numberText(data, floor, parts) {
   const feeds = parts.map((m) => deviceFeed(data, floor, m));
   const list = (key) => [...new Set(feeds.flatMap((f) => f[key]))].sort((a, b) => a - b).join("/");
   const known = list("breakers");
-  if (!known) return list("suspectedBreakers") + "?";
+  const guess = feeds.map((f) => f.poolGuess?.replaceAll(" or ", "/")).find(Boolean) ?? list("suspectedBreakers");
+  if (!known) return guess + "?";
   // The nearest breaker, which is the one to flip: "P8", not the "36" that feeds it
   const near = [...new Set(feeds.flatMap((f) => f.poolBreakers))].join("/") || known;
   const untested = feeds.some((f) => f.labelOnly || f.feedUnverified);

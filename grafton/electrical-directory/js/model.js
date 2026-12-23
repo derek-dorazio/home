@@ -27,6 +27,8 @@ function circuitStatus(circuit, devices, pool) {
 /**
  * The data with these fields added:
  *   devices[]:           `status` "Unknown" without a breaker, `switches` [{ box, slot }], main one first
+ *                        `pool_guess` (such as "P7 or P8", when nobody has checked which),
+ *                        `gfi_note` (the GFI switch it is behind, or what a GFI switch protects),
  *                        and `warning` when it shares a box with a switch on another breaker (its box has one too)
  *   switch box functions: `description`, `breaker` (what the devices it controls are on), or `load_breaker` instead
  *                        when the switch's own feed is unverified, `control` always filled in
@@ -47,13 +49,14 @@ export function buildModel(
   const byId = new Map(rawDevices.map((d) => [d.id, { status: "Unknown", ...d, switches: [] }]));
   const devices = [...byId.values()];
   /** The names of the pool subpanel breakers that some devices are on, such as "P1/2". */
-  const poolNames = (on) => [
-    ...new Set(
-      pool.branches
-        .filter((b) => on.some((d) => d.pool_breaker === b.positions[0]))
-        .map((b) => "P" + b.positions.join("/")),
-    ),
-  ];
+  const poolNames = (on) =>
+    pool.branches
+      .filter((b) => on.some((d) => d.pool_breaker === b.positions[0]))
+      .map((b) => "P" + b.positions.join("/"));
+  /** "P7 or P8" for a device that is on one of them, when nobody has checked which. */
+  for (const d of devices)
+    if (d.suspected_pool_breakers)
+      d.pool_guess = poolNames(d.suspected_pool_breakers.map((n) => ({ pool_breaker: n }))).join(" or ");
 
   const boxes = rawBoxes.map((box) => ({
     ...box,
@@ -79,13 +82,27 @@ export function buildModel(
     names.length ? names.map((p) => `pool breaker ${p}`) : breakerNumbers(breaker).map((n) => "#" + n);
   for (const d of devices.filter((d) => d.in_box != null)) {
     const box = boxes[d.in_box];
-    const own = nearest({ breaker: d.breaker, pool_breakers: poolNames([d]) }).join(" and ") || "an unknown breaker";
-    const others = [...new Set(box.functions.flatMap(nearest))].join(" and ") || "an unknown breaker";
-    if (own === others && own !== "an unknown breaker") continue;
-    const live = "Turning off only one leaves part of the box live.";
-    d.warning = `This is in the same box as a switch on ${others}, but is itself on ${own}. ${live}`;
-    const outlet = `${d.label} is in the same box, on ${own}. The switches are on ${others}. ${live}`;
-    box.warning = [box.warning, outlet].filter(Boolean).join(" ");
+    const own = nearest({ breaker: d.breaker, pool_breakers: poolNames([d]) }).join(" and ");
+    const others = [...new Set(box.functions.flatMap(nearest))].join(" and ");
+    if (own && own === others) continue;
+    const on = (names, guess) =>
+      names ? `on ${names}` : guess ? `on ${guess} (not confirmed)` : "on an unknown breaker";
+    const live = `Turning off only one ${own && others ? "leaves" : "can leave"} part of the box live.`;
+    d.warning = [
+      `This is in the same box as a switch ${on(others)}, but is itself ${on(own, d.pool_guess)}. ${live}`,
+      box.warning,
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const outlet = `${d.label} is in the same box, ${on(own, d.pool_guess)}. The switches are ${on(others)}. ${live}`;
+    box.warning = [outlet, box.warning].filter(Boolean).join(" ");
+  }
+  // What a GFI switch protects, said on both sides, because resetting it brings the power back.
+  for (const gfi of devices) {
+    const covered = devices.filter((d) => d.gfi === gfi.id);
+    if (!covered.length) continue;
+    gfi.gfi_note = `Protects: ${covered.map((d) => d.label).join("; ")}.`;
+    for (const d of covered) d.gfi_note = `Protected by: ${gfi.label}. Check it if this has no power.`;
   }
   const at = ({ box, slot }) => boxes[box].functions[slot];
   for (const d of devices) d.switches.sort((a, b) => rank(at(a)) - rank(at(b)) || a.box - b.box);
@@ -127,6 +144,8 @@ export function buildModel(
       breaker: d.breaker,
       pool_breakers: poolNames([d]),
       warning: d.warning,
+      gfi_note: d.gfi_note,
+      pool_guess: d.pool_guess,
       suspected_breaker: d.suspected_breaker,
       feed_unverified: d.breaker != null && !isConfirmed(d.status),
       ...(main && { group: groups.findIndex((g) => g.device === d.id) }),

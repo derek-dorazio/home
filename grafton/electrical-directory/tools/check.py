@@ -55,7 +55,7 @@ mains = [c["positions"][0] for c in circuits]
 STATUSES = ["Confirmed", "Confirmed by panel label, not tested", "Mapped circuit; individual outlet not retested"]
 for d in devices:
     where = f"device {d['id']}"
-    fields(d, where, ["id", "floor", "room", "type", "label", "breaker"], ["status", "suspected_breaker", "also_called", "pool_breaker", "in_box"])
+    fields(d, where, ["id", "floor", "room", "type", "label", "breaker"], ["status", "suspected_breaker", "also_called", "pool_breaker", "in_box", "gfi", "suspected_pool_breakers"])
     if d["floor"] not in FLOORS:
         fail(f"{where}: unknown floor {d['floor']!r}")
     if d["type"] not in ("switch", "plug", "appliance"):
@@ -75,6 +75,9 @@ for d in devices:
 unique([d["id"] for d in devices], "device ids")
 unique([d["label"] for d in devices], "device labels")
 by_id = {d["id"]: d for d in devices}
+for d in devices:
+    if "gfi" in d and d["gfi"] not in by_id:
+        fail(f"device {d['id']}: gfi {d['gfi']!r} isn't a device")
 
 # A light or fan needs its switch, except where the switch is still unknown (issue #60)
 NO_KNOWN_SWITCH = {"two-recessed-lights-above-front-lounge-couch"}
@@ -91,6 +94,11 @@ for b in pool["branches"]:
     fields(b, f"pool breaker P{b['positions'][0]}", ["positions", "amps"], ["breaker_type", "feeds"])
 unique([p for b in pool["branches"] for p in b["positions"]], "pool breaker positions")
 for d in devices:
+    if "suspected_pool_breakers" in d:
+        if d["breaker"] is not None:
+            fail(f"device {d['id']}: suspected_pool_breakers is only for a device whose breaker is unknown (null)")
+        if not set(d["suspected_pool_breakers"]) <= {b["positions"][0] for b in pool["branches"]}:
+            fail(f"device {d['id']}: suspected_pool_breakers must be first positions of pool breakers")
     if "pool_breaker" in d:
         if d["breaker"] != pool["feeder"][0]:
             fail(f"device {d['id']}: something on a pool breaker is on main breaker {pool['feeder'][0]}")
