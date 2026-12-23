@@ -250,23 +250,22 @@ export function initFloorPlans(data, index) {
     );
     detail.openedBy(opener, moveFocus);
   }
-  /** What a room lists: devices and switch boxes recorded for it, then others drawn inside it on the plan. */
-  function roomItems({ names, bounds }) {
+  /**
+   * What a room lists: the devices and switch boxes recorded for it, then devices without a recorded room whose
+   * drawing is in its area. Those appear in one room only: where most of their markers are.
+   */
+  function roomItems(room) {
     const here = [...index.devices, ...index.boxes].filter((x) => x.floor === floor);
-    const listed = here.filter((x) => names.includes(x.kind === "box" ? x.title : x.room));
-    const inside = ({ x, y }) =>
-      bounds && x >= bounds[0] && x <= bounds[0] + bounds[2] && y >= bounds[1] && y <= bounds[1] + bounds[3];
-    // The areas are drawn generously, so a device of the room next door doesn't count.
-    const elsewhere = new Set(Object.values(plans[floor].view_rooms).flat());
-    const own = (x) => (x.kind === "box" ? x.title : x.room);
-    const drawn = here.filter(
-      (x) =>
-        !elsewhere.has(own(x)) &&
-        x.markers.some((id) => inside(plans[floor].markers.find((m) => m.id === id))),
-    );
+    const listed = here.filter((x) => room.names.includes(x.kind === "box" ? x.title : x.room));
+    const areaOf = (x) => {
+      const names = x.markers.map((id) => areaAt(plans[floor].markers.find((m) => m.id === id))?.name);
+      const count = (name) => names.filter((n) => n === name).length;
+      return names.sort((a, b) => count(b) - count(a))[0];
+    };
+    const drawn = here.filter((x) => x.kind === "device" && !x.room && areaOf(x) === room.name);
     return { listed, drawn };
   }
-  /** List a room's devices in the detail panel. A room is { name, names, bounds }; see roomsOn. */
+  /** List a room's devices in the detail panel. A room is { name, names, areas }; see roomsOn. */
   function showRoom(room, opener, moveFocus) {
     const { listed, drawn } = roomItems(room);
     const list = (title, items) =>
@@ -307,42 +306,54 @@ export function initFloorPlans(data, index) {
       ),
     });
     detail.openedBy(opener, moveFocus);
-    outline(room.bounds);
+    outline(room.areas);
     state();
-    if (room.bounds) showMarker(host.querySelector(".room-picked"));
+    if (room.areas) showMarker(host.querySelector(".room-picked"));
   }
   /** Ring around the room whose devices are listed. */
-  function outline(bounds) {
+  function outline(areas) {
     host.querySelector(".room-picked")?.remove();
-    if (!bounds) return;
-    const [x, y, width, height] = bounds;
-    host
-      .querySelector('[data-layer="electrical"]')
-      .before(svg("rect", { x, y, width, height, rx: 3, class: "room-picked" }));
+    if (!areas) return;
+    const ring = svg("g", { class: "room-picked" });
+    for (const [x, y, width, height] of areas) ring.append(svg("rect", { x, y, width, height, rx: 3 }));
+    host.querySelector('[data-layer="electrical"]').before(ring);
   }
   /**
    * Rooms on a floor: those of the plan, with the room names that the data uses for them (`view_rooms`), then
    * every other room or switch box location in the data, so that nothing is out of reach.
    */
   function roomsOn(f) {
-    const { views, view_rooms: known = {} } = plans[f];
-    const drawn = Object.entries(known).map(([name, names]) => ({ name, names, bounds: views[name] }));
+    const { views, view_rooms: known = {}, room_areas: tight = {} } = plans[f];
+    const drawn = Object.entries(known).map(([name, names]) => ({
+      name,
+      names,
+      areas: tight[name] ?? [views[name]],
+    }));
     const used = new Set(drawn.flatMap((r) => r.names));
     const others = [...index.devices, ...index.boxes]
       .filter((x) => x.floor === f)
       .map((x) => (x.kind === "box" ? x.title : x.room))
       .filter((name) => name && !used.has(name));
-    return [...drawn, ...[...new Set(others)].sort().map((name) => ({ name, names: [name], bounds: null }))];
+    return [...drawn, ...[...new Set(others)].sort().map((name) => ({ name, names: [name], areas: null }))];
   }
-  /** The room at a point of the plan. Areas overlap at the edges, so it is the one the point is most central to. */
-  function roomAt({ clientX, clientY }) {
-    const p = new DOMPoint(clientX, clientY).matrixTransform(host.firstChild.getScreenCTM().inverse());
-    const offCentre = ({ bounds: [x, y, w, h] }) =>
-      Math.max(Math.abs(p.x - x - w / 2) / (w / 2), Math.abs(p.y - y - h / 2) / (h / 2));
-    return roomsOn(floor)
-      .filter((r) => r.bounds && offCentre(r) <= 1)
-      .sort((a, b) => offCentre(a) - offCentre(b))[0];
+  /**
+   * The room at a point of the plan. The areas are drawn generously and overlap: one inside another wins, and
+   * otherwise the one that the point is most central to.
+   */
+  function areaAt({ x, y }) {
+    const offCentre = ([left, top, w, h]) =>
+      Math.max(Math.abs(x - left - w / 2) / (w / 2), Math.abs(y - top - h / 2) / (h / 2));
+    const holds = (a, b) =>
+      a[0] <= b[0] && a[1] <= b[1] && a[0] + a[2] >= b[0] + b[2] && a[1] + a[3] >= b[1] + b[3];
+    const at = roomsOn(floor)
+      .flatMap((room) => (room.areas || []).map((area) => ({ room, area })))
+      .filter(({ area }) => offCentre(area) <= 1);
+    return at
+      .filter((r) => !at.some((inner) => inner !== r && holds(r.area, inner.area)))
+      .sort((a, b) => offCentre(a.area) - offCentre(b.area))[0]?.room;
   }
+  const roomAt = ({ clientX, clientY }) =>
+    areaAt(new DOMPoint(clientX, clientY).matrixTransform(host.firstChild.getScreenCTM().inverse()));
   /** What a marker is and its breaker, for the list of close markers. Says when a part of it has another one. */
   function inShort(m) {
     const kinds = {

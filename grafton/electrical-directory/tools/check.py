@@ -187,6 +187,8 @@ for floor, f in floorplans.items():
     named = [n for names in f["view_rooms"].values() for n in names]
     for v in sorted(set(f["view_rooms"]) - set(f["views"])):
         fail(f"{floor} view_rooms '{v}' isn't one of the views")
+    for v in sorted(set(f.get("room_areas", {})) - set(f["view_rooms"])):
+        fail(f"{floor} room_areas '{v}' isn't one of the view_rooms")
     for n in sorted(set(named) - known):
         fail(f"{floor} view_rooms names '{n}', which is neither a room nor a switch box there")
 
