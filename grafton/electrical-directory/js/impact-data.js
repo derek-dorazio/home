@@ -1,11 +1,13 @@
 // Works out what is mapped to a set of breakers. No DOM access.
 import { breakerNumbers } from "./dom.js";
 
-export const FLOORS = ["First floor", "Second floor", "Basement", "Pool house"];
+const POOL_HOUSE = "Pool house";
+export const FLOORS = ["First floor", "Second floor", "Basement", POOL_HOUSE];
 
 /** How sure we are about a circuit's list. Even tested circuits may feed loads nobody has found yet. */
 export function circuitCertainty({ status = "" }) {
-  if (/other loads possible/i.test(status)) return { level: "partial", text: "Other loads possible" };
+  if (/other loads possible/i.test(status))
+    return { level: "partial", text: "Tested · other loads possible" };
   if (/^confirmed/i.test(status)) return { level: "confirmed", text: "Confirmed" };
   if (status) return { level: "partial", text: status };
   return { level: "untested", text: "Label only, not tested" };
@@ -15,11 +17,17 @@ export function circuitCertainty({ status = "" }) {
  * Everything mapped to the given breakers (main circuit numbers, as strings).
  *   circuits:   the selected circuits, in the order given
  *   floors:     [{ floor, rooms: [{ room, loads: [{ type, label, breakers, tentative }] }],
- *                  boxes: [{ id, location, switches: [{ slot, description, breakers, note, tentative }] }] }]
+ *                  boxes: [{ id, location, note, switches: [{ slot, description, breakers, note, tentative }] }] }]
+ *   labelOnly:  [{ floor, label, breakers }] for floor plan markers placed from a panel label, never tested
  *   exclusions: [{ description, from, actual }] for devices that are NOT on the selected breakers
  */
 export function affectedBy(data, selected) {
+  const pool = data.pool_subpanel;
+  const feeder = String(pool.feeder[0]);
   const on = (value) => breakerNumbers(value).filter((n) => selected.includes(n));
+  // The whole pool house is downstream of the feeder, but which branch feeds what is unknown.
+  const viaPool = (floor, value) =>
+    floor === POOL_HOUSE && !breakerNumbers(value).length && selected.includes(feeder);
   const floors = new Map();
   const floorEntry = (floor) => {
     if (!floors.has(floor)) floors.set(floor, { floor, rooms: new Map(), boxes: [] });
@@ -36,7 +44,12 @@ export function affectedBy(data, selected) {
   }
 
   data.switch_box_groups.forEach((box, id) => {
+    let poolFed = false;
     const switches = box.functions.flatMap((f, slot) => {
+      if (viaPool(box.floor, f.breaker)) {
+        poolFed = true;
+        return [{ slot, description: f.description, breakers: [feeder], note: null, tentative: true }];
+      }
       const wired = on(f.breaker);
       const breakers = wired.length ? wired : on(f.load_breaker);
       if (!breakers.length) return [];
@@ -47,22 +60,29 @@ export function affectedBy(data, selected) {
           : null;
       return [{ slot, description: f.description, breakers, note, tentative: !wired.length }];
     });
-    if (switches.length) floorEntry(box.floor).boxes.push({ id, location: box.location, switches });
+    const note = poolFed ? "fed through the pool subpanel, branch unknown" : null;
+    if (switches.length) floorEntry(box.floor).boxes.push({ id, location: box.location, note, switches });
   });
 
-  const pool = data.pool_subpanel;
-  if (selected.includes(String(pool.feeder[0]))) {
-    const { rooms } = floorEntry("Pool house");
+  if (selected.includes(feeder)) {
+    const { rooms } = floorEntry(POOL_HOUSE);
     rooms.set("Pool subpanel", {
       room: "Pool subpanel",
       loads: pool.branches.map((b) => ({
-        type: "appliance",
+        type: "branch",
         label: `${b.id} ${b.function}`,
-        breakers: [String(pool.feeder[0])],
+        breakers: [feeder],
         tentative: b.status,
       })),
     });
   }
+
+  // Other markers are drawings of loads already listed above (check.py makes sure of it).
+  const labelOnly = Object.entries(data.floorplans).flatMap(([floor, { markers }]) =>
+    markers
+      .filter((m) => m.label_only && on(m.breaker).length)
+      .map((m) => ({ floor, label: m.label, breakers: on(m.breaker) })),
+  );
 
   const circuits = selected.map((n) => data.circuits.find((c) => String(c.positions[0]) === n));
   const exclusions = circuits.flatMap((c) =>
@@ -76,6 +96,7 @@ export function affectedBy(data, selected) {
   return {
     circuits,
     exclusions,
+    labelOnly,
     floors: order.flatMap((name) => {
       const f = floors.get(name);
       if (!f) return [];
