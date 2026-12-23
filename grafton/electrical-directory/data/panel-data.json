@@ -1968,8 +1968,7 @@
           "controls": [
             "backyard-ring-camera"
           ],
-          "control": "Manual Decora three-way",
-          "feed_unverified": true
+          "control": "Manual Decora three-way"
         }
       ]
     },
