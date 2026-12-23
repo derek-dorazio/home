@@ -29,7 +29,7 @@ export function upstreamFeeder({ pool_subpanel: pool }, floor, breaker) {
  *   loadBreakers:    circuits of the load a switch controls, when the switch's own feed is unverified
  *   feeder:          main breaker upstream of a device with no known breaker (pool house)
  *   controlUnverified: the load is mapped, but the feed of its wall switch is not
- *   wirelessOnly:    breakers a switch box reaches only through a Pico, not by wiring
+ *   picoControlled:  breakers whose only recorded control in a switch box is a Pico; wiring there is unknown
  *   unknownSwitches: switches in the box whose breaker is unknown, when others are known
  */
 export function deviceFeed(data, floor, marker) {
@@ -46,7 +46,7 @@ export function deviceFeed(data, floor, marker) {
     loadBreakers: known ? [] : [...new Set(unfed.flatMap((f) => breakerNumbers(f.load_breaker)))],
     feeder: upstreamFeeder(data, floor, marker.breaker),
     controlUnverified: known && !isBox && unfed.length > 0,
-    wirelessOnly: breakers.filter((n) => {
+    picoControlled: breakers.filter((n) => {
       const uses = isBox ? functions.filter((f) => breakerNumbers(f.breaker).includes(n)) : [];
       return uses.length > 0 && uses.every(isWireless);
     }),

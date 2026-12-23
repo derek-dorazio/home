@@ -29,8 +29,8 @@ function feedBlock(data, feed, part) {
     circuitRow(c, {
       amps: mapped.length > 1,
       note:
-        feed.wirelessOnly.includes(feed.breakers[i]) &&
-        "Pico (wireless) control only, not wired into this box.",
+        feed.picoControlled.includes(feed.breakers[i]) &&
+        `Controlled from here by a Pico (wireless). Whether ${numbers(c)} is also wired into this box is not recorded.`,
     }),
   );
   if (feed.labelOnly) {
