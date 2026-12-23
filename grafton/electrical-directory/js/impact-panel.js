@@ -81,16 +81,12 @@ function floorSection(f, tags) {
 }
 
 /** Kept apart from the floor lists, so these never read as loads somebody has tested. */
-function labelOnlySection(items, several, tags) {
+function untestedSection(title, text, items, tags) {
   return h(
     "section",
-    { class: "impact-label-only" },
-    h("h3", null, "Label only, not tested"),
-    h(
-      "p",
-      null,
-      `On the floor plan because of the panel label. Not confirmed to be on ${several ? "these circuits" : "this circuit"}.`,
-    ),
+    { class: "impact-untested" },
+    h("h3", null, title),
+    h("p", null, text),
     h(
       "ul",
       null,
@@ -139,8 +135,9 @@ export function renderImpactPanel(data, selected, { onClose }) {
     panel.replaceChildren();
     return;
   }
-  const { circuits, floors, labelOnly, exclusions } = affectedBy(data, selected);
+  const { circuits, floors, labelOnly, suspected, exclusions } = affectedBy(data, selected);
   const several = selected.length > 1;
+  const these = several ? "these circuits" : "this circuit";
   const tags = (breakers) =>
     several && h("small", { class: "impact-tag" }, ` ${breakers.map((n) => "#" + n).join(" ")}`);
 
@@ -174,7 +171,20 @@ export function renderImpactPanel(data, selected, { onClose }) {
     floors.length
       ? floors.map((f) => floorSection(f, tags))
       : h("p", null, "No tested loads are mapped yet. Go by the panel label and test before relying on it."),
-    labelOnly.length > 0 && labelOnlySection(labelOnly, several, tags),
+    labelOnly.length > 0 &&
+      untestedSection(
+        "Label only, not tested",
+        `On the floor plan because of the panel label. Not confirmed to be on ${these}.`,
+        labelOnly,
+        tags,
+      ),
+    suspected.length > 0 &&
+      untestedSection(
+        "Suspected, not tested",
+        `Marked on the floor plan as suspected. Not confirmed to be on ${these}.`,
+        suspected,
+        tags,
+      ),
     exclusions.length > 0 &&
       h(
         "section",

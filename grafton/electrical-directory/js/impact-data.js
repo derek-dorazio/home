@@ -22,11 +22,38 @@ export function upstreamFeeder({ pool_subpanel: pool }, floor, breaker) {
 }
 
 /**
+ * Breakers that something may depend on although its own breaker is unknown: the circuit of the load it
+ * controls, a suspected circuit, or the feeder upstream. Highlight these as tentative (dashed) and keep
+ * showing the breaker as unknown. Takes a switch box function or a marker.
+ */
+export function tentativeBreakers(data, floor, { breaker, load_breaker, suspected_breaker }) {
+  if (breakerNumbers(breaker).length) return [];
+  const feeder = upstreamFeeder(data, floor, breaker);
+  return [...breakerNumbers(load_breaker), ...breakerNumbers(suspected_breaker), ...(feeder ? [feeder] : [])];
+}
+
+/** The switch box functions a marker stands for: the whole box for a switch, one slot for a load. */
+function markerFunctions(data, marker) {
+  const box = data.switch_box_groups[marker.box];
+  if (!box) return [];
+  return marker.kind === "switch" ? box.functions : [box.functions[marker.slot]];
+}
+
+/** Tentative breakers of a marker and its switches, without those it is already mapped to. */
+export function markerTentativeBreakers(data, floor, marker) {
+  const known = breakerNumbers(marker.breaker);
+  return [marker, ...markerFunctions(data, marker)]
+    .flatMap((item) => tentativeBreakers(data, floor, item))
+    .filter((n) => !known.includes(n));
+}
+
+/**
  * What is known about the breaker behind a floor plan marker.
  *   breakers:        mapped breaker numbers, empty when unknown
  *   labelOnly:       the breaker comes from the panel label and was never tested
  *   feedUnverified:  mapped with its circuit, but this device was not tested individually
  *   loadBreakers:    circuits of the load a switch controls, when the switch's own feed is unverified
+ *   suspectedBreakers: breakers someone suspects, never tested
  *   feeder:          main breaker upstream of a device with no known breaker (pool house)
  *   controlUnverified: the load is mapped, but the feed of its wall switch is not
  *   picoControlled:  breakers whose only recorded control in a switch box is a Pico; wiring there is unknown
@@ -34,8 +61,7 @@ export function upstreamFeeder({ pool_subpanel: pool }, floor, breaker) {
  */
 export function deviceFeed(data, floor, marker) {
   const isBox = marker.kind === "switch";
-  const box = data.switch_box_groups[marker.box];
-  const functions = !box ? [] : isBox ? box.functions : [box.functions[marker.slot]];
+  const functions = markerFunctions(data, marker);
   const breakers = breakerNumbers(marker.breaker).sort((a, b) => a - b);
   const unfed = functions.filter((f) => !breakerNumbers(f.breaker).length);
   const known = breakers.length > 0;
@@ -44,6 +70,7 @@ export function deviceFeed(data, floor, marker) {
     labelOnly: Boolean(marker.label_only),
     feedUnverified: Boolean(marker.feed_unverified),
     loadBreakers: known ? [] : [...new Set(unfed.flatMap((f) => breakerNumbers(f.load_breaker)))],
+    suspectedBreakers: known ? [] : breakerNumbers(marker.suspected_breaker),
     feeder: upstreamFeeder(data, floor, marker.breaker),
     controlUnverified: known && !isBox && unfed.length > 0,
     picoControlled: breakers.filter((n) => {
@@ -69,6 +96,7 @@ export function circuitCertainty({ status = "" }) {
  *   floors:     [{ floor, rooms: [{ room, loads: [{ type, label, breakers, tentative }] }],
  *                  boxes: [{ id, location, note, switches: [{ slot, description, breakers, note, tentative }] }] }]
  *   labelOnly:  [{ floor, label, breakers }] for floor plan markers placed from a panel label, never tested
+ *   suspected:  the same for markers suspected on a breaker, never tested; one entry per label
  *   exclusions: [{ description, from, actual }] for devices that are NOT on the selected breakers
  */
 export function affectedBy(data, selected) {
@@ -121,11 +149,17 @@ export function affectedBy(data, selected) {
   }
 
   // Other markers are drawings of loads already listed above (check.py makes sure of it).
-  const labelOnly = Object.entries(data.floorplans).flatMap(([floor, { markers }]) =>
-    markers
-      .filter((m) => m.label_only && on(m.breaker).length)
-      .map((m) => ({ floor, label: m.label, breakers: on(m.breaker) })),
-  );
+  const untested = (breakerOf) => {
+    const found = new Map(); // several markers can draw one group of outlets
+    for (const [floor, { markers }] of Object.entries(data.floorplans))
+      for (const m of markers) {
+        const breakers = on(breakerOf(m));
+        if (breakers.length) found.set(`${floor}/${m.label}`, { floor, label: m.label, breakers });
+      }
+    return [...found.values()];
+  };
+  const labelOnly = untested((m) => m.label_only && m.breaker);
+  const suspected = untested((m) => m.suspected_breaker);
 
   const circuits = selected.map((n) => data.circuits.find((c) => String(c.positions[0]) === n));
   const exclusions = circuits.flatMap((c) =>
@@ -140,6 +174,7 @@ export function affectedBy(data, selected) {
     circuits,
     exclusions,
     labelOnly,
+    suspected,
     floors: order.flatMap((name) => {
       const f = floors.get(name);
       if (!f) return [];

@@ -2,7 +2,7 @@
 // Reads the rendered switch box cards (#gangN) and circuit cards (#bN), so call it after those exist.
 import { deviceBreakers } from "./device-breakers.js";
 import { breakerNumbers, downloadJson, el, q } from "./dom.js";
-import { upstreamFeeder } from "./impact-data.js";
+import { markerTentativeBreakers } from "./impact-data.js";
 
 export function initFloorPlans(data) {
   const { version, floorplans: plans, switch_box_groups: boxes, highlight_groups: groups } = data;
@@ -21,8 +21,6 @@ export function initFloorPlans(data) {
     return e;
   }
   const num = (m) => breakerNumbers(m.breaker);
-  /** Breaker upstream of a marker whose own breaker is unknown. Highlights only; the marker still shows "?". */
-  const upstream = (m) => upstreamFeeder(data, floor, m.breaker);
   function ids(m) {
     return [...new Set(parts(m).flatMap(singleIds))];
   }
@@ -41,11 +39,10 @@ export function initFloorPlans(data) {
       const m = plans[floor].markers.find((v) => v.id === e.dataset.marker);
       if (!m) return;
       e.classList.toggle("selected", selected === m.id);
-      e.classList.toggle(
-        "impact-active",
-        [...num(m), upstream(m)].some((n) => off.includes(n)),
-      );
-      e.toggleAttribute("data-tentative", upstream(m) != null);
+      const mapped = num(m).some((n) => off.includes(n));
+      const tentative = !mapped && markerTentativeBreakers(data, floor, m).some((n) => off.includes(n));
+      e.classList.toggle("impact-active", mapped || tentative);
+      e.toggleAttribute("data-tentative", tentative);
       e.classList.toggle(
         "linked-active",
         ids(m).some((n) => linked.includes(n)),
@@ -555,13 +552,15 @@ export function initFloorPlans(data) {
       if (!card) continue;
       const jump = el("button", f + " · #" + n + " on plan");
       jump.className = "locate-box";
+      jump.dataset.breakerOpen = n; // breaker-impact.js selects the breaker once this handler has run
       jump.onclick = () => {
         change(f);
         for (const [k, b] of Object.entries(toggles))
           b.setAttribute("aria-pressed", String(k !== "Architecture only"));
         filter();
-        if (!off.includes(n)) document.querySelector('[data-breaker-select="' + n + '"]')?.click();
-        host.scrollIntoView({ block: "center" });
+        // On a phone the impact panel is about to cover the lower half of the screen.
+        const phone = matchMedia("(max-width: 700px)").matches;
+        host.scrollIntoView({ block: phone ? "start" : "center" });
       };
       card.append(jump);
     }

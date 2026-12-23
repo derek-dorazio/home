@@ -1,15 +1,12 @@
 // Switch box directory. A box's index in switch_box_groups is its stable ID (#gangN, box-N photo folders).
 import { breakerNumbers, h, join, link, q } from "./dom.js";
 import { deviceDrawing } from "./icons.js";
-import { FLOORS, isWireless, upstreamFeeder } from "./impact-data.js";
+import { FLOORS, isWireless, tentativeBreakers } from "./impact-data.js";
 
 function slot(box, f, boxId, slotId, data) {
   const control = f.control || "Wired switch (type not verified)";
   const breakers = breakerNumbers(f.breaker);
-  // An unverified feed still highlights, but as tentative (dashed): with the load it controls, or with the
-  // feeder upstream of the pool house.
-  const feeder = upstreamFeeder(data, box.floor, f.breaker);
-  const tentative = breakers.length ? [] : [...breakerNumbers(f.load_breaker), ...(feeder ? [feeder] : [])];
+  const tentative = tentativeBreakers(data, box.floor, f);
   const linked = data.highlight_groups.flatMap((g, i) =>
     g.members.some((m) => m.box === boxId && m.slot === slotId) ? [i] : [],
   );

@@ -121,6 +121,16 @@ for floor, f in floorplans.items():
         mapped = numbers(m.get("breaker"))
         if m.get("feed_unverified") and not mapped:
             fail(f"{where}: feed_unverified needs a breaker; leave an unknown breaker null")
+        # Suspicions stay apart from mapped breakers, and the label and the field must tell the same story
+        suspected = m.get("suspected_breaker")
+        in_label = re.search(r"#(\d+) suspected", m["label"])
+        if suspected != (int(in_label[1]) if in_label else None):
+            fail(f"{where}: suspected_breaker {suspected} doesn't match the label")
+        if suspected is not None:
+            if suspected not in [c["positions"][0] for c in circuits]:
+                fail(f"{where}: suspected_breaker {suspected} isn't the main position of a circuit")
+            if m.get("breaker") is not None or m.get("label_only"):
+                fail(f"{where}: suspected_breaker is only for markers whose breaker is unknown (null)")
         if m.get("label_only"):
             if not mapped or m.get("box") is not None:
                 fail(f"{where}: label_only needs a breaker and no switch box")
