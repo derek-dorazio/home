@@ -1691,7 +1691,9 @@
       "room": "Storage room",
       "type": "switch",
       "label": "Pool house storage room ceiling light",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
     },
     {
       "id": "pool-house-storage-room-exterior-door-light",
@@ -1699,7 +1701,9 @@
       "room": "Storage room",
       "type": "switch",
       "label": "Pool house storage room exterior door light",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
     },
     {
       "id": "pool-house-rear-spotlight",
@@ -1707,7 +1711,9 @@
       "room": "Storage room",
       "type": "switch",
       "label": "Pool house rear spotlight",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
     },
     {
       "id": "pool-house-kitchen-ceiling-light",
@@ -1715,7 +1721,9 @@
       "room": "Kitchen",
       "type": "switch",
       "label": "Pool house kitchen ceiling light",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
     },
     {
       "id": "pool-house-kitchen-exterior-door-light",
@@ -1723,7 +1731,9 @@
       "room": "Kitchen",
       "type": "switch",
       "label": "Pool house kitchen exterior door light",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
     },
     {
       "id": "pool-house-exterior-recessed-light-over-bar-stools",
@@ -1731,7 +1741,9 @@
       "room": "Kitchen",
       "type": "switch",
       "label": "Pool house exterior recessed light over bar stools",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
     },
     {
       "id": "pool-house-switched-globe-lights-outlet",
@@ -1747,7 +1759,39 @@
       "room": "Kitchen",
       "type": "switch",
       "label": "Pool house grill slab exterior light",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-wall-outlets",
+      "floor": "Pool house",
+      "room": "Pool house",
+      "type": "plug",
+      "label": "Pool house wall outlets",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-fridge",
+      "floor": "Pool house",
+      "room": "Pool house",
+      "type": "appliance",
+      "label": "Pool house refrigerator",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
+      "id": "pool-house-mini-fridge",
+      "floor": "Pool house",
+      "room": "Pool house",
+      "type": "appliance",
+      "label": "Pool house mini fridge under the bar",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
     },
     {
       "id": "pool-pump",
@@ -3051,13 +3095,15 @@
         "positions": [
           7
         ],
-        "amps": 20
+        "amps": 20,
+        "feeds": "Pool house outlets and refrigerators"
       },
       {
         "positions": [
           8
         ],
-        "amps": 15
+        "amps": 15,
+        "feeds": "Pool house lights"
       }
     ]
   }

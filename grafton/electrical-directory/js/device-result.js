@@ -16,7 +16,6 @@ function certainty(data, item) {
       level: item.pool.tentative ? "untested" : "confirmed",
       text: `${item.pool.load}. Fed by main ${name(feed.feeder)}`,
     };
-  if (item.pool) return { level: "confirmed", text: `${status}. Fed by main ${name(feed.breakers[0])}` };
   if (feed.labelOnly) return { level: "untested", text: "Panel label only, not tested" };
   if (feed.suspectedBreakers.length)
     return { level: "untested", text: `Suspected on ${feed.suspectedBreakers.map(name)}, not tested` };
@@ -47,8 +46,8 @@ function certainty(data, item) {
 
 /** The breaker to show, worded as a mention when a tested circuit was only found by its label or a note. */
 function resultHeading(data, { feed, kind, pool, foundBy }) {
-  if (pool)
-    return { level: kind === "branch" && pool.tentative ? "tentative" : "", heading: `Pool subpanel ${pool.id}` };
+  if (kind === "branch")
+    return { level: pool.tentative ? "tentative" : "", heading: `Pool breaker ${pool.id}` };
   if (!foundBy) return feedHeading(data, feed, { amps: true });
   const { heading } = feedHeading(data, { ...feed, labelOnly: true });
   return {
@@ -86,7 +85,7 @@ export function resultItem(data, item, open) {
     );
   if (item.kind === "box") {
     // The same cases that the device details and the impact panel warn about.
-    if (feed.breakers.length > 1)
+    if (feed.breakers.length > 1 || feed.poolBreakers.length > 1)
       warnings.push("More than one breaker: turning off only one can leave part of this box live.");
     else if (feed.unknownSwitches.length)
       warnings.push(
@@ -95,8 +94,8 @@ export function resultItem(data, item, open) {
     else if (feed.loadBreakers.length)
       warnings.push("The breaker feeding this switch is unknown, so it may stay live.");
   }
-  const switchLine = (s) =>
-    `${s.description} (${s.breakers.length ? s.breakers.map((n) => "#" + n).join(" + ") : "breaker unknown"})`;
+  const switchBreakers = (s) => (s.poolBreakers.length ? s.poolBreakers : s.breakers.map((n) => "#" + n));
+  const switchLine = (s) => `${s.description} (${switchBreakers(s).join(" + ") || "breaker unknown"})`;
   return h(
     "li",
     null,

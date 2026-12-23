@@ -29,12 +29,13 @@ function circuitStatus(circuit, devices, pool) {
  *   devices[]:           `status` "Unknown" without a breaker, `switches` [{ box, slot }], main one first
  *   switch box functions: `description`, `breaker` (what the devices it controls are on), or `load_breaker` instead
  *                        when the switch's own feed is unverified, `control` always filled in
+ *                        and `pool_breakers`, the names of the pool subpanel breakers these devices are on
  *   circuits[]:          `status`, `display_groups` { switch, plug, appliance } with the names of its loads, and
  *                        `load_controls` { name: { boxes } }, main one first
  *   pool_subpanel.branches[]: `id`, the breaker's name, such as "P3" or "P1/2", `load`, what is known about its load,
  *                        and `tentative` when no device is confirmed on it
  *   highlight_groups[]:  { name, members: [{ box, slot }] } for the switches of each switched device
- *   markers[]:           `label`, `breaker`, `box`; for a load also `slot`, `group` and what its device says about the
+ *   markers[]:           `label`, `breaker`, `box`; `pool_breakers`; for a load also `slot`, `group` and what its device says about the
  *                        breaker; for a switch box `count`
  */
 export function buildModel(
@@ -44,6 +45,14 @@ export function buildModel(
   const pool = rest.pool_subpanel;
   const byId = new Map(rawDevices.map((d) => [d.id, { status: "Unknown", ...d, switches: [] }]));
   const devices = [...byId.values()];
+  /** The names of the pool subpanel breakers that some devices are on, such as "P1/2". */
+  const poolNames = (on) => [
+    ...new Set(
+      pool.branches
+        .filter((b) => on.some((d) => d.pool_breaker === b.positions[0]))
+        .map((b) => "P" + b.positions.join("/")),
+    ),
+  ];
 
   const boxes = rawBoxes.map((box) => ({
     ...box,
@@ -59,6 +68,7 @@ export function buildModel(
         description: f.unused ?? loads.map((d) => d.label).join(" + "),
         control: (f.unused && !f.control ? "Unused" : control) + doubt,
         breaker: f.feed_unverified ? null : breaker,
+        pool_breakers: poolNames(loads),
         ...(f.feed_unverified && { load_breaker: breaker }),
       };
     }),
@@ -89,7 +99,8 @@ export function buildModel(
   const switchMarker = (m) => {
     const { location, functions } = boxes[m.box];
     const breaker = numeric(functions.flatMap((f) => breakerNumbers(f.breaker))).join(" ") || null;
-    return { label: location, ...m, breaker, count: functions.length };
+    const pool_breakers = [...new Set(functions.flatMap((f) => f.pool_breakers))];
+    return { label: location, ...m, breaker, pool_breakers, count: functions.length };
   };
   const loadMarker = (m, floor) => {
     const d = byId.get(m.device);
@@ -100,6 +111,7 @@ export function buildModel(
       ...m,
       ...main,
       breaker: d.breaker,
+      pool_breakers: poolNames([d]),
       suspected_breaker: d.suspected_breaker,
       feed_unverified: d.breaker != null && !isConfirmed(d.status),
       ...(main && { group: groups.findIndex((g) => g.device === d.id) }),
@@ -121,7 +133,7 @@ export function buildModel(
     return {
       ...b,
       id: "P" + b.positions.join("/"),
-      load: on.join("; ") || (b.feeds ? `${b.feeds}, not tested` : "Load unknown"),
+      load: on.length ? (b.feeds ?? on.join("; ")) : b.feeds ? `${b.feeds}, not tested` : "Load unknown",
       tentative: !on.length,
     };
   });

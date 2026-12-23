@@ -235,14 +235,16 @@ export function buildIndex(data) {
 
   const devices = data.devices.map((d) => {
     const drawn = markers.filter(({ floor, m }) => floor === d.floor && m.device === d.id);
+    const pool = data.pool_subpanel.branches.find((b) => b.positions[0] === d.pool_breaker);
     const feed = deviceFeed(data, d.floor, {
+      pool_breakers: pool && [pool.id],
       breaker: d.breaker,
       suspected_breaker: d.suspected_breaker,
       feed_unverified: d.breaker != null && !isConfirmed(d.status),
     });
     return item({
       kind: "device",
-      pool: data.pool_subpanel.branches.find((b) => b.positions[0] === d.pool_breaker),
+      pool,
       title: d.label,
       floor: d.floor,
       room: d.room,
@@ -272,6 +274,7 @@ export function buildIndex(data) {
       switches: box.functions.map((f) => ({
         description: f.description,
         breakers: breakerNumbers(f.breaker),
+        poolBreakers: f.pool_breakers,
         tentative: tentativeBreakers(data, box.floor, f),
       })),
       markers: spots(drawn),

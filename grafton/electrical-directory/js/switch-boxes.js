@@ -38,7 +38,9 @@ function slot(box, f, boxId, slotId, data) {
       null,
       breakers.length
         ? join(
-            breakers.map((n) => link("#" + n, "b" + n)),
+            f.pool_breakers.length
+              ? f.pool_breakers.map((p) => link(p, "pool"))
+              : breakers.map((n) => link("#" + n, "b" + n)),
             " / ",
           )
         : "?",
@@ -75,6 +77,7 @@ function gallery(photos) {
 
 function card(box, id, data) {
   const { known, unknown } = wiredBreakers(box);
+  const poolBreakers = [...new Set(box.functions.flatMap((f) => f.pool_breakers))];
   const feeder = box.functions.map((f) => upstreamFeeder(data, box.floor, f.breaker)).find(Boolean);
   const loadOnly = [...new Set(box.functions.flatMap((f) => breakerNumbers(f.load_breaker)))];
   return h(
@@ -91,6 +94,7 @@ function card(box, id, data) {
             ", ",
           )
         : "Unknown",
+      poolBreakers.length > 0 && [", pool breaker ", ...join(poolBreakers.map((p) => link(p, "pool")), ", ")],
     ),
     h("p", null, box.order_verified ? "Left-to-right confirmed" : "Order not fully verified"),
     loadOnly.length > 0 &&
@@ -112,7 +116,7 @@ function card(box, id, data) {
         null,
         "Fed through the pool subpanel by main ",
         link("#" + data.pool_subpanel.feeder.join("/"), "b" + feeder),
-        ", branch unknown",
+        known.length ? ", with part of this box on an unknown pool breaker" : ", branch unknown",
       ),
     h(
       "div",
@@ -121,7 +125,7 @@ function card(box, id, data) {
     ),
     h("button", { class: "locate-box", "data-box-details": id }, "Open details"),
     h("button", { class: "locate-box", "data-locate": id }, "Locate on floor plan"),
-    (known.length > 1 || unknown) &&
+    (known.length > 1 || poolBreakers.length > 1 || unknown) &&
       h("p", { class: "warn" }, "Multiple or unidentified circuits: verify every conductor before work."),
     gallery(box.photo_details),
   );
