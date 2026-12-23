@@ -1757,7 +1757,9 @@
       "room": "Kitchen",
       "type": "plug",
       "label": "Pool house switched globe lights outlet",
-      "breaker": null
+      "breaker": 36,
+      "pool_breaker": 8,
+      "status": "Confirmed"
     },
     {
       "id": "pool-house-grill-slab-exterior-light",
