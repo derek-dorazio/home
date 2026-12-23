@@ -1,14 +1,15 @@
 // Simulates breakers being off: highlights everything with a matching data-impact and opens the impact panel.
 // Dispatches "breaker-selection" on window with the selected breaker numbers.
-import { isFreeEscape, q } from "./dom.js";
+import { q } from "./dom.js";
 import { renderImpactPanel } from "./impact-panel.js";
+import { sidePanel } from "./side-panels.js";
 
 /** Returns a function that reapplies the highlighting, for use after rendering new elements. */
 export function initBreakerImpact(data) {
   const toggle = q("multi-toggle");
   const active = new Set();
+  const panel = sidePanel("impact-panel", { noun: "list", onClose: clear });
   let multi = false;
-  let opener = null;
 
   function highlight() {
     document
@@ -29,17 +30,12 @@ export function initBreakerImpact(data) {
   function update() {
     highlight();
     window.dispatchEvent(new CustomEvent("breaker-selection", { detail: [...active] }));
-    renderImpactPanel(data, [...active], { onClose: close });
+    renderImpactPanel(data, [...active], panel);
   }
 
   function clear() {
     active.clear();
     update();
-  }
-
-  function close() {
-    clear();
-    if (opener?.isConnected) opener.focus({ preventScroll: true });
   }
 
   function open(n) {
@@ -48,11 +44,9 @@ export function initBreakerImpact(data) {
     update();
   }
 
-  /** Keyboard users land in the panel; mouse users keep their place. Adding more breakers keeps focus put. */
+  /** Adding more breakers from the keyboard keeps focus put. */
   function opened(element, byKeyboard) {
-    if (!q("impact-panel").contains(element)) opener = element;
-    if (byKeyboard && !multi && active.size)
-      q("impact-panel").querySelector("h2").focus({ preventScroll: true });
+    if (active.size) panel.openedBy(element, byKeyboard && !multi);
   }
 
   function choose(cell, byKeyboard) {
@@ -95,7 +89,6 @@ export function initBreakerImpact(data) {
     opened(a, e.detail === 0 && e.isTrusted);
   });
   document.addEventListener("keydown", (e) => {
-    if (isFreeEscape(e) && active.size) close();
     if (["Enter", " "].includes(e.key) && e.target.matches("[data-breaker-select]")) {
       e.preventDefault();
       choose(e.target, true);

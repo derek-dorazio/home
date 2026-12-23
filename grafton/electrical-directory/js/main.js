@@ -7,6 +7,7 @@ import { initFloorPlans } from "./floorplans.js";
 import { initLinkedControls } from "./linked-controls.js";
 import { renderPanel, renderPoolSubpanel } from "./panel.js";
 import { renderReference } from "./reference.js";
+import { initSidePanels } from "./side-panels.js";
 import { renderSwitchBoxes } from "./switch-boxes.js";
 
 function initSearch() {
@@ -35,7 +36,8 @@ async function start() {
   renderReference(data);
 
   initSearch();
-  initLinkedControls(data); // before the impact panel, so it gets the Escape key first
+  initLinkedControls(data); // before the side panels, so it gets the Escape key first
+  initSidePanels();
   const refreshImpact = initBreakerImpact(data);
   initRoomDirectory(data, refreshImpact);
   initRelationships(data);

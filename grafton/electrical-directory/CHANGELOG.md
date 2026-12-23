@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Selecting a device on the floor plan opens its details in a side panel (a bottom sheet on phones) instead of below the plan. It shares its place with the breaker impact panel: the one opened last is on top, with a button back to the other (#5).
+- Switch box cards open the same details, by clicking the card or "Open details". Boxes without photos say "No photos yet" (#6).
 - Selecting #4 lists the Madison and Hailey wall outlets as "Suspected, not tested" and highlights them as tentative (dashed) on the plan. Their breaker is still unknown (#23).
 - The "Basement · #N on plan" buttons on circuit cards select the breaker and scroll to the plan again (#27).
 - Selecting #12 also highlights the master bedroom camera control on the floor plan, as tentative (#28).

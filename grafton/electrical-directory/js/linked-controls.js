@@ -48,7 +48,7 @@ export function initLinkedControls({ highlight_groups: groups, switch_box_groups
   document.addEventListener("keydown", (e) => {
     if (isFreeEscape(e) && !bar.hidden) {
       clear();
-      e.preventDefault(); // so the impact panel stays open
+      e.preventDefault(); // so the side panel stays open
     }
     if ((e.key === "Enter" || e.key === " ") && e.target.matches(".slot[data-control-group]")) {
       e.preventDefault();

@@ -1,5 +1,5 @@
 // The panel that lists everything affected by the selected breakers.
-import { h, link, q } from "./dom.js";
+import { h, link } from "./dom.js";
 import { icon } from "./icons.js";
 import { affectedBy, ampsText, circuitCertainty } from "./impact-data.js";
 import { CATEGORY_COLORS } from "./panel.js";
@@ -101,12 +101,10 @@ function untestedSection(title, text, items, tags) {
   );
 }
 
-function circuitSummary(c, collapse) {
+function circuitSummary(c) {
   const certainty = circuitCertainty(c);
   const main = c.positions[0];
   // Not a bare "#N" link: this one goes to the circuit card instead of reopening the panel.
-  const details = link("Circuit card", "b" + main);
-  details.addEventListener("click", collapse);
   return h(
     "div",
     { class: "impact-circuit" },
@@ -114,7 +112,7 @@ function circuitSummary(c, collapse) {
     " ",
     h("span", { class: "badge " + certainty.level }, certainty.text),
     " ",
-    details,
+    link("Circuit card", "b" + main),
   );
 }
 
@@ -127,12 +125,10 @@ function exclusionItem(x, showFrom) {
   );
 }
 
-/** Fill the panel for the selected breakers, or hide it when there are none. */
-export function renderImpactPanel(data, selected, { onClose }) {
-  const panel = q("impact-panel");
-  panel.hidden = !selected.length;
+/** Fill the side panel for the selected breakers, or remove it when there are none. */
+export function renderImpactPanel(data, selected, panel) {
   if (!selected.length) {
-    panel.replaceChildren();
+    panel.remove();
     return;
   }
   const { circuits, floors, labelOnly, suspected, exclusions } = affectedBy(data, selected);
@@ -141,35 +137,23 @@ export function renderImpactPanel(data, selected, { onClose }) {
   const tags = (breakers) =>
     several && h("small", { class: "impact-tag" }, ` ${breakers.map((n) => "#" + n).join(" ")}`);
 
-  const collapse = h("button", { type: "button", "aria-expanded": "true", "aria-controls": "impact-list" });
-  const setCollapsed = (collapsed) => {
-    panel.classList.toggle("collapsed", collapsed);
-    collapse.textContent = collapsed ? "Show list" : "Hide list";
-    collapse.setAttribute("aria-expanded", String(!collapsed));
-  };
-  collapse.onclick = () => setCollapsed(!panel.classList.contains("collapsed"));
-  // On a phone the panel covers the lower half of the screen, so make way for whatever was opened.
-  const makeWay = () => {
-    if (matchMedia("(max-width: 700px)").matches) setCollapsed(true);
-  };
-  const close = h("button", { type: "button" }, "Close");
-  close.onclick = onClose;
-
-  const list = h(
-    "div",
-    { id: "impact-list" },
+  const list = [
     h(
       "p",
       { class: "impact-warning" },
       h("strong", null, "Verify absence of voltage on every conductor before work."),
       " This is a simulation from mapped data. Devices that aren't listed are not proven energized or safe.",
     ),
-    circuits.map((c) => circuitSummary(c, makeWay)),
+    ...circuits.map(circuitSummary),
     selected.includes("16") &&
       h("p", null, "Indirect impact: home networking and connected devices may lose connectivity."),
     selected.includes("36") && h("p", null, "Pool feeder: everything on the pool subpanel is affected."),
     floors.length
-      ? floors.map((f) => floorSection(f, tags))
+      ? h(
+          "div",
+          null,
+          floors.map((f) => floorSection(f, tags)),
+        )
       : h("p", null, "No tested loads are mapped yet. Go by the panel label and test before relying on it."),
     labelOnly.length > 0 &&
       untestedSection(
@@ -196,24 +180,11 @@ export function renderImpactPanel(data, selected, { onClose }) {
           exclusions.map((x) => exclusionItem(x, several)),
         ),
       ),
-  );
-  list.addEventListener("click", (e) => {
-    if (e.target.closest('a[href^="#gang"]')) makeWay();
+  ];
+  const numbers = selected.map((n) => "#" + n).join(" + ");
+  panel.show({
+    heading: `If ${numbers} ${several ? "are" : "is"} off`,
+    linkText: `Back to everything on ${numbers}`,
+    content: list,
   });
-
-  panel.replaceChildren(
-    h(
-      "div",
-      { class: "impact-head" },
-      h(
-        "h2",
-        { id: "impact-title", tabindex: -1 },
-        `If ${selected.map((n) => "#" + n).join(" + ")} ${several ? "are" : "is"} off`,
-      ),
-      collapse,
-      close,
-    ),
-    list,
-  );
-  setCollapsed(false);
 }

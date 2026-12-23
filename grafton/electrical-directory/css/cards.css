@@ -206,3 +206,11 @@
     font-size: 8pt;
   }
 }
+/* Room for the linked-controls bar or a collapsed side panel above a card that a link leads to. */
+article,
+.slot {
+  scroll-margin-top: 70px;
+}
+#switch-boxes article {
+  cursor: pointer;
+}
