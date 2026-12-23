@@ -5,6 +5,7 @@ import { resultItem } from "./device-result.js";
 import { breakerNumbers, downloadJson, el, h, join, q } from "./dom.js";
 import { deviceFeed, markerTentativeBreakers } from "./impact-data.js";
 import { askWhich, markersNear, trackFinger } from "./marker-picker.js";
+import { numberSize, numberText, placeNumbers } from "./plan-numbers.js";
 import { isSheet, sidePanel } from "./side-panels.js";
 
 const WIRING_PDF = "assets/wiring-diagrams/Wiring%20Photos.pdf";
@@ -446,7 +447,10 @@ export function initFloorPlans(data, index) {
     z = 1,
     shift = 0, // moves the plan left, out from under a side panel
     drag = null,
-    blocked = false;
+    blocked = false,
+    numbers = [], // { m, text, device, label } of the circuit numbers on this floor
+    obstacles = {}, // boxes of the devices and of the names on this floor
+    numbered = null; // text size the numbers were placed for
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   function view(cx = x, cy = y, scale = z) {
     z = clamp(scale, 1, 8);
@@ -457,6 +461,21 @@ export function initFloorPlans(data, index) {
     host.firstChild?.setAttribute("viewBox", [x - w / 2 + shift, y - h / 2, w, h].join(" "));
     host.classList.toggle("magnified", z > 1);
     meter.textContent = Math.round(z * 100) + "%";
+    arrangeNumbers();
+  }
+  /** Size and place the circuit numbers for the zoom and the width of the screen. */
+  function arrangeNumbers() {
+    const scale = host.firstChild?.getScreenCTM()?.a;
+    const size = scale && numberSize(scale);
+    if (!size || size === numbered) return;
+    numbered = size;
+    const at = placeNumbers(numbers, obstacles.devices, obstacles.words, size, [660, 485]);
+    numbers.forEach(({ label }, i) => {
+      label.setAttribute("x", at[i].x);
+      label.setAttribute("y", at[i].y + size * 0.36);
+      label.setAttribute("font-size", size);
+      label.setAttribute("stroke-width", size * 0.3);
+    });
   }
   function button(label, fn) {
     let b = el("button", label);
@@ -523,6 +542,8 @@ export function initFloorPlans(data, index) {
       let m = plans[floor].markers.find((v) => v.id === g.dataset.marker);
       g.style.display = !plain && (!m.inset || on("Furnishings")) && on(category(m)) ? "" : "none";
     }
+    for (const { m, label } of numbers)
+      label.style.display = host.querySelector(`[data-marker="${m.id}"]`).style.display;
   }
   function reveal(m) {
     toggles["Architecture only"].setAttribute("aria-pressed", "false");
@@ -629,7 +650,10 @@ export function initFloorPlans(data, index) {
       for (const k of base.querySelectorAll("[data-breaker-select]"))
         k.setAttribute("aria-pressed", String(off.includes(k.dataset.breakerSelect)));
     const devices = svg("g", { "data-layer": "electrical" });
-    map.append(base, devices);
+    // Above every device, so that no highlight covers a number. Screen readers get the breaker with the device.
+    const labels = svg("g", { "data-layer": "numbers", "aria-hidden": "true" });
+    map.append(base, devices, labels);
+    const icons = [];
     for (let m of p.markers) {
       if (m.combinedWith || m.unplaced) continue;
       let g = svg("g", {
@@ -659,11 +683,7 @@ export function initFloorPlans(data, index) {
       let icon = svg("g", { transform: "rotate(" + (m.rotate || 0) + ")" });
       shape(icon, m);
       g.append(icon);
-      if (q("plan-breakers").checked || m.inset) {
-        let l = svg("text", { x: 0, y: m.inset ? 13 : 11, class: "marker-label" });
-        l.textContent = (m.short ? m.short + " · " : "") + (num(m).length ? num(m).join("/") : "?");
-        g.append(l);
-      }
+      icons.push({ m, icon });
       g.addEventListener("click", (e) => {
         e.stopPropagation();
         select(m, g, false);
@@ -682,6 +702,36 @@ export function initFloorPlans(data, index) {
       else openRoomAt(e);
     });
     host.append(map);
+    const boxIn = (element) => {
+      const r = element.getBoundingClientRect();
+      const toPlan = map.getScreenCTM().inverse();
+      const [p, q] = [
+        [r.left, r.top],
+        [r.right, r.bottom],
+      ].map(([left, top]) => new DOMPoint(left, top).matrixTransform(toPlan));
+      return { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, a: (q.x - p.x) / 2, b: (q.y - p.y) / 2 };
+    };
+    obstacles = {
+      devices: icons.map(({ icon }) => boxIn(icon)),
+      words: [...base.querySelectorAll("text")].map(boxIn),
+    };
+    const everything = q("plan-breakers").checked;
+    numbers = icons.flatMap(({ m }, i) => {
+      if (!everything && !["Switches", "Outlets"].includes(category(m))) return [];
+      const letter = everything && m.short ? m.short + " " : "";
+      const text = letter + numberText(data, floor, parts(m));
+      return [{ m, text, device: obstacles.devices[i], label: null }];
+    });
+    // Two outlets drawn on the same spot need one number.
+    numbers = numbers.filter(
+      (n, i) => !numbers.slice(0, i).some((o) => o.text === n.text && o.m.x === n.m.x && o.m.y === n.m.y),
+    );
+    for (const n of numbers) {
+      n.label = svg("text", { class: "marker-label" + (n.text.includes("?") ? " unsure" : "") });
+      n.label.textContent = n.text;
+      labels.append(n.label);
+    }
+    numbered = null;
     view();
     filter();
     q("room-buttons").replaceChildren(
@@ -731,6 +781,7 @@ export function initFloorPlans(data, index) {
     b.onclick = () => change(f);
     q("plan-tabs").append(b);
   }
+  new ResizeObserver(arrangeNumbers).observe(host);
   q("plan-breakers").onchange = render;
   q("plan-edit").onchange = () => {
     moving = null;

@@ -195,13 +195,13 @@
   fill: #f6e8d8;
   stroke: #a36c37;
 }
-.map-marker .marker-label {
-  font-size: 6px;
+/* js/plan-numbers.js sets the size, for the zoom */
+.plan-map-svg .marker-label {
   font-weight: bold;
   paint-order: stroke;
   stroke: #fff;
-  stroke-width: 2px;
   stroke-linejoin: round;
+  pointer-events: none;
 }
 /* Only on screen: paper shows the directory without a selection */
 @media screen {
@@ -236,7 +236,7 @@
     stroke-width: 2;
   }
 }
-.map-marker.unknown .marker-label {
+.plan-map-svg .marker-label.unsure {
   fill: #a13c35;
 }
 .map-marker.impact-active,
@@ -592,10 +592,6 @@
   stroke: #1552a0;
   fill: #e0efff;
   stroke-width: 1.4;
-}
-#plan-map .marker-label {
-  font-size: 5px;
-  pointer-events: none;
 }
 #plan-map .map-marker:hover .hit {
   fill: #a7daff;
