@@ -60,9 +60,9 @@
         7
       ],
       "amps": 15,
-      "label": "Basement front lighting",
+      "label": "Basement front lighting / foyer outlet",
       "original_label": "Basement",
-      "category": "lighting"
+      "category": "mixed"
     },
     {
       "positions": [
@@ -1313,7 +1313,8 @@
       "room": "Foyer",
       "type": "plug",
       "label": "Foyer outlet under the high side of the stairs",
-      "breaker": null,
+      "breaker": 7,
+      "status": "Confirmed",
       "also_called": [
         "Foyer wall outlet"
       ]

@@ -17,7 +17,7 @@
 - The laundry countertop outlet, the garage refrigerator and the garage outlet behind the laundry counter are confirmed on #34. The name of #34 now includes them (#12).
 - #34 is rated 15A, read off its handle. It showed "?A" before (#12).
 - The outlet under the kitchen bar is confirmed on #12, with the family room outlets. The power strip beside it stays on #23 (#12).
-- The foyer's only outlet is under the high side of the stairs, so its name and place on the plan changed. Its breaker is still unknown (#12).
+- The foyer's only outlet is under the high side of the stairs, so its name and place on the plan changed. It is confirmed on #7, whose name now includes it (#12).
 - Added the upstairs hallway outlet below the attic light switch, confirmed on #6 (#12).
 - The data was restructured so that each fact is written once: a device names its breaker, a switch names the devices it controls, and the page works out the rest (`js/model.js`). `check.py` rejects repeated facts and open questions. No breaker assignment changed (#62).
 - Devices have one name everywhere, on the circuit cards, switch boxes, floor plans and search. Loads with their own switch are listed separately, such as the family room fan's light and motor or the parts of the basement bathroom (#62).
