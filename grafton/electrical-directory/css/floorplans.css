@@ -34,6 +34,10 @@
   color: #fff;
   border-color: #235c90;
 }
+/* The highlight background is pale, so a selected button needs dark text again. */
+#plan-switch-buttons button.impact-active {
+  color: #29445d;
+}
 .plan-tools {
   padding: 8px 0;
   border-bottom: 1px solid #e2e8f0;
@@ -237,6 +241,56 @@
 }
 .plan-detail h3 {
   margin: 0 0 5px;
+}
+.device-breakers {
+  margin-bottom: 12px;
+}
+.device-feed {
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #b8d0de;
+  border-left: 5px solid #235c90;
+  border-radius: 6px;
+}
+.device-feed.tentative {
+  border-style: dashed;
+  border-left-style: solid;
+  border-color: #94a3b8;
+}
+.device-feed.unknown {
+  border-color: #e2b5af;
+  border-left-color: #a13c35;
+}
+.device-feed p,
+.device-verify {
+  margin: 4px 0;
+  font-size: 13px;
+}
+.device-feed .device-part {
+  font-weight: 700;
+}
+.device-feed .device-breaker {
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.2;
+  color: #172554;
+}
+.device-feed.unknown .device-breaker {
+  color: #a13c35;
+}
+.device-circuit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 4px 0;
+  font-size: 13px;
+}
+.device-circuit button {
+  margin: 0;
+  padding: 7px 11px;
+  font-size: 13px;
 }
 .plan-detail .gangslots {
   margin: 8px 0;
@@ -500,6 +554,9 @@
 .plan-map-svg .map-marker.provisional.impact-active .hit {
   stroke: #2563eb;
   stroke-width: 1.2;
+}
+.plan-map-svg .map-marker.impact-active[data-tentative] .hit {
+  stroke-dasharray: 3 2;
 }
 #plan-map .map-marker.pendant .symbol {
   fill: #ffd985;

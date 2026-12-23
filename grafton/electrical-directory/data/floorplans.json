@@ -607,7 +607,8 @@
         "x": 520,
         "y": 337,
         "breaker": 12,
-        "status": "Mapped in baseline; individual feed unverified"
+        "status": "Mapped in baseline; individual feed unverified",
+        "feed_unverified": true
       },
       {
         "id": "first-floor-53",
@@ -628,7 +629,8 @@
         "x": 600,
         "y": 337,
         "breaker": 12,
-        "status": "Mapped in baseline; individual feed unverified"
+        "status": "Mapped in baseline; individual feed unverified",
+        "feed_unverified": true
       },
       {
         "id": "first-floor-55",
@@ -858,7 +860,8 @@
         "x": 460,
         "y": 431,
         "breaker": 14,
-        "status": "Approximate position"
+        "status": "Approximate position",
+        "feed_unverified": true
       },
       {
         "id": "first-floor-79",

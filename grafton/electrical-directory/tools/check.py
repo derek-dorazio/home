@@ -119,6 +119,8 @@ for floor, f in floorplans.items():
     for m in f["markers"]:
         where = f"{floor} marker '{m['id']}' ({m['label']})"
         mapped = numbers(m.get("breaker"))
+        if m.get("feed_unverified") and not mapped:
+            fail(f"{where}: feed_unverified needs a breaker; leave an unknown breaker null")
         if m.get("label_only"):
             if not mapped or m.get("box") is not None:
                 fail(f"{where}: label_only needs a breaker and no switch box")

@@ -4,6 +4,56 @@ import { breakerNumbers } from "./dom.js";
 const POOL_HOUSE = "Pool house";
 export const FLOORS = ["First floor", "Second floor", "Basement", POOL_HOUSE];
 
+/** Picos control loads wirelessly, so they say nothing about which circuits are wired into the box. */
+export const isWireless = (f) => /wireless|pico/i.test(f.control || "");
+
+/** The circuit that owns a breaker number (a 240V circuit has two). */
+export const circuitFor = (data, n) => data.circuits.find((c) => c.positions.includes(Number(n)));
+
+/** Rating for display, "?A" until it has been verified. */
+export const ampsText = (c) => `${c.amps_verified === false ? "?" : (c.amps ?? "?")}A`;
+
+/**
+ * Main breaker number (string) feeding something with no breaker of its own, or null. The whole pool house is
+ * downstream of the pool feeder, but which branch feeds what is unknown, so always show this as tentative.
+ */
+export function upstreamFeeder({ pool_subpanel: pool }, floor, breaker) {
+  return floor === POOL_HOUSE && !breakerNumbers(breaker).length ? String(pool.feeder[0]) : null;
+}
+
+/**
+ * What is known about the breaker behind a floor plan marker.
+ *   breakers:        mapped breaker numbers, empty when unknown
+ *   labelOnly:       the breaker comes from the panel label and was never tested
+ *   feedUnverified:  mapped with its circuit, but this device was not tested individually
+ *   loadBreakers:    circuits of the load a switch controls, when the switch's own feed is unverified
+ *   feeder:          main breaker upstream of a device with no known breaker (pool house)
+ *   controlUnverified: the load is mapped, but the feed of its wall switch is not
+ *   wirelessOnly:    breakers a switch box reaches only through a Pico, not by wiring
+ *   unknownSwitches: switches in the box whose breaker is unknown, when others are known
+ */
+export function deviceFeed(data, floor, marker) {
+  const isBox = marker.kind === "switch";
+  const box = data.switch_box_groups[marker.box];
+  const functions = !box ? [] : isBox ? box.functions : [box.functions[marker.slot]];
+  const breakers = breakerNumbers(marker.breaker).sort((a, b) => a - b);
+  const unfed = functions.filter((f) => !breakerNumbers(f.breaker).length);
+  const known = breakers.length > 0;
+  return {
+    breakers,
+    labelOnly: Boolean(marker.label_only),
+    feedUnverified: Boolean(marker.feed_unverified),
+    loadBreakers: known ? [] : [...new Set(unfed.flatMap((f) => breakerNumbers(f.load_breaker)))],
+    feeder: upstreamFeeder(data, floor, marker.breaker),
+    controlUnverified: known && !isBox && unfed.length > 0,
+    wirelessOnly: breakers.filter((n) => {
+      const uses = isBox ? functions.filter((f) => breakerNumbers(f.breaker).includes(n)) : [];
+      return uses.length > 0 && uses.every(isWireless);
+    }),
+    unknownSwitches: known && isBox ? unfed.map((f) => f.description) : [],
+  };
+}
+
 /** How sure we are about a circuit's list. Even tested circuits may feed loads nobody has found yet. */
 export function circuitCertainty({ status = "" }) {
   if (/other loads possible/i.test(status))
@@ -25,9 +75,6 @@ export function affectedBy(data, selected) {
   const pool = data.pool_subpanel;
   const feeder = String(pool.feeder[0]);
   const on = (value) => breakerNumbers(value).filter((n) => selected.includes(n));
-  // The whole pool house is downstream of the feeder, but which branch feeds what is unknown.
-  const viaPool = (floor, value) =>
-    floor === POOL_HOUSE && !breakerNumbers(value).length && selected.includes(feeder);
   const floors = new Map();
   const floorEntry = (floor) => {
     if (!floors.has(floor)) floors.set(floor, { floor, rooms: new Map(), boxes: [] });
@@ -46,18 +93,14 @@ export function affectedBy(data, selected) {
   data.switch_box_groups.forEach((box, id) => {
     let poolFed = false;
     const switches = box.functions.flatMap((f, slot) => {
-      if (viaPool(box.floor, f.breaker)) {
+      if (upstreamFeeder(data, box.floor, f.breaker) && selected.includes(feeder)) {
         poolFed = true;
         return [{ slot, description: f.description, breakers: [feeder], note: null, tentative: true }];
       }
       const wired = on(f.breaker);
       const breakers = wired.length ? wired : on(f.load_breaker);
       if (!breakers.length) return [];
-      const note = !wired.length
-        ? "switch feed unverified"
-        : /wireless|pico/i.test(f.control || "")
-          ? "wireless control"
-          : null;
+      const note = !wired.length ? "switch feed unverified" : isWireless(f) ? "wireless control" : null;
       return [{ slot, description: f.description, breakers, note, tentative: !wired.length }];
     });
     const note = poolFed ? "fed through the pool subpanel, branch unknown" : null;

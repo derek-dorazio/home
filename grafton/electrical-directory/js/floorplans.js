@@ -1,13 +1,11 @@
 // Interactive floor plans: tabs, zoom/pan, markers, device details, marker relocation and photo dialog.
 // Reads the rendered switch box cards (#gangN) and circuit cards (#bN), so call it after those exist.
+import { deviceBreakers } from "./device-breakers.js";
 import { breakerNumbers, downloadJson, el, q } from "./dom.js";
+import { upstreamFeeder } from "./impact-data.js";
 
-export function initFloorPlans({
-  version,
-  floorplans: plans,
-  switch_box_groups: boxes,
-  highlight_groups: groups,
-}) {
+export function initFloorPlans(data) {
+  const { version, floorplans: plans, switch_box_groups: boxes, highlight_groups: groups } = data;
   let floor = "First floor",
     selected = null,
     off = [],
@@ -23,6 +21,8 @@ export function initFloorPlans({
     return e;
   }
   const num = (m) => breakerNumbers(m.breaker);
+  /** Breaker upstream of a marker whose own breaker is unknown. Highlights only; the marker still shows "?". */
+  const upstream = (m) => upstreamFeeder(data, floor, m.breaker);
   function ids(m) {
     return [...new Set(parts(m).flatMap(singleIds))];
   }
@@ -43,8 +43,9 @@ export function initFloorPlans({
       e.classList.toggle("selected", selected === m.id);
       e.classList.toggle(
         "impact-active",
-        num(m).some((n) => off.includes(n)),
+        [...num(m), upstream(m)].some((n) => off.includes(n)),
       );
+      e.toggleAttribute("data-tentative", upstream(m) != null);
       e.classList.toggle(
         "linked-active",
         ids(m).some((n) => linked.includes(n)),
@@ -132,18 +133,9 @@ export function initFloorPlans({
     let panel = el("div");
     panel.className = "plan-detail";
     panel.append(
+      deviceBreakers(data, floor, parts(m)),
       el("h3", m.label),
-      el(
-        "p",
-        (num(m).length
-          ? "Mapped breaker(s): " +
-            num(m)
-              .map((n) => "#" + n)
-              .join(", ")
-          : "Breaker unknown") +
-          " · " +
-          m.status,
-      ),
+      el("p", "On the plan: " + m.status),
     );
     for (const part of parts(m)) {
       const m = part;
@@ -180,15 +172,6 @@ export function initFloorPlans({
       let btn = el("button", "Highlight linked controls");
       btn.dataset.controlGroup = ids(m).join(" ");
       panel.append(btn);
-    }
-    if (num(m).length) {
-      let links = el("p");
-      for (let n of num(m)) {
-        let a = el("a", " #" + n + " circuit details ");
-        a.href = "#b" + n;
-        links.append(a);
-      }
-      panel.append(links);
     }
     if (floor === "Basement") {
       const nav = el("div");
