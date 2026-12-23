@@ -51,6 +51,7 @@ export function markerTentativeBreakers(data, floor, marker) {
  * What is known about the breaker behind a floor plan marker.
  *   breakers:        mapped breaker numbers, empty when unknown
  *   poolBreakers:    names of its breakers in the pool subpanel, which `breakers` feeds
+ *   poolGuess:       "P7 or P8", for a device on one of them that nobody has checked
  *   labelOnly:       set by the search, for a circuit that only its panel label describes
  *   feedUnverified:  mapped with its circuit, but this device was not tested individually
  *   loadBreakers:    circuits of the load a switch controls, when the switch's own feed is unverified
@@ -69,6 +70,7 @@ export function deviceFeed(data, floor, marker) {
   return {
     breakers,
     poolBreakers: marker.pool_breakers ?? [],
+    poolGuess: marker.pool_guess,
     labelOnly: false,
     feedUnverified: Boolean(marker.feed_unverified),
     loadBreakers: known ? [] : [...new Set(unfed.flatMap((f) => breakerNumbers(f.load_breaker)))],

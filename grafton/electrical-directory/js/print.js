@@ -67,7 +67,11 @@ function unknownList(data) {
   const names = (floor) => [
     ...data.devices
       .filter((d) => d.floor === floor && d.breaker == null)
-      .map((d) => d.label + (d.suspected_breaker ? ` (#${d.suspected_breaker} suspected)` : "")),
+      .map((d) => d.label + (d.pool_guess
+            ? ` (${d.pool_guess}, not confirmed)`
+            : d.suspected_breaker
+              ? ` (#${d.suspected_breaker} suspected)`
+              : "")),
     // A switch whose load is known but not its own feed
     ...data.switch_box_groups
       .filter((b) => b.floor === floor && b.functions.some((f) => f.feed_unverified))

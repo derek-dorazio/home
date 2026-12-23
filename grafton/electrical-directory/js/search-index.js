@@ -162,7 +162,10 @@ function split(word, vocabulary) {
 
 /** How well one term matches: 0 for not at all. */
 function termScore(term, item, list) {
-  if (term.branch) return item.pool?.positions.includes(Number(term.branch)) ? 4 : 0;
+  if (term.branch) {
+    const n = Number(term.branch);
+    return item.pool?.positions.includes(n) ? 4 : item.suspectedPool?.includes(n) ? 2 : 0;
+  }
   if (term.number)
     return item.numbers.includes(term.number) ? 4 : term.loose && list.includes(term.number) ? 1 : 0;
   const { word, alternatives } = term;
@@ -238,6 +241,7 @@ export function buildIndex(data) {
     const pool = data.pool_subpanel.branches.find((b) => b.positions[0] === d.pool_breaker);
     const feed = deviceFeed(data, d.floor, {
       pool_breakers: pool && [pool.id],
+      pool_guess: d.pool_guess,
       breaker: d.breaker,
       suspected_breaker: d.suspected_breaker,
       feed_unverified: d.breaker != null && !isConfirmed(d.status),
@@ -246,6 +250,8 @@ export function buildIndex(data) {
       kind: "device",
       pool,
       warning: d.warning,
+      gfiNote: d.gfi_note,
+      suspectedPool: d.suspected_pool_breakers,
       title: d.label,
       floor: d.floor,
       room: d.room,

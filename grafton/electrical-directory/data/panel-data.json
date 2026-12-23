@@ -295,7 +295,7 @@
       "amps": 60,
       "label": "Pool",
       "category": "specialty",
-      "warning": "The whole pool house runs through two GFI switches, left of its refrigerator on the wall between the kitchen and the storage room. Check them too if something there has no power."
+      "warning": "The whole pool house runs through two GFI switches, left of its refrigerator on the wall between the kitchen and the storage room. Check them too if something there has no power. Turn off both P7 and P8 before working in the pool house."
     },
     {
       "positions": [
@@ -1694,7 +1694,8 @@
       "label": "Pool house storage room ceiling light",
       "breaker": 36,
       "pool_breaker": 8,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "gfi": "pool-house-gfi-left"
     },
     {
       "id": "pool-house-storage-room-exterior-door-light",
@@ -1707,7 +1708,8 @@
       "status": "Confirmed",
       "also_called": [
         "Exterior sconce"
-      ]
+      ],
+      "gfi": "pool-house-gfi-left"
     },
     {
       "id": "pool-house-rear-spotlight",
@@ -1717,7 +1719,8 @@
       "label": "Pool house rear spotlight",
       "breaker": 36,
       "pool_breaker": 8,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "gfi": "pool-house-gfi-left"
     },
     {
       "id": "pool-house-kitchen-ceiling-light",
@@ -1727,7 +1730,8 @@
       "label": "Pool house kitchen ceiling light",
       "breaker": 36,
       "pool_breaker": 8,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "gfi": "pool-house-gfi-left"
     },
     {
       "id": "pool-house-kitchen-exterior-door-light",
@@ -1740,7 +1744,8 @@
       "status": "Confirmed",
       "also_called": [
         "Exterior sconce"
-      ]
+      ],
+      "gfi": "pool-house-gfi-left"
     },
     {
       "id": "pool-house-exterior-recessed-light-over-bar-stools",
@@ -1753,7 +1758,8 @@
       "status": "Confirmed",
       "also_called": [
         "Recessed lights over the bar stools"
-      ]
+      ],
+      "gfi": "pool-house-gfi-left"
     },
     {
       "id": "pool-house-switched-globe-lights-outlet",
@@ -1763,7 +1769,8 @@
       "label": "Pool house switched globe lights outlet",
       "breaker": 36,
       "pool_breaker": 8,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "gfi": "pool-house-gfi-left"
     },
     {
       "id": "pool-house-grill-slab-exterior-light",
@@ -1776,7 +1783,8 @@
       "status": "Confirmed",
       "also_called": [
         "Rear wall sconce for the grilling area"
-      ]
+      ],
+      "gfi": "pool-house-gfi-left"
     },
     {
       "id": "pool-house-bar-outlets-by-4-gang",
@@ -1784,9 +1792,12 @@
       "room": "Kitchen",
       "type": "plug",
       "label": "Pool house bar outlets left of the 4-gang switch",
-      "breaker": 36,
-      "pool_breaker": 7,
-      "status": "Confirmed"
+      "breaker": null,
+      "suspected_pool_breakers": [
+        7,
+        8
+      ],
+      "gfi": "pool-house-gfi-left"
     },
     {
       "id": "pool-house-bar-outlet-by-sink",
@@ -1794,10 +1805,13 @@
       "room": "Kitchen",
       "type": "plug",
       "label": "Pool house bar outlet by the sink",
-      "breaker": 36,
-      "pool_breaker": 7,
-      "status": "Confirmed",
-      "in_box": 48
+      "breaker": null,
+      "suspected_pool_breakers": [
+        7,
+        8
+      ],
+      "in_box": 48,
+      "gfi": "pool-house-gfi-left"
     },
     {
       "id": "pool-house-tv-outlets",
@@ -1807,7 +1821,8 @@
       "label": "Pool house TV outlets",
       "breaker": 36,
       "pool_breaker": 7,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "gfi": "pool-house-gfi-right"
     },
     {
       "id": "pool-house-toaster-microwave-outlets",
@@ -1817,7 +1832,8 @@
       "label": "Pool house toaster and microwave outlets",
       "breaker": 36,
       "pool_breaker": 7,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "gfi": "pool-house-gfi-right"
     },
     {
       "id": "pool-house-counter-outlet-left-of-tv",
@@ -1827,7 +1843,8 @@
       "label": "Pool house counter outlet left of the TV",
       "breaker": 36,
       "pool_breaker": 7,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "gfi": "pool-house-gfi-right"
     },
     {
       "id": "pool-house-counter-outlet-right-of-tv",
@@ -1837,17 +1854,29 @@
       "label": "Pool house counter outlet right of the TV",
       "breaker": 36,
       "pool_breaker": 7,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "gfi": "pool-house-gfi-right"
     },
     {
-      "id": "pool-house-gfi-switches",
+      "id": "pool-house-gfi-left",
       "floor": "Pool house",
       "room": "Kitchen",
       "type": "appliance",
-      "label": "Pool house GFI switches (2)",
+      "label": "Pool house left GFI switch",
       "breaker": null,
       "also_called": [
-        "GFCI reset for the whole pool house"
+        "GFCI reset for the pool house"
+      ]
+    },
+    {
+      "id": "pool-house-gfi-right",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "appliance",
+      "label": "Pool house right GFI switch",
+      "breaker": null,
+      "also_called": [
+        "GFCI reset for the pool house"
       ]
     },
     {
@@ -1858,7 +1887,8 @@
       "label": "Pool house refrigerator",
       "breaker": 36,
       "pool_breaker": 7,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "gfi": "pool-house-gfi-right"
     },
     {
       "id": "pool-house-mini-fridge",
@@ -1866,9 +1896,11 @@
       "room": "Kitchen",
       "type": "appliance",
       "label": "Pool house mini fridge under the bar",
-      "breaker": 36,
-      "pool_breaker": 7,
-      "status": "Confirmed"
+      "breaker": null,
+      "suspected_pool_breakers": [
+        7,
+        8
+      ]
     },
     {
       "id": "pool-pump",
@@ -3034,6 +3066,7 @@
       "location": "Kitchen opposite end",
       "gangs": 1,
       "where": "By the sink, at the opposite end of the bar from the 4-gang box, facing the back of the pool house. In a two-gang box, left of an outlet.",
+      "warning": "Turn off both P7 and P8 before opening this box.",
       "order_verified": true,
       "functions": [
         {
@@ -3178,7 +3211,7 @@
           7
         ],
         "amps": 20,
-        "feeds": "Pool house outlets and refrigerators"
+        "feeds": "Pool house wall outlets and refrigerator"
       },
       {
         "positions": [

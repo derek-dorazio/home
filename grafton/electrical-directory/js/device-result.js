@@ -27,7 +27,9 @@ function certainty(data, item) {
   if (feed.feeder)
     return {
       level: "untested",
-      text: `Downstream of main ${name(feed.feeder)}, branch unknown`,
+      text: feed.poolGuess
+        ? `Not tested. Fed by main ${name(feed.feeder)}`
+        : `Downstream of main ${name(feed.feeder)}, branch unknown`,
     };
   if (!feed.breakers.length) return { level: "untested", text: "Not tested" };
   if (feed.feedUnverified)
@@ -103,6 +105,7 @@ export function resultItem(data, item, open) {
     item.switches.length > 0 &&
       h("p", { class: "search-switches" }, item.switches.map(switchLine).join(" · ")),
     item.foundBy === "note" && h("p", { class: "search-switches" }, `Note: ${item.note}`),
+    item.gfiNote && h("p", { class: "search-switches" }, item.gfiNote),
     warnings.map((w) => h("p", { class: "warn" }, "⚠ " + w)),
     h(
       "div",

@@ -39,6 +39,7 @@ export function feedHeading(data, feed, { amps } = {}) {
       level: "",
       heading: `Breakers ${mapped.map((c) => numbers(c) + (amps ? ` (${ampsText(c)})` : "")).join(" + ")}`,
     };
+  if (feed.poolGuess) return { level: "unknown", heading: `Pool breaker ${feed.poolGuess}, not confirmed` };
   return { level: "unknown", heading: "Breaker unknown" };
 }
 
@@ -67,7 +68,8 @@ function feedBlock(data, feed, part) {
       notes = ["Suspected to be on the circuit below. Not confirmed by a test."];
       rows = circuits(feed.suspectedBreakers).map((c) => circuitRow(c, { amps: true }));
     } else if (feed.feeder) {
-      notes = ["Fed through the pool subpanel, branch unknown. The main feeder upstream is below."];
+      const branch = feed.poolGuess ? ` by ${feed.poolGuess}` : ", branch unknown";
+      notes = [`Fed through the pool subpanel${branch}. The main feeder upstream is below.`];
       rows = circuits([feed.feeder]).map((c) => circuitRow(c, { amps: true }));
     }
   }
