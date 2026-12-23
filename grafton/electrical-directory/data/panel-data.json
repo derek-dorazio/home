@@ -1503,8 +1503,12 @@
       "floor": "First floor",
       "room": "Garage",
       "type": "plug",
-      "label": "Garage outlet midway along living room wall",
-      "breaker": null
+      "label": "Garage outlet by the garage door, on the living room wall",
+      "breaker": 16,
+      "status": "Confirmed",
+      "also_called": [
+        "Garage outlet midway along living room wall"
+      ]
     },
     {
       "id": "garage-refrigerator",
