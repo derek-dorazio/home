@@ -76,6 +76,19 @@ unique([d["id"] for d in devices], "device ids")
 unique([d["label"] for d in devices], "device labels")
 by_id = {d["id"]: d for d in devices}
 
+# A light or fan needs its switch, except where the switch is still unknown (issue #60)
+NO_KNOWN_SWITCH = {"two-recessed-lights-above-front-lounge-couch", "playroom-closet-light"}
+controlled = {x for b in boxes for f in b["functions"] for x in f["controls"]}
+for d in devices:
+    if d["type"] == "switch" and (d["id"] in controlled) == (d["id"] in NO_KNOWN_SWITCH):
+        fail(f"device {d['id']}: no switch controls it; add one, or list it in NO_KNOWN_SWITCH if its switch is unknown"
+             if d["id"] not in controlled else f"device {d['id']}: has a switch now; remove it from NO_KNOWN_SWITCH")
+
+pool = panel["pool_subpanel"]
+if pool["feeder"] not in [c["positions"] for c in circuits if c["label"] == "Pool"]:
+    fail(f"pool_subpanel: feeder {pool['feeder']} isn't the Pool circuit")
+unique([b["id"] for b in pool["branches"]], "pool branches")
+
 # Switch boxes. A box's id is its index and the number of its photo folder and page anchor.
 pdf = (ROOT / "assets/wiring-diagrams/Wiring Photos.pdf").read_bytes()
 pdf_pages = len(re.findall(rb"/Type\s*/Page\b", pdf))
@@ -87,6 +100,12 @@ for i, b in enumerate(boxes):
         fail(f"{where}: id {b['id']} must equal its position in the list")
     if b["floor"] not in FLOORS:
         fail(f"{where}: unknown floor {b['floor']!r}")
+    if type(b["order_verified"]) is not bool:
+        fail(f"{where}: order_verified must be true or false")
+    # Every gang has one switch. Pico remotes are listed too, but don't take up a gang.
+    wired = sum("Pico" not in f.get("control", "") for f in b["functions"])
+    if b["gangs"] != wired:
+        fail(f"{where}: {b['gangs']} gangs but {wired} wired switches")
     for s, f in enumerate(b["functions"]):
         at = f"{where} switch {s}"
         fields(f, at, ["controls"], ["control", "position", "unconfirmed", "feed_unverified", "unused"])
@@ -111,6 +130,7 @@ for i, b in enumerate(boxes):
 DRAWING = ["short", "rotate", "estimate", "pendant", "mini", "compact", "exhaust", "paired", "combinedWith", "related",
            "inset", "original", "label"]
 KINDS = {"plug": {"plug", "appliance"}, "smartplug": {"plug", "appliance"}, "appliance": {"appliance"}}
+KINDS |= {k: {"switch", "plug"} for k in ("light", "recessed", "sconce", "chandelier", "fan", "camera")}
 markers = [m for f in floorplans.values() for m in f["markers"]]
 unique([m["id"] for m in markers], "marker ids")
 for floor, f in floorplans.items():
@@ -118,6 +138,11 @@ for floor, f in floorplans.items():
     for m in f["markers"]:
         where = f"{floor} marker {m['id']}"
         switch = m["kind"] == "switch"
+        if not switch and m["kind"] not in KINDS:
+            fail(f"{where}: unknown kind {m['kind']!r}")
+            continue
+        if not any(x <= m["x"] <= x + w and y <= m["y"] <= y + h for x, y, w, h in f["views"].values()):
+            fail(f"{where}: ({m['x']}, {m['y']}) is outside every room view")
         fields(m, where, ["id", "kind", "x", "y", "box" if switch else "device"], DRAWING)
         for k in ("paired", "combinedWith", "related", "original"):
             if k in m and m[k] not in on_floor:
@@ -134,7 +159,7 @@ for floor, f in floorplans.items():
             continue
         if m.get("label") == d["label"]:
             fail(f"{where}: label repeats the name of its device; leave it out")
-        if d["type"] not in KINDS.get(m["kind"], {"switch", "plug"}):
+        if d["type"] not in KINDS[m["kind"]]:
             fail(f"{where}: device {d['id']} is a {d['type']}, which doesn't fit a {m['kind']} marker")
         # A device drawn on another floor too, such as a chandelier over the stairs, has a switch on that floor
         if d["floor"] != floor and not any(d["id"] in x["controls"] for b in boxes if b["floor"] == floor for x in b["functions"]):

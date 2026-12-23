@@ -957,29 +957,29 @@
       "status": "Confirmed"
     },
     {
-      "id": "front-exterior-wall-outlet",
+      "id": "dining-room-front-wall-outlet",
       "floor": "First floor",
       "room": "Dining room",
       "type": "plug",
-      "label": "Front exterior wall outlet",
+      "label": "Dining room front exterior wall outlet",
       "breaker": 31,
       "status": "Confirmed"
     },
     {
-      "id": "wall-behind-foyer-coat-closet-outlet",
+      "id": "dining-room-coat-closet-wall-outlet",
       "floor": "First floor",
       "room": "Dining room",
       "type": "plug",
-      "label": "Wall behind foyer coat closet outlet",
+      "label": "Dining room outlet on the wall behind the foyer coat closet",
       "breaker": 31,
       "status": "Confirmed"
     },
     {
-      "id": "wall-dividing-dining-room-and-kitchen-outlet",
+      "id": "dining-room-kitchen-wall-outlet",
       "floor": "First floor",
       "room": "Dining room",
       "type": "plug",
-      "label": "Wall dividing dining room and kitchen outlet",
+      "label": "Dining room outlet on the wall to the kitchen",
       "breaker": 31,
       "status": "Confirmed"
     },

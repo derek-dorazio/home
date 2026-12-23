@@ -508,21 +508,21 @@
       {
         "id": "first-floor-71",
         "kind": "plug",
-        "device": "front-exterior-wall-outlet",
+        "device": "dining-room-front-wall-outlet",
         "x": 125,
         "y": 443
       },
       {
         "id": "first-floor-72",
         "kind": "plug",
-        "device": "wall-behind-foyer-coat-closet-outlet",
+        "device": "dining-room-coat-closet-wall-outlet",
         "x": 197,
         "y": 437
       },
       {
         "id": "first-floor-73",
         "kind": "plug",
-        "device": "wall-dividing-dining-room-and-kitchen-outlet",
+        "device": "dining-room-kitchen-wall-outlet",
         "x": 168,
         "y": 345
       },
