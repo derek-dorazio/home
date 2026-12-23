@@ -1822,6 +1822,11 @@
       ],
       "order_verified": true,
       "source": "Wiring Photos.pdf pp. 9–11",
+      "wiring_pdf_pages": [
+        9,
+        10,
+        11
+      ],
       "floor": "First floor",
       "photo_details": []
     },
@@ -1846,6 +1851,9 @@
       ],
       "order_verified": false,
       "source": "Wiring Photos.pdf p. 3",
+      "wiring_pdf_pages": [
+        3
+      ],
       "floor": "First floor",
       "notes": "Right of 4-foot kitchen opening. V13 slot order retained; earlier owner description differed, so verify physical order.",
       "photo_details": []
@@ -1929,6 +1937,11 @@
       ],
       "order_verified": false,
       "source": "Wiring Photos.pdf pp. 6–9",
+      "wiring_pdf_pages": [
+        6,
+        7,
+        9
+      ],
       "order_note": "Listed order inferred; confirm physical left-to-right order.",
       "floor": "First floor",
       "notes": "Fireplace wall near kitchen opening, on kitchen side of nearby window.",
@@ -1961,6 +1974,10 @@
         }
       ],
       "source": "Wiring Photos.pdf pp. 4–5",
+      "wiring_pdf_pages": [
+        4,
+        5
+      ],
       "floor": "First floor",
       "notes": "Dining side of shared foyer wall, beside 6-foot opening.",
       "photo_details": []
@@ -1977,6 +1994,10 @@
         }
       ],
       "source": "Wiring Photos.pdf pp. 8–9",
+      "wiring_pdf_pages": [
+        8,
+        9
+      ],
       "floor": "First floor",
       "photo_details": []
     },

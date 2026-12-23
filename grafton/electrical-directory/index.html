@@ -103,7 +103,12 @@
     </section>
     <dialog id="photo-dialog">
       <button id="photo-close">Close</button>
-      <p id="photo-caption"></p>
+      <p aria-live="polite" id="photo-caption"></p>
+      <div id="photo-nav">
+        <button id="photo-previous">‹ Previous</button>
+        <span aria-live="polite" id="photo-count"></span>
+        <button id="photo-next">Next ›</button>
+      </div>
       <img alt="Selected photograph" id="photo-full" />
       <a id="photo-original" rel="noopener" target="_blank">Open full-resolution image</a>
     </dialog>
