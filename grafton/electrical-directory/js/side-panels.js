@@ -4,7 +4,17 @@ import { h, isFreeEscape, q } from "./dom.js";
 
 const open = []; // open panels, the visible one last
 
-export const isPhone = () => matchMedia("(max-width: 700px)").matches;
+/** Panels are a bottom sheet on an upright phone, and at the right everywhere else. Matches side-panels.css. */
+export const isSheet = () => matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
+
+let pending;
+/** Read out by screen readers. Emptied first, so that the same words are read again. */
+function announce(text) {
+  const region = q("panel-announcement");
+  region.textContent = "";
+  clearTimeout(pending);
+  if (text) pending = setTimeout(() => (region.textContent = text), 100);
+}
 
 /** Show only the top panel, with a way to the one under it. */
 function layout() {
@@ -14,6 +24,7 @@ function layout() {
   const { back } = open.at(-1);
   back.hidden = !under;
   back.textContent = under ? under.linkText : "";
+  open.at(-1).root.classList.toggle("keep-back", Boolean(under?.keepVisible));
 }
 
 function toTop(panel) {
@@ -24,12 +35,13 @@ function toTop(panel) {
 
 /**
  * A panel in the shared place. `id` is its <aside>, `noun` what the hide button hides ("list"), and `onClose`
- * runs when the user closes it.
+ * runs when the user closes it. With `keepVisible`, the button leading back here stays when the panel on top of
+ * it is collapsed.
  */
-export function sidePanel(id, { noun, onClose }) {
+export function sidePanel(id, { noun, onClose, keepVisible = false }) {
   const root = q(id);
-  const panel = { root, back: null, linkText: "", opener: null, show, remove, openedBy };
-  let title, body, collapse;
+  const panel = { root, back: null, linkText: "", opener: null, keepVisible, show, expand, remove, openedBy };
+  let title, body, collapse, announcement;
 
   /** Another panel may have been opened from a button in here that is about to go away. */
   function release(heir) {
@@ -42,8 +54,16 @@ export function sidePanel(id, { noun, onClose }) {
     collapse.setAttribute("aria-expanded", String(!collapsed));
   }
 
-  /** Fill the panel and put it on top. `linkText` labels the button that leads here from the other panel. */
-  function show({ heading, linkText, content }) {
+  function expand() {
+    setCollapsed(false);
+  }
+
+  /**
+   * Fill the panel and put it on top. `linkText` labels the button that leads here from the other panel, and
+   * `summary` is read out after the heading when the panel opens without taking focus.
+   */
+  function show({ heading, linkText, summary, content }) {
+    announcement = `${heading}. ${summary}`;
     release(panel.opener);
     title = h("h2", { id: id + "-title", tabindex: -1 }, heading);
     body = h("div", { id: id + "-body", class: "panel-body" }, content);
@@ -54,6 +74,7 @@ export function sidePanel(id, { noun, onClose }) {
     panel.back = h("button", { type: "button", class: "panel-back" });
     panel.back.onclick = () => {
       const under = open.at(-2);
+      under.expand();
       toTop(under);
       under.focus();
     };
@@ -64,10 +85,11 @@ export function sidePanel(id, { noun, onClose }) {
     toTop(panel);
   }
 
-  /** Keyboard users land in the panel; mouse users keep their place. */
+  /** Keyboard users land in the panel; mouse users keep their place, so screen readers are told instead. */
   function openedBy(element, moveFocus) {
     if (element?.isConnected && !root.contains(element)) panel.opener = element;
     if (moveFocus) panel.focus();
+    announce(moveFocus ? "" : announcement);
   }
 
   /** Take the panel away without moving focus. */
@@ -78,6 +100,7 @@ export function sidePanel(id, { noun, onClose }) {
     panel.opener = null;
     root.hidden = true;
     root.replaceChildren();
+    announce("");
     layout();
   }
 
@@ -96,7 +119,7 @@ export function sidePanel(id, { noun, onClose }) {
     if (!a || /^#\d+$/.test(a.textContent.trim())) return; // "#N" links open the impact panel instead
     const target = q(a.hash.slice(1))?.getBoundingClientRect();
     const own = root.getBoundingClientRect();
-    if (isPhone() || (target && target.right > own.left && target.left < own.right)) setCollapsed(true);
+    if (isSheet() || (target && target.right > own.left && target.left < own.right)) setCollapsed(true);
   });
   return panel;
 }

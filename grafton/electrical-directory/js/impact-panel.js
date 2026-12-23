@@ -117,8 +117,8 @@ function circuitSummary(c) {
   );
 }
 
-/** Fill the side panel for the selected breakers, or remove it when there are none. */
-export function renderImpactPanel(data, selected, panel) {
+/** Fill the side panel for the selected breakers, or remove it when there are none. `control` goes at the top. */
+export function renderImpactPanel(data, selected, panel, control) {
   if (!selected.length) {
     panel.remove();
     return;
@@ -130,6 +130,7 @@ export function renderImpactPanel(data, selected, panel) {
     several && h("small", { class: "impact-tag" }, ` ${breakers.map((n) => "#" + n).join(" ")}`);
 
   const list = [
+    control,
     h(
       "p",
       { class: "impact-warning" },
@@ -168,6 +169,7 @@ export function renderImpactPanel(data, selected, panel) {
   panel.show({
     heading: `If ${numbers} ${several ? "are" : "is"} off`,
     linkText: `Back to everything on ${numbers}`,
+    summary: circuits.map((c) => c.label).join(", "),
     content: list,
   });
 }

@@ -1,9 +1,10 @@
 // Interactive floor plans: tabs, zoom/pan, markers, device details and marker relocation.
 // Reads the rendered switch box cards (#gangN) and circuit cards (#bN), so call it after those exist.
-import { deviceBreakers } from "./device-breakers.js";
+import { deviceBreakers, feedHeading } from "./device-breakers.js";
 import { breakerNumbers, downloadJson, el, h, join, q } from "./dom.js";
-import { markerTentativeBreakers } from "./impact-data.js";
-import { isPhone, sidePanel } from "./side-panels.js";
+import { deviceFeed, markerTentativeBreakers } from "./impact-data.js";
+import { askWhich, markersNear, trackFinger } from "./marker-picker.js";
+import { isSheet, sidePanel } from "./side-panels.js";
 
 const WIRING_PDF = "assets/wiring-diagrams/Wiring%20Photos.pdf";
 
@@ -42,6 +43,8 @@ export function initFloorPlans(data) {
     noun: "details",
     onClose: () => {
       selected = null;
+      shift = 0;
+      view();
       matched = [];
       state();
     },
@@ -205,7 +208,6 @@ export function initFloorPlans(data) {
           if (floor !== f) change(f);
           view(target.x, target.y, Math.max(z, 2.65));
           select(target, opener, byKeyboard(e));
-          scrollToPlan();
         };
         nav.append(b);
       };
@@ -221,7 +223,13 @@ export function initFloorPlans(data) {
       }
       panel.append(nav);
     }
-    detail.show({ heading: m.label, linkText: "Back to details: " + m.label, content: panel });
+    const breakers = [...panel.querySelectorAll(".device-breaker")].map((b) => b.textContent);
+    detail.show({
+      heading: m.label,
+      linkText: "Back to details: " + m.label,
+      summary: breakers.join(", "),
+      content: panel,
+    });
     state();
   }
   /** The same details, opened from a switch box card. The plan keeps its floor, so the page doesn't shift. */
@@ -233,9 +241,59 @@ export function initFloorPlans(data) {
     );
     detail.openedBy(opener, moveFocus);
   }
-  /** On a phone a panel covers the lower half of the screen, so keep the plan above it. */
+  /** What a marker is and its breaker, for the list of close markers. Says when a part of it has another one. */
+  function inShort(m) {
+    const kinds = {
+      switch: "Switch box",
+      light: "Light",
+      recessed: "Recessed light",
+      sconce: "Wall light",
+      chandelier: "Chandelier",
+      fan: "Fan",
+      plug: "Outlet",
+      smartplug: "Smart plug",
+      appliance: "Appliance",
+      camera: "Camera",
+    };
+    const found = parts(m).map((p) => {
+      const feed = deviceFeed(data, floor, p);
+      const text = feedHeading(data, feed).heading;
+      return {
+        name: parts(m).length > 1 ? boxes[p.box].functions[p.slot].description + ": " : "",
+        text: text + (feed.unknownSwitches.length ? "; part of this box unknown" : ""),
+      };
+    });
+    const same = found.every((f) => f.text === found[0].text);
+    return {
+      kind: kinds[m.kind],
+      breaker: same ? found[0].text : found.map((f) => f.name + f.text).join("; "),
+    };
+  }
+  /** Bring the plan into view, above a panel that covers the lower half of an upright phone. */
   function scrollToPlan() {
-    host.scrollIntoView({ block: isPhone() ? "start" : "center" });
+    host.scrollIntoView({ block: isSheet() || innerHeight < host.offsetHeight ? "start" : "center" });
+  }
+  /**
+   * Make sure the selected marker isn't off screen or behind the detail panel. The plan moves under a panel at
+   * the side, and the page scrolls: not at all if possible, else to the whole plan, else to the marker.
+   */
+  function showMarker() {
+    // Start from the plan's own position, not from where it was moved for the previous selection.
+    shift = 0;
+    view();
+    const box = () => host.querySelector(".map-marker.selected").getBoundingClientRect();
+    const panel = detail.root.getBoundingClientRect();
+    const plan = host.getBoundingClientRect();
+    const GAP = 12;
+    if (!isSheet() && box().right > panel.left - GAP) {
+      shift += (box().right - panel.left + GAP) / host.firstChild.getScreenCTM().a;
+      view();
+    }
+    const bottom = isSheet() ? panel.top : innerHeight;
+    const { top, bottom: end } = box();
+    const fits = (by) => top - by >= GAP && end - by <= bottom - GAP;
+    const wholePlan = isSheet() || plan.height > bottom ? plan.top : plan.top - (bottom - plan.height) / 2;
+    if (!fits(0)) scrollBy({ top: fits(wholePlan) ? wholePlan : (top + end - bottom) / 2 });
   }
   function select(m, opener, moveFocus) {
     reveal(m);
@@ -249,9 +307,7 @@ export function initFloorPlans(data) {
     }
     show(m);
     detail.openedBy(opener, moveFocus);
-    const marker = host.querySelector(`[data-marker="${m.id}"]`);
-    if (isPhone() && marker.getBoundingClientRect().bottom > detail.root.getBoundingClientRect().top)
-      scrollToPlan();
+    showMarker();
     if (floor === "Basement" && !ids(m).length && !q("linked-controls").hidden)
       q("linked-controls").querySelector("button")?.click();
     if ((m.kind !== "switch" || floor === "Basement") && ids(m).length) {
@@ -270,6 +326,7 @@ export function initFloorPlans(data) {
   let x = 330,
     y = 242.5,
     z = 1,
+    shift = 0, // moves the plan left, out from under a side panel
     drag = null,
     blocked = false;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -279,7 +336,7 @@ export function initFloorPlans(data) {
       h = 485 / z;
     x = clamp(cx, w / 2, 660 - w / 2);
     y = clamp(cy, h / 2, 485 - h / 2);
-    host.firstChild?.setAttribute("viewBox", [x - w / 2, y - h / 2, w, h].join(" "));
+    host.firstChild?.setAttribute("viewBox", [x - w / 2 + shift, y - h / 2, w, h].join(" "));
     host.classList.toggle("magnified", z > 1);
     meter.textContent = Math.round(z * 100) + "%";
   }
@@ -371,13 +428,40 @@ export function initFloorPlans(data) {
     view(drag.x - dx / drag.s, drag.y - dy / drag.s);
   };
   host.onpointerup = host.onpointercancel = () => (drag = null);
+  const fingerBehind = trackFinger();
   host.addEventListener(
     "click",
     (e) => {
       if (blocked && e.detail) {
         e.stopPropagation();
         blocked = false;
+        return;
       }
+      // Everything but a tap, and the basement key when it is what was tapped, acts on its exact target.
+      const finger = fingerBehind(e);
+      if (!finger) return;
+      const key = document
+        .elementFromPoint(finger.clientX, finger.clientY)
+        ?.closest("#plan-map [data-breaker-select]");
+      if (key && key.contains(e.target)) return;
+      e.stopPropagation();
+      if (key) {
+        key.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
+        return;
+      }
+      if (moving) {
+        place(finger); // the tap says where the marker goes
+        return;
+      }
+      const near = markersNear(
+        host,
+        finger,
+        (id) => plans[floor].markers.find((m) => m.id === id),
+        (m) => [m.label, m.breaker, m.box, m.slot].join("|"),
+      );
+      const pick = ({ g, m }) => select(m, g, false);
+      if (near.length === 1) pick(near[0]);
+      else if (near.length) askWhich(near, inShort, pick);
     },
     true,
   );
@@ -392,6 +476,23 @@ export function initFloorPlans(data) {
   };
   toolbar.append(el("small", "Zoom in to pan by dragging or using arrow keys. Select a symbol for details."));
   roomMenu();
+
+  /** Put the marker that is being moved where the plan was clicked. */
+  function place(e) {
+    const map = host.firstChild;
+    let point = map.createSVGPoint();
+    point.x = e.clientX;
+    point.y = e.clientY;
+    point = point.matrixTransform(map.getScreenCTM().inverse());
+    const m = plans[floor].markers.find((v) => v.id === moving);
+    m.x = Math.max(8, Math.min(652, Math.round(point.x)));
+    m.y = Math.max(8, Math.min(477, Math.round(point.y)));
+    m.status = "User relocated in current session; export positions to preserve";
+    moving = null;
+    render();
+    q("plan-note").textContent =
+      "Moved " + m.label + ". Select another marker, or export positions when finished.";
+  }
 
   function render() {
     const p = plans[floor];
@@ -457,21 +558,7 @@ export function initFloorPlans(data) {
       devices.append(g);
     }
     map.addEventListener("click", (e) => {
-      if (!moving || !q("plan-edit").checked || e.target?.closest?.("[data-breaker-select]")) return;
-      let point = map.createSVGPoint();
-      point.x = e.clientX;
-      point.y = e.clientY;
-      point = point.matrixTransform(map.getScreenCTM().inverse());
-      let m = p.markers.find((v) => v.id === moving);
-      if (m) {
-        m.x = Math.max(8, Math.min(652, Math.round(point.x)));
-        m.y = Math.max(8, Math.min(477, Math.round(point.y)));
-        m.status = "User relocated in current session; export positions to preserve";
-        moving = null;
-        render();
-        q("plan-note").textContent =
-          "Moved " + m.label + ". Select another marker, or export positions when finished.";
-      }
+      if (moving && q("plan-edit").checked && !e.target?.closest?.("[data-breaker-select]")) place(e);
     });
     host.append(map);
     view();
@@ -493,7 +580,6 @@ export function initFloorPlans(data) {
       let b = el("button", "Locate");
       b.onclick = (e) => {
         select(m, b, byKeyboard(e));
-        q("plan-map").scrollIntoView({ block: "nearest" });
       };
       row.append(b);
       q("plan-device-list").append(row);
@@ -508,6 +594,7 @@ export function initFloorPlans(data) {
     selected = null;
     matched = [];
     moving = null;
+    shift = 0;
     detail.remove();
     render();
   }
@@ -519,7 +606,11 @@ export function initFloorPlans(data) {
   q("plan-breakers").onchange = render;
   q("plan-edit").onchange = () => {
     moving = null;
-    if (q("plan-edit").checked) detail.remove();
+    if (q("plan-edit").checked) {
+      detail.remove();
+      shift = 0;
+      view();
+    }
     q("plan-map").classList.toggle("editing", q("plan-edit").checked);
     q("plan-note").textContent = q("plan-edit").checked
       ? "Select a marker, then click its new position. Export positions when finished."
@@ -578,8 +669,8 @@ export function initFloorPlans(data) {
         show(m);
         detail.openedBy(b, byKeyboard(e));
         if (floor === "Basement") view(m.x, m.y, 2.5);
-      }
-      scrollToPlan();
+        showMarker();
+      } else scrollToPlan();
       return;
     }
     // A switch box card opens its details, except where it has something of its own to click.
@@ -643,6 +734,5 @@ export function initFloorPlans(data) {
     );
     matched = ids.slice(1);
     state();
-    scrollToPlan();
   };
 }

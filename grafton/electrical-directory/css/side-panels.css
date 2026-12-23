@@ -3,7 +3,7 @@
   z-index: 30;
   top: 12px;
   right: 12px;
-  width: min(400px, calc(100vw - 24px));
+  width: min(400px, 50vw);
   max-height: calc(100vh - 24px);
   display: flex;
   flex-direction: column;
@@ -45,6 +45,7 @@
   padding: 0 14px 14px;
 }
 .panel-back {
+  flex-shrink: 0;
   margin: 8px 14px 0;
   padding: 7px 11px;
   background: #fff;
@@ -57,8 +58,23 @@
   display: none;
 }
 .collapsed .panel-body,
-.collapsed .panel-back {
+.collapsed:not(.keep-back) .panel-back {
   display: none;
+}
+.collapsed .panel-back {
+  margin-bottom: 8px;
+}
+.multi-in-panel {
+  margin: 10px 0 0;
+  padding: 7px 11px;
+  background: #fff;
+  color: #235c90;
+  border-color: #b8d0de;
+  font-size: 13px;
+}
+.multi-in-panel[aria-pressed="true"] {
+  background: #235c90;
+  color: #fff;
 }
 .collapsed .panel-head {
   border-radius: 10px;
@@ -157,7 +173,8 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-@media (max-width: 700px) {
+/* An upright phone: a bottom sheet. Matches isSheet in js/side-panels.js. */
+@media (max-width: 700px) and (orientation: portrait) {
   .side-panel {
     top: auto;
     right: 0;
@@ -165,19 +182,6 @@
     width: 100%;
     max-height: 55vh;
     border-radius: 12px 12px 0 0;
-  }
-  /* Finger-sized controls. The impact panel's own controls are part of #9. */
-  .panel-back,
-  #detail-panel button,
-  .locate-box[data-box-details] {
-    min-height: 44px;
-  }
-  #detail-panel a:not(.photo-open) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
   }
 }
 @media print {
