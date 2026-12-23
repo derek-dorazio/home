@@ -1312,8 +1312,11 @@
       "floor": "First floor",
       "room": "Foyer",
       "type": "plug",
-      "label": "Foyer wall outlet",
-      "breaker": null
+      "label": "Foyer outlet under the high side of the stairs",
+      "breaker": null,
+      "also_called": [
+        "Foyer wall outlet"
+      ]
     },
     {
       "id": "all-master-bedroom-wall-outlets",
@@ -1552,7 +1555,8 @@
       "room": "Kitchen",
       "type": "plug",
       "label": "Under-bar outlet",
-      "breaker": null
+      "breaker": 12,
+      "status": "Confirmed"
     },
     {
       "id": "front-bar-beverage-fridge",

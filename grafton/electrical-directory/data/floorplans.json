@@ -572,8 +572,9 @@
         "id": "first-floor-80",
         "kind": "plug",
         "device": "foyer-wall-outlet",
-        "x": 245,
-        "y": 411
+        "x": 236,
+        "y": 398,
+        "estimate": true
       },
       {
         "id": "first-floor-81",

@@ -16,6 +16,8 @@
 - The washer (#21) and dryer (#33/35) are confirmed by the owner during testing, no longer only from the panel label (#12).
 - The laundry countertop outlet, the garage refrigerator and the garage outlet behind the laundry counter are confirmed on #34. The name of #34 now includes them (#12).
 - #34 is rated 15A, read off its handle. It showed "?A" before (#12).
+- The outlet under the kitchen bar is confirmed on #12, with the family room outlets. The power strip beside it stays on #23 (#12).
+- The foyer's only outlet is under the high side of the stairs, so its name and place on the plan changed. Its breaker is still unknown (#12).
 - The data was restructured so that each fact is written once: a device names its breaker, a switch names the devices it controls, and the page works out the rest (`js/model.js`). `check.py` rejects repeated facts and open questions. No breaker assignment changed (#62).
 - Devices have one name everywhere, on the circuit cards, switch boxes, floor plans and search. Loads with their own switch are listed separately, such as the family room fan's light and motor or the parts of the basement bathroom (#62).
 - Free-text notes are gone. Switch boxes keep their location, and safety warnings are shown as warnings: #16 cuts the Internet, the #1 label also names the smoke detectors, and the front door's left switch is a dimmer on an outlet (#62).
