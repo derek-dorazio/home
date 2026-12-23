@@ -2607,6 +2607,20 @@
         "device": "pool-house-grill-slab-exterior-light",
         "x": 338,
         "y": 318
+      },
+      {
+        "id": "pool-house-11",
+        "kind": "plug",
+        "device": "pool-house-bar-outlets-by-4-gang",
+        "x": 108,
+        "y": 176
+      },
+      {
+        "id": "pool-house-12",
+        "kind": "plug",
+        "device": "pool-house-bar-outlet-by-sink",
+        "x": 333,
+        "y": 300
       }
     ],
     "note": "Room relationship and all device positions provisional.",

@@ -1769,14 +1769,27 @@
       "label": "Pool house grill slab exterior light",
       "breaker": 36,
       "pool_breaker": 8,
+      "status": "Confirmed",
+      "also_called": [
+        "Rear wall sconce for the grilling area"
+      ]
+    },
+    {
+      "id": "pool-house-bar-outlets-by-4-gang",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Pool house bar outlets left of the 4-gang switch",
+      "breaker": 36,
+      "pool_breaker": 7,
       "status": "Confirmed"
     },
     {
-      "id": "pool-house-wall-outlets",
+      "id": "pool-house-bar-outlet-by-sink",
       "floor": "Pool house",
-      "room": "Pool house",
+      "room": "Kitchen",
       "type": "plug",
-      "label": "Pool house wall outlets",
+      "label": "Pool house bar outlet by the sink",
       "breaker": 36,
       "pool_breaker": 7,
       "status": "Confirmed"
@@ -2964,6 +2977,8 @@
       "floor": "Pool house",
       "location": "Kitchen opposite end",
       "gangs": 1,
+      "where": "By the sink, at the opposite end of the bar from the 4-gang box, facing the back of the pool house. In a two-gang box, left of an outlet.",
+      "warning": "The outlet in the same box is on pool breaker P7. Turning off only P8 leaves part of the box live.",
       "order_verified": true,
       "functions": [
         {
