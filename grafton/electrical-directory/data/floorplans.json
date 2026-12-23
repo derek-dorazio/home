@@ -1417,6 +1417,13 @@
         "box": 52,
         "x": 296,
         "y": 306
+      },
+      {
+        "id": "second-floor-70",
+        "kind": "plug",
+        "device": "second-floor-kids-shared-bathroom-outlets",
+        "x": 305,
+        "y": 248
       }
     ],
     "note": "Reviewed layout · Outlet symbols indicate wall coverage where counts are unknown. Select a fixture for its switches. Fan motors and lights have separate controls.",

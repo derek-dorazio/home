@@ -870,7 +870,11 @@
       "type": "plug",
       "label": "Second-floor kids shared bathroom outlets",
       "breaker": 20,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "also_called": [
+        "Kids bathroom GFI outlets",
+        "Kids bathroom GFCI outlets"
+      ]
     },
     {
       "id": "master-bathroom-outlets",
@@ -1545,7 +1549,8 @@
       "room": "Kids bathroom",
       "type": "switch",
       "label": "Kids bathroom sink lights",
-      "breaker": null
+      "breaker": 6,
+      "status": "Confirmed"
     },
     {
       "id": "kids-bathroom-fan-light",
@@ -1553,7 +1558,8 @@
       "room": "Kids bathroom",
       "type": "switch",
       "label": "Kids bathroom fan light",
-      "breaker": null
+      "breaker": 6,
+      "status": "Confirmed"
     },
     {
       "id": "kids-bathroom-exhaust-fan",
@@ -1561,7 +1567,8 @@
       "room": "Kids bathroom",
       "type": "switch",
       "label": "Kids bathroom exhaust fan",
-      "breaker": null
+      "breaker": 6,
+      "status": "Confirmed"
     },
     {
       "id": "madison-ceiling-light",
