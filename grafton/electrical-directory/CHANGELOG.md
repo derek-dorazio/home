@@ -1,6 +1,24 @@
 # Changelog
 
 ## Unreleased
+- Breaker #4 is confirmed by the owner's test: all wall outlets, the ceiling light and the closet light in both Madison's and Hailey's bedrooms (#12).
+- Added the new outlet on the upstairs landing, left of Madison's door, confirmed on #4. It powers the Christmas lights on the railings.
+- Added the attic lights, confirmed on #6, and their single switch in the hallway, right of the kids bathroom door. The attic has no floor plan, so only the switch is drawn.
+- The kids bathroom sink lights, fan light and exhaust fan are confirmed on #6. Both of its GFCI outlets (#20), one on each side of the double sink, are on the plan (#12).
+- The master bedroom ceiling fan's motor is confirmed on #2, like its light (#12).
+- The smoke detectors are confirmed on #1. The one in the master bedroom is listed by name, and a warning on #1 says that turning it off cuts AC power to all of them (#12).
+- The master bathroom Jacuzzi is confirmed on #18, which was label only (#12).
+- The master bedroom switch for the Backyard Ring camera is confirmed on #12. It is the other end of the three-way in the family room box by the slider (#12).
+- The front bar beverage fridge in the basement is confirmed on #14 (#12).
+- The basement bedroom closet's light and outlet are confirmed on #14, and its light switch, light and outlet are on the plan. The light was listed as "Playroom closet light" on #34; searching for that name still finds it (#12).
+- The living room lamp on the Lutron smart plug is confirmed on #14 by its own test (#12).
+- The garage outlet on the living room wall is confirmed on #16. It is at the front, by the garage door, not midway along the wall, so its name and place on the plan changed (#12).
+- The washer (#21) and dryer (#33/35) are confirmed by the owner during testing, no longer only from the panel label (#12).
+- The laundry countertop outlet, the garage refrigerator and the garage outlet behind the laundry counter are confirmed on #34. The name of #34 now includes them (#12).
+- #34 is rated 15A, read off its handle. It showed "?A" before (#12).
+- The outlet under the kitchen bar is confirmed on #12, with the family room outlets. The power strip beside it stays on #23 (#12).
+- The foyer's only outlet is under the high side of the stairs, so its name and place on the plan changed. It is confirmed on #7, whose name now includes it (#12).
+- Added the upstairs hallway outlet below the attic light switch, confirmed on #6 (#12).
 - The data was restructured so that each fact is written once: a device names its breaker, a switch names the devices it controls, and the page works out the rest (`js/model.js`). `check.py` rejects repeated facts and open questions. No breaker assignment changed (#62).
 - Devices have one name everywhere, on the circuit cards, switch boxes, floor plans and search. Loads with their own switch are listed separately, such as the family room fan's light and motor or the parts of the basement bathroom (#62).
 - Free-text notes are gone. Switch boxes keep their location, and safety warnings are shown as warnings: #16 cuts the Internet, the #1 label also names the smoke detectors, and the front door's left switch is a dimmer on an outlet (#62).

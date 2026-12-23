@@ -10,7 +10,7 @@
       "label": "Master outlets / hallway / closets",
       "original_label": "Master bedroom + smokes",
       "category": "mixed",
-      "warning": "The panel label also names the smoke detectors (untested)."
+      "warning": "Switching this off cuts AC power to all the smoke detectors, not only the one in the master bedroom."
     },
     {
       "positions": [
@@ -60,9 +60,9 @@
         7
       ],
       "amps": 15,
-      "label": "Basement front lighting",
+      "label": "Basement front lighting / foyer outlet",
       "original_label": "Basement",
-      "category": "lighting"
+      "category": "mixed"
     },
     {
       "positions": [
@@ -283,8 +283,7 @@
         34
       ],
       "amps": 15,
-      "amps_verified": false,
-      "label": "Basement bar / rooms / lounge",
+      "label": "Basement rooms / bar / laundry / garage fridge",
       "original_label": "Basement refrigerator / lights",
       "category": "mixed"
     },
@@ -324,7 +323,7 @@
       "type": "appliance",
       "label": "Washer",
       "breaker": 21,
-      "status": "Confirmed by panel label, not tested"
+      "status": "Confirmed"
     },
     {
       "id": "dryer",
@@ -333,7 +332,7 @@
       "type": "appliance",
       "label": "Dryer",
       "breaker": 33,
-      "status": "Confirmed by panel label, not tested"
+      "status": "Confirmed"
     },
     {
       "id": "range",
@@ -870,7 +869,11 @@
       "type": "plug",
       "label": "Second-floor kids shared bathroom outlets",
       "breaker": 20,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "also_called": [
+        "Kids bathroom GFI outlets",
+        "Kids bathroom GFCI outlets"
+      ]
     },
     {
       "id": "master-bathroom-outlets",
@@ -1103,10 +1106,22 @@
     {
       "id": "playroom-closet-light",
       "floor": "Basement",
-      "room": "Playroom closet",
+      "room": "Basement bedroom closet",
       "type": "switch",
-      "label": "Playroom closet light",
-      "breaker": 34,
+      "label": "Basement bedroom closet light",
+      "breaker": 14,
+      "status": "Confirmed",
+      "also_called": [
+        "Playroom closet light"
+      ]
+    },
+    {
+      "id": "basement-bedroom-closet-outlet",
+      "floor": "Basement",
+      "room": "Basement bedroom closet",
+      "type": "plug",
+      "label": "Basement bedroom closet outlet",
+      "breaker": 14,
       "status": "Confirmed"
     },
     {
@@ -1297,8 +1312,12 @@
       "floor": "First floor",
       "room": "Foyer",
       "type": "plug",
-      "label": "Foyer wall outlet",
-      "breaker": null
+      "label": "Foyer outlet under the high side of the stairs",
+      "breaker": 7,
+      "status": "Confirmed",
+      "also_called": [
+        "Foyer wall outlet"
+      ]
     },
     {
       "id": "all-master-bedroom-wall-outlets",
@@ -1306,6 +1325,15 @@
       "room": "Master bedroom",
       "type": "plug",
       "label": "All master bedroom wall outlets",
+      "breaker": 1,
+      "status": "Confirmed"
+    },
+    {
+      "id": "master-bedroom-smoke-detector",
+      "floor": "Second floor",
+      "room": "Master bedroom",
+      "type": "appliance",
+      "label": "Master bedroom smoke detector",
       "breaker": 1,
       "status": "Confirmed"
     },
@@ -1445,20 +1473,55 @@
       "status": "Confirmed"
     },
     {
+      "id": "upstairs-landing-outlet-by-madison-door",
+      "floor": "Second floor",
+      "room": "Open foyer / stairs / landing",
+      "type": "plug",
+      "label": "Upstairs landing outlet left of Madison's door",
+      "breaker": 4,
+      "status": "Confirmed",
+      "also_called": [
+        "Christmas lights outlet for the stair railings"
+      ]
+    },
+    {
+      "id": "attic-lights",
+      "floor": "Second floor",
+      "room": "Attic",
+      "type": "switch",
+      "label": "Attic lights",
+      "breaker": 6,
+      "status": "Confirmed"
+    },
+    {
+      "id": "upstairs-hallway-outlet-below-attic-switch",
+      "floor": "Second floor",
+      "room": "Hallway outside kids bathroom",
+      "type": "plug",
+      "label": "Upstairs hallway outlet below the attic light switch",
+      "breaker": 6,
+      "status": "Confirmed"
+    },
+    {
       "id": "rear-garage-outlet-behind-laundry-counter",
       "floor": "First floor",
       "room": "Garage",
       "type": "plug",
       "label": "Rear garage outlet behind laundry counter",
-      "breaker": null
+      "breaker": 34,
+      "status": "Confirmed"
     },
     {
       "id": "garage-outlet-midway-along-living-room-wall",
       "floor": "First floor",
       "room": "Garage",
       "type": "plug",
-      "label": "Garage outlet midway along living room wall",
-      "breaker": null
+      "label": "Garage outlet by the garage door, on the living room wall",
+      "breaker": 16,
+      "status": "Confirmed",
+      "also_called": [
+        "Garage outlet midway along living room wall"
+      ]
     },
     {
       "id": "garage-refrigerator",
@@ -1466,7 +1529,8 @@
       "room": "Garage",
       "type": "appliance",
       "label": "Garage refrigerator",
-      "breaker": null
+      "breaker": 34,
+      "status": "Confirmed"
     },
     {
       "id": "laundry-countertop-outlet-near-deck",
@@ -1474,7 +1538,8 @@
       "room": "Laundry",
       "type": "plug",
       "label": "Laundry countertop outlet near deck",
-      "breaker": null
+      "breaker": 34,
+      "status": "Confirmed"
     },
     {
       "id": "exterior-outlet-beside-slider",
@@ -1492,7 +1557,7 @@
       "type": "appliance",
       "label": "Lamp on Lutron smart plug",
       "breaker": 14,
-      "status": "Mapped circuit; individual outlet not retested"
+      "status": "Confirmed"
     },
     {
       "id": "under-bar-outlet",
@@ -1500,7 +1565,8 @@
       "room": "Kitchen",
       "type": "plug",
       "label": "Under-bar outlet",
-      "breaker": null
+      "breaker": 12,
+      "status": "Confirmed"
     },
     {
       "id": "front-bar-beverage-fridge",
@@ -1508,7 +1574,8 @@
       "room": "Bar",
       "type": "appliance",
       "label": "Front bar beverage fridge",
-      "breaker": null
+      "breaker": 14,
+      "status": "Confirmed"
     },
     {
       "id": "master-bedroom-ceiling-fan-motor",
@@ -1516,7 +1583,8 @@
       "room": "Master bedroom",
       "type": "switch",
       "label": "Master bedroom ceiling fan motor",
-      "breaker": null
+      "breaker": 2,
+      "status": "Confirmed"
     },
     {
       "id": "kids-bathroom-sink-lights",
@@ -1524,7 +1592,8 @@
       "room": "Kids bathroom",
       "type": "switch",
       "label": "Kids bathroom sink lights",
-      "breaker": null
+      "breaker": 6,
+      "status": "Confirmed"
     },
     {
       "id": "kids-bathroom-fan-light",
@@ -1532,7 +1601,8 @@
       "room": "Kids bathroom",
       "type": "switch",
       "label": "Kids bathroom fan light",
-      "breaker": null
+      "breaker": 6,
+      "status": "Confirmed"
     },
     {
       "id": "kids-bathroom-exhaust-fan",
@@ -1540,7 +1610,8 @@
       "room": "Kids bathroom",
       "type": "switch",
       "label": "Kids bathroom exhaust fan",
-      "breaker": null
+      "breaker": 6,
+      "status": "Confirmed"
     },
     {
       "id": "madison-ceiling-light",
@@ -1548,7 +1619,8 @@
       "room": "Madison bedroom",
       "type": "switch",
       "label": "Madison ceiling light",
-      "breaker": null,
+      "breaker": 4,
+      "status": "Confirmed",
       "also_called": [
         "Madison bedroom flush-mount ceiling light"
       ]
@@ -1559,7 +1631,8 @@
       "room": "Madison bedroom",
       "type": "switch",
       "label": "Madison closet light",
-      "breaker": null
+      "breaker": 4,
+      "status": "Confirmed"
     },
     {
       "id": "madison-bedroom-wall-outlets",
@@ -1567,8 +1640,8 @@
       "room": "Madison bedroom",
       "type": "plug",
       "label": "Madison bedroom wall outlets",
-      "breaker": null,
-      "suspected_breaker": 4
+      "breaker": 4,
+      "status": "Confirmed"
     },
     {
       "id": "hailey-ceiling-light",
@@ -1576,7 +1649,8 @@
       "room": "Hailey bedroom",
       "type": "switch",
       "label": "Hailey ceiling light",
-      "breaker": null,
+      "breaker": 4,
+      "status": "Confirmed",
       "also_called": [
         "Hailey bedroom flush-mount ceiling light"
       ]
@@ -1587,7 +1661,8 @@
       "room": "Hailey bedroom",
       "type": "switch",
       "label": "Hailey closet light",
-      "breaker": null
+      "breaker": 4,
+      "status": "Confirmed"
     },
     {
       "id": "hailey-bedroom-wall-outlets",
@@ -1595,8 +1670,8 @@
       "room": "Hailey bedroom",
       "type": "plug",
       "label": "Hailey bedroom wall outlets",
-      "breaker": null,
-      "suspected_breaker": 4
+      "breaker": 4,
+      "status": "Confirmed"
     },
     {
       "id": "master-bathroom-jacuzzi",
@@ -1604,8 +1679,11 @@
       "room": "Master bathroom",
       "type": "appliance",
       "label": "Master bathroom Jacuzzi",
-      "breaker": null,
-      "suspected_breaker": 18
+      "breaker": 18,
+      "status": "Confirmed",
+      "also_called": [
+        "Master bathroom spa"
+      ]
     },
     {
       "id": "pool-house-storage-room-ceiling-light",
@@ -1923,8 +2001,7 @@
           "controls": [
             "backyard-ring-camera"
           ],
-          "control": "Manual Decora three-way",
-          "feed_unverified": true
+          "control": "Manual Decora three-way"
         }
       ]
     },
@@ -2854,6 +2931,36 @@
             "corner-seating-nook-overhead-lights"
           ],
           "control": "Wired switch"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "floor": "Second floor",
+      "location": "Hallway outside kids bathroom",
+      "where": "Right of the kids bathroom door, between the door and the right sconce.",
+      "gangs": 1,
+      "order_verified": true,
+      "functions": [
+        {
+          "controls": [
+            "attic-lights"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "floor": "Basement",
+      "location": "Basement bedroom closet",
+      "where": "Right of the closet.",
+      "gangs": 1,
+      "order_verified": true,
+      "functions": [
+        {
+          "controls": [
+            "playroom-closet-light"
+          ]
         }
       ]
     }

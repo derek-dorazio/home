@@ -572,8 +572,9 @@
         "id": "first-floor-80",
         "kind": "plug",
         "device": "foyer-wall-outlet",
-        "x": 245,
-        "y": 411
+        "x": 236,
+        "y": 398,
+        "estimate": true
       },
       {
         "id": "first-floor-81",
@@ -671,7 +672,7 @@
         "kind": "plug",
         "device": "garage-outlet-midway-along-living-room-wall",
         "x": 486,
-        "y": 393
+        "y": 431
       },
       {
         "id": "first-floor-95",
@@ -892,7 +893,7 @@
     }
   },
   "Second floor": {
-    "svg": "<g data-layer=\"architecture\"><rect x=\"45\" y=\"28\" width=\"242\" height=\"190\" class=\"void\" /><rect x=\"45\" y=\"218\" width=\"160\" height=\"116\" class=\"room\" /><rect x=\"45\" y=\"334\" width=\"160\" height=\"114\" class=\"room\" /><rect x=\"205\" y=\"218\" width=\"45\" height=\"81\" class=\"room\" /><rect x=\"250\" y=\"218\" width=\"80\" height=\"81\" class=\"room\" /><rect x=\"330\" y=\"218\" width=\"84\" height=\"81\" class=\"room\" /><rect x=\"414\" y=\"218\" width=\"66\" height=\"81\" class=\"room\" /><rect x=\"205\" y=\"299\" width=\"40\" height=\"91\" class=\"room\" /><rect x=\"245\" y=\"299\" width=\"85\" height=\"40\" class=\"room\" /><rect x=\"330\" y=\"299\" width=\"150\" height=\"40\" class=\"room\" /><rect x=\"245\" y=\"339\" width=\"65\" height=\"109\" class=\"void\" /><rect x=\"310\" y=\"339\" width=\"104\" height=\"109\" class=\"room\" /><rect x=\"414\" y=\"339\" width=\"66\" height=\"109\" class=\"room\" /><path d=\"M480 245H640V396H610V448H510V396H480Z\" class=\"room\" /><rect x=\"536\" y=\"242\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M536 245h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"560\" y=\"242\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M560 245h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"524\" y=\"445\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M524 448h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"548\" y=\"445\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M548 448h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"572\" y=\"445\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M572 448h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><text x=\"560\" y=\"401\" class=\"note\">Dormered alcove</text><rect x=\"205\" y=\"390\" width=\"40\" height=\"58\" class=\"stair\" /><path d=\"M205 397h40\" class=\"thin\" /><path d=\"M205 404h40\" class=\"thin\" /><path d=\"M205 411h40\" class=\"thin\" /><path d=\"M205 418h40\" class=\"thin\" /><path d=\"M205 425h40\" class=\"thin\" /><path d=\"M205 432h40\" class=\"thin\" /><path d=\"M205 439h40\" class=\"thin\" /><path d=\"M205 446h40\" class=\"thin\" /><path d=\"M205 301v19\" class=\"opening\" /><path d=\"M205 345v22\" class=\"opening\" /><path d=\"M245 299v30\" class=\"opening\" /><path d=\"M330 310v25\" class=\"opening\" /><path d=\"M480 305v30\" class=\"opening\" /><path d=\"M260 299h26\" class=\"opening\" /><path d=\"M356 299h26\" class=\"opening\" /><path d=\"M435 299h26\" class=\"opening\" /><path d=\"M435 339h26\" class=\"opening\" /><path d=\"M312 339h26\" class=\"opening\" /><path d=\"M214 299h22\" class=\"opening\" /><rect x=\"177\" y=\"219\" width=\"27\" height=\"79\" fill=\"#dceae7\" stroke=\"#567b76\" /><rect x=\"78\" y=\"335\" width=\"105\" height=\"27\" fill=\"#dceae7\" stroke=\"#567b76\" /><rect x=\"354\" y=\"340\" width=\"59\" height=\"32\" fill=\"#dceae7\" stroke=\"#567b76\" /><g transform=\"translate(250 218) scale(.154717 .15283) translate(-70 -110)\"><path d=\"M70 640V110H1130V640Z\" fill=\"#f4f8fa\" />\n<path d=\"M70 640V110H1130V640H860M730 640H335M205 640H70M600 110V640\" stroke=\"#2d495d\" stroke-width=\"7\" fill=\"none\" />\n</g></g><g data-layer=\"furnishings\"><g transform=\"translate(250 218) scale(.154717 .15283) translate(-70 -110)\"><rect x=\"75\" y=\"115\" width=\"160\" height=\"316\" rx=\"6\" fill=\"#cee5ed\" stroke=\"#7192a1\" stroke-width=\"2\" />\n<rect x=\"87\" y=\"128\" width=\"136\" height=\"289\" rx=\"53\" class=\"fixture\" /><circle cx=\"155\" cy=\"155\" r=\"6\" fill=\"#799aa5\" />\n<rect x=\"74\" y=\"448\" width=\"126\" height=\"188\" fill=\"#d9eae3\" stroke=\"#709b8a\" stroke-width=\"2\" />\n<path d=\"M899 115H1125V411H1080Z\" fill=\"#cee5ed\" stroke=\"#7192a1\" stroke-width=\"2\" />\n<path d=\"M933 133H1107V390H1091Q986 252 933 133Z\" class=\"fixture\" />\n<rect x=\"899\" y=\"411\" width=\"226\" height=\"225\" fill=\"#dbedf4\" stroke=\"#7192a1\" stroke-width=\"3\" /><path d=\"M900 412L1124 635M1124 412L900 635\" stroke=\"#bad7e2\" />\n<g transform=\"translate(600 0) scale(-1 1)\"><rect x=\"5\" y=\"267\" width=\"129\" height=\"318\" fill=\"#eadfcf\" stroke=\"#ac9575\" stroke-width=\"2\" /><path d=\"M14 284V570\" stroke=\"#73a2b3\" stroke-width=\"7\" /><ellipse cx=\"78\" cy=\"349\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 349h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"349\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"78\" cy=\"503\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 503h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"503\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"86\" cy=\"192\" rx=\"52\" ry=\"38\" class=\"fixture\" /><ellipse cx=\"88\" cy=\"192\" rx=\"35\" ry=\"25\" class=\"fixture\" /><rect x=\"8\" y=\"144\" width=\"35\" height=\"96\" rx=\"7\" class=\"fixture\" /></g><g transform=\"translate(600 0) scale(1 1)\"><rect x=\"5\" y=\"267\" width=\"129\" height=\"318\" fill=\"#eadfcf\" stroke=\"#ac9575\" stroke-width=\"2\" /><path d=\"M14 284V570\" stroke=\"#73a2b3\" stroke-width=\"7\" /><ellipse cx=\"78\" cy=\"349\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 349h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"349\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"78\" cy=\"503\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 503h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"503\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"86\" cy=\"192\" rx=\"52\" ry=\"38\" class=\"fixture\" /><ellipse cx=\"88\" cy=\"192\" rx=\"35\" ry=\"25\" class=\"fixture\" /><rect x=\"8\" y=\"144\" width=\"35\" height=\"96\" rx=\"7\" class=\"fixture\" /></g></g><g stroke=\"#8ca4b3\" stroke-width=\".8\"><rect x=\"575\" y=\"290\" width=\"63\" height=\"62\" rx=\"3\" fill=\"#dbe6ee\" /><rect x=\"617\" y=\"294\" width=\"17\" height=\"25\" rx=\"3\" fill=\"white\" /><rect x=\"617\" y=\"323\" width=\"17\" height=\"25\" rx=\"3\" fill=\"white\" /><path d=\"M610 290V352\" /></g><text x=\"594\" y=\"323\" class=\"note\">Bed</text></g><g data-layer=\"labels\"><text x=\"185\" y=\"257\" class=\"note\" transform=\"rotate(-90 185 257)\">Closets</text><text x=\"113\" y=\"351\" class=\"note\" transform=\"rotate(0 113 351)\">Closet</text><text x=\"374\" y=\"358\" class=\"note\" transform=\"rotate(0 374 358)\">Closet</text><text x=\"166.0\" y=\"45\" class=\"roomlabel\">Vaulted family room below</text><text x=\"110\" y=\"250\" class=\"roomlabel\">Jackson</text><text x=\"125.0\" y=\"385\" class=\"roomlabel\">Madison</text><text x=\"228\" y=\"242\" class=\"roomlabel\" style=\"font-size:6px\">Hall closet</text><text x=\"290.0\" y=\"213\" class=\"roomlabel\">Kids bath</text><text x=\"372.0\" y=\"213\" class=\"roomlabel\">Master bath</text><text x=\"447.0\" y=\"235\" class=\"roomlabel\" style=\"font-size:6px\">Walk-in closet</text><text x=\"228\" y=\"347\" class=\"roomlabel\" style=\"font-size:6px\">Landing</text><text x=\"287.5\" y=\"316\" class=\"roomlabel\">6 ft hallway</text><text x=\"414\" y=\"331\" class=\"roomlabel\">Master hall</text><text x=\"277.5\" y=\"356\" class=\"roomlabel\">Open foyer</text><text x=\"360\" y=\"389\" class=\"roomlabel\">Hailey</text><text x=\"449\" y=\"376\" class=\"roomlabel\">Small closet</text><text x=\"560.0\" y=\"270\" class=\"roomlabel\">Master bedroom</text><text x=\"325\" y=\"13\" class=\"orientation\">BACK OF HOUSE</text><text x=\"354\" y=\"467\" class=\"orientation\">FRONT OF HOUSE</text></g>",
+    "svg": "<g data-layer=\"architecture\"><rect x=\"45\" y=\"28\" width=\"242\" height=\"190\" class=\"void\" /><rect x=\"45\" y=\"218\" width=\"160\" height=\"116\" class=\"room\" /><rect x=\"45\" y=\"334\" width=\"160\" height=\"114\" class=\"room\" /><rect x=\"205\" y=\"218\" width=\"45\" height=\"81\" class=\"room\" /><rect x=\"250\" y=\"218\" width=\"80\" height=\"81\" class=\"room\" /><rect x=\"330\" y=\"218\" width=\"84\" height=\"81\" class=\"room\" /><rect x=\"414\" y=\"218\" width=\"66\" height=\"81\" class=\"room\" /><rect x=\"205\" y=\"299\" width=\"40\" height=\"91\" class=\"room\" /><rect x=\"245\" y=\"299\" width=\"85\" height=\"40\" class=\"room\" /><rect x=\"330\" y=\"299\" width=\"150\" height=\"40\" class=\"room\" /><rect x=\"245\" y=\"339\" width=\"65\" height=\"109\" class=\"void\" /><rect x=\"310\" y=\"339\" width=\"104\" height=\"109\" class=\"room\" /><rect x=\"414\" y=\"339\" width=\"66\" height=\"109\" class=\"room\" /><path d=\"M480 245H640V396H610V448H510V396H480Z\" class=\"room\" /><rect x=\"536\" y=\"242\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M536 245h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"560\" y=\"242\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M560 245h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"524\" y=\"445\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M524 448h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"548\" y=\"445\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M548 448h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><rect x=\"572\" y=\"445\" width=\"24\" height=\"6\" class=\"window\" /><path d=\"M572 448h24\" stroke=\"#4785a4\" stroke-width=\".6\" /><text x=\"560\" y=\"401\" class=\"note\">Dormered alcove</text><rect x=\"205\" y=\"390\" width=\"40\" height=\"58\" class=\"stair\" /><path d=\"M205 397h40\" class=\"thin\" /><path d=\"M205 404h40\" class=\"thin\" /><path d=\"M205 411h40\" class=\"thin\" /><path d=\"M205 418h40\" class=\"thin\" /><path d=\"M205 425h40\" class=\"thin\" /><path d=\"M205 432h40\" class=\"thin\" /><path d=\"M205 439h40\" class=\"thin\" /><path d=\"M205 446h40\" class=\"thin\" /><path d=\"M205 301v19\" class=\"opening\" /><path d=\"M205 345v22\" class=\"opening\" /><path d=\"M245 299v30\" class=\"opening\" /><path d=\"M330 310v25\" class=\"opening\" /><path d=\"M480 305v30\" class=\"opening\" /><path d=\"M260 299h26\" class=\"opening\" /><path d=\"M356 299h26\" class=\"opening\" /><path d=\"M435 299h26\" class=\"opening\" /><path d=\"M435 339h26\" class=\"opening\" /><path d=\"M312 339h26\" class=\"opening\" /><path d=\"M214 299h22\" class=\"opening\" /><rect x=\"177\" y=\"219\" width=\"27\" height=\"79\" fill=\"#dceae7\" stroke=\"#567b76\" /><rect x=\"78\" y=\"335\" width=\"105\" height=\"27\" fill=\"#dceae7\" stroke=\"#567b76\" /><rect x=\"354\" y=\"340\" width=\"59\" height=\"32\" fill=\"#dceae7\" stroke=\"#567b76\" /><g transform=\"translate(250 218) scale(.154717 .15283) translate(-70 -110)\"><path d=\"M70 640V110H1130V640Z\" fill=\"#f4f8fa\" />\n<path d=\"M70 640V110H1130V640H860M730 640H335M205 640H70M600 110V640\" stroke=\"#2d495d\" stroke-width=\"7\" fill=\"none\" />\n</g></g><g data-layer=\"furnishings\"><g transform=\"translate(250 218) scale(.154717 .15283) translate(-70 -110)\"><rect x=\"75\" y=\"115\" width=\"160\" height=\"316\" rx=\"6\" fill=\"#cee5ed\" stroke=\"#7192a1\" stroke-width=\"2\" />\n<rect x=\"87\" y=\"128\" width=\"136\" height=\"289\" rx=\"53\" class=\"fixture\" /><circle cx=\"155\" cy=\"155\" r=\"6\" fill=\"#799aa5\" />\n<rect x=\"74\" y=\"448\" width=\"126\" height=\"188\" fill=\"#d9eae3\" stroke=\"#709b8a\" stroke-width=\"2\" />\n<path d=\"M899 115H1125V411H1080Z\" fill=\"#cee5ed\" stroke=\"#7192a1\" stroke-width=\"2\" />\n<path d=\"M933 133H1107V390H1091Q986 252 933 133Z\" class=\"fixture\" />\n<rect x=\"899\" y=\"411\" width=\"226\" height=\"225\" fill=\"#dbedf4\" stroke=\"#7192a1\" stroke-width=\"3\" /><path d=\"M900 412L1124 635M1124 412L900 635\" stroke=\"#bad7e2\" />\n<g transform=\"translate(600 0) scale(-1 1)\"><rect x=\"5\" y=\"267\" width=\"129\" height=\"318\" fill=\"#eadfcf\" stroke=\"#ac9575\" stroke-width=\"2\" /><path d=\"M14 284V570\" stroke=\"#73a2b3\" stroke-width=\"7\" /><ellipse cx=\"78\" cy=\"349\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 349h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"349\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"78\" cy=\"503\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 503h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"503\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"86\" cy=\"192\" rx=\"52\" ry=\"38\" class=\"fixture\" /><ellipse cx=\"88\" cy=\"192\" rx=\"35\" ry=\"25\" class=\"fixture\" /><rect x=\"8\" y=\"144\" width=\"35\" height=\"96\" rx=\"7\" class=\"fixture\" /></g><g transform=\"translate(600 0) scale(1 1)\"><rect x=\"5\" y=\"267\" width=\"129\" height=\"318\" fill=\"#eadfcf\" stroke=\"#ac9575\" stroke-width=\"2\" /><path d=\"M14 284V570\" stroke=\"#73a2b3\" stroke-width=\"7\" /><ellipse cx=\"78\" cy=\"349\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 349h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"349\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"78\" cy=\"503\" rx=\"41\" ry=\"58\" class=\"fixture\" /><path d=\"M29 503h24\" stroke=\"#7295a2\" stroke-width=\"7\" /><circle cx=\"78\" cy=\"503\" r=\"5\" fill=\"#87a7b4\" /><ellipse cx=\"86\" cy=\"192\" rx=\"52\" ry=\"38\" class=\"fixture\" /><ellipse cx=\"88\" cy=\"192\" rx=\"35\" ry=\"25\" class=\"fixture\" /><rect x=\"8\" y=\"144\" width=\"35\" height=\"96\" rx=\"7\" class=\"fixture\" /></g></g><g stroke=\"#8ca4b3\" stroke-width=\".8\"><rect x=\"575\" y=\"290\" width=\"63\" height=\"62\" rx=\"3\" fill=\"#dbe6ee\" /><rect x=\"617\" y=\"294\" width=\"17\" height=\"25\" rx=\"3\" fill=\"white\" /><rect x=\"617\" y=\"323\" width=\"17\" height=\"25\" rx=\"3\" fill=\"white\" /><path d=\"M610 290V352\" /></g><text x=\"594\" y=\"323\" class=\"note\">Bed</text></g><g data-layer=\"labels\"><text x=\"185\" y=\"257\" class=\"note\" transform=\"rotate(-90 185 257)\">Closets</text><text x=\"113\" y=\"351\" class=\"note\" transform=\"rotate(0 113 351)\">Closet</text><text x=\"374\" y=\"358\" class=\"note\" transform=\"rotate(0 374 358)\">Closet</text><text x=\"166.0\" y=\"45\" class=\"roomlabel\">Vaulted family room below</text><text x=\"110\" y=\"250\" class=\"roomlabel\">Jackson</text><text x=\"125.0\" y=\"385\" class=\"roomlabel\">Madison</text><text x=\"228\" y=\"242\" class=\"roomlabel\" style=\"font-size:6px\">Hall closet</text><text x=\"290.0\" y=\"213\" class=\"roomlabel\">Kids bath</text><text x=\"372.0\" y=\"213\" class=\"roomlabel\">Master bath</text><text x=\"447.0\" y=\"235\" class=\"roomlabel\" style=\"font-size:6px\">Walk-in closet</text><text x=\"228\" y=\"347\" class=\"roomlabel\" style=\"font-size:6px\">Landing</text><text x=\"284\" y=\"331\" class=\"roomlabel\">6 ft hallway</text><text x=\"414\" y=\"331\" class=\"roomlabel\">Master hall</text><text x=\"277.5\" y=\"356\" class=\"roomlabel\">Open foyer</text><text x=\"360\" y=\"389\" class=\"roomlabel\">Hailey</text><text x=\"449\" y=\"376\" class=\"roomlabel\">Small closet</text><text x=\"560.0\" y=\"270\" class=\"roomlabel\">Master bedroom</text><text x=\"325\" y=\"13\" class=\"orientation\">BACK OF HOUSE</text><text x=\"354\" y=\"467\" class=\"orientation\">FRONT OF HOUSE</text></g>",
     "markers": [
       {
         "id": "second-floor-0",
@@ -1403,6 +1404,34 @@
         "x": 329,
         "y": 284,
         "compact": true
+      },
+      {
+        "id": "second-floor-68",
+        "kind": "plug",
+        "device": "upstairs-landing-outlet-by-madison-door",
+        "x": 212,
+        "y": 377
+      },
+      {
+        "id": "second-floor-69",
+        "kind": "switch",
+        "box": 52,
+        "x": 296,
+        "y": 306
+      },
+      {
+        "id": "second-floor-70",
+        "kind": "plug",
+        "device": "second-floor-kids-shared-bathroom-outlets",
+        "x": 305,
+        "y": 248
+      },
+      {
+        "id": "second-floor-71",
+        "kind": "plug",
+        "device": "upstairs-hallway-outlet-below-attic-switch",
+        "x": 308,
+        "y": 306
       }
     ],
     "note": "Reviewed layout · Outlet symbols indicate wall coverage where counts are unknown. Select a fixture for its switches. Fan motors and lights have separate controls.",
@@ -1428,7 +1457,9 @@
         "Master walk-in closet"
       ],
       "Hall closet": [],
-      "6 ft hallway": [],
+      "6 ft hallway": [
+        "Hallway outside kids bathroom"
+      ],
       "Open foyer": [
         "Open foyer / stairs / landing",
         "Top of landing"
@@ -2221,6 +2252,30 @@
         "y": 81,
         "inset": true,
         "original": "basement-55"
+      },
+      {
+        "id": "basement-88",
+        "kind": "light",
+        "device": "playroom-closet-light",
+        "x": 281,
+        "y": 284,
+        "estimate": true
+      },
+      {
+        "id": "basement-89",
+        "kind": "plug",
+        "device": "basement-bedroom-closet-outlet",
+        "x": 275,
+        "y": 303,
+        "estimate": true
+      },
+      {
+        "id": "basement-90",
+        "kind": "switch",
+        "box": 53,
+        "x": 300,
+        "y": 281,
+        "estimate": true
       }
     ],
     "note": "Reviewed basement · Dotted outlines indicate approximate positions. Some symbols represent grouped outlets. The inset repeats the four nook connections. Select a symbol to see its circuits and controls.",
@@ -2272,7 +2327,8 @@
         "Far end of basement hallway"
       ],
       "Bedroom": [
-        "Basement bedroom"
+        "Basement bedroom",
+        "Basement bedroom closet"
       ],
       "Bathroom": [
         "Basement bathroom"

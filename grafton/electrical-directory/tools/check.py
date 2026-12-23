@@ -77,7 +77,7 @@ unique([d["label"] for d in devices], "device labels")
 by_id = {d["id"]: d for d in devices}
 
 # A light or fan needs its switch, except where the switch is still unknown (issue #60)
-NO_KNOWN_SWITCH = {"two-recessed-lights-above-front-lounge-couch", "playroom-closet-light"}
+NO_KNOWN_SWITCH = {"two-recessed-lights-above-front-lounge-couch"}
 controlled = {x for b in boxes for f in b["functions"] for x in f["controls"]}
 for d in devices:
     if d["type"] == "switch" and (d["id"] in controlled) == (d["id"] in NO_KNOWN_SWITCH):
