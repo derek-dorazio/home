@@ -324,7 +324,7 @@
       "type": "appliance",
       "label": "Washer",
       "breaker": 21,
-      "status": "Confirmed by panel label, not tested"
+      "status": "Confirmed"
     },
     {
       "id": "dryer",

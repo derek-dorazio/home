@@ -53,7 +53,7 @@ Photos live in `assets/photos/box-N/`. Wiring photos are in `assets/wiring-diagr
 
 ## Accuracy rules (safety-relevant)
 
-- Keep three states distinct: **confirmed** (observed power loss/restoration, or the owner says so), **tentative** and **unknown** (`?`). Never upgrade tentative to confirmed without the owner saying so. If the owner confirms from the panel label without a test (washer, dryer, range), use the status "Confirmed by panel label, not tested" on the circuit, so the page says how it is known.
+- Keep three states distinct: **confirmed** (observed power loss/restoration, or the owner says so), **tentative** and **unknown** (`?`). Never upgrade tentative to confirmed without the owner saying so. If the owner confirms from the panel label without a test (dryer, range), use the status "Confirmed by panel label, not tested" on the circuit, so the page says how it is known.
 - Never infer conductor functions from wire colors or photos.
 - Highlighting is a simulation, not proof of isolation. Keep the "verify absence of voltage" reminder.
 - Keep existing circuit numbers, odd/even panel alignment, box IDs, marker IDs and device IDs stable.

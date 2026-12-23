@@ -13,6 +13,7 @@
 - The basement bedroom closet's light and outlet are confirmed on #14, and its light switch, light and outlet are on the plan. The light was listed as "Playroom closet light" on #34; searching for that name still finds it (#12).
 - The living room lamp on the Lutron smart plug is confirmed on #14 by its own test (#12).
 - The garage outlet on the living room wall is confirmed on #16. It is at the front, by the garage door, not midway along the wall, so its name and place on the plan changed (#12).
+- The washer is confirmed on #21 by test, no longer only from the panel label (#12).
 - The data was restructured so that each fact is written once: a device names its breaker, a switch names the devices it controls, and the page works out the rest (`js/model.js`). `check.py` rejects repeated facts and open questions. No breaker assignment changed (#62).
 - Devices have one name everywhere, on the circuit cards, switch boxes, floor plans and search. Loads with their own switch are listed separately, such as the family room fan's light and motor or the parts of the basement bathroom (#62).
 - Free-text notes are gone. Switch boxes keep their location, and safety warnings are shown as warnings: #16 cuts the Internet, the #1 label also names the smoke detectors, and the front door's left switch is a dimmer on an outlet (#62).
