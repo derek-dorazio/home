@@ -35,7 +35,7 @@ async function start() {
   renderReference(data);
 
   initSearch();
-  initLinkedControls(data);
+  initLinkedControls(data); // before the impact panel, so it gets the Escape key first
   const refreshImpact = initBreakerImpact(data);
   initRoomDirectory(data, refreshImpact);
   initRelationships(data);

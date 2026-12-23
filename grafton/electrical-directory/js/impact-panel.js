@@ -8,6 +8,7 @@ const LOAD_TYPES = {
   switch: ["lighting", "Light or switched load"],
   plug: ["outlets", "Outlet"],
   appliance: ["appliance", "Appliance"],
+  branch: ["specialty", "Subpanel branch"],
 };
 
 function loadItem(load, tags) {
@@ -35,6 +36,7 @@ function boxItem(box, tags) {
       "span",
       null,
       link(box.location, "gang" + box.id),
+      box.note && h("small", null, ` · ${box.note}`),
       h(
         "ul",
         null,
@@ -78,6 +80,31 @@ function floorSection(f, tags) {
   );
 }
 
+/** Kept apart from the floor lists, so these never read as loads somebody has tested. */
+function labelOnlySection(items, several, tags) {
+  return h(
+    "section",
+    { class: "impact-label-only" },
+    h("h3", null, "Label only, not tested"),
+    h(
+      "p",
+      null,
+      `On the floor plan because of the panel label. Not confirmed to be on ${several ? "these circuits" : "this circuit"}.`,
+    ),
+    h(
+      "ul",
+      null,
+      items.map((x) =>
+        h(
+          "li",
+          { class: "tentative" },
+          h("span", null, x.label, h("small", null, ` · ${x.floor}`), tags(x.breakers)),
+        ),
+      ),
+    ),
+  );
+}
+
 function circuitSummary(c, collapse) {
   const certainty = circuitCertainty(c);
   const main = c.positions[0];
@@ -113,7 +140,7 @@ export function renderImpactPanel(data, selected, { onClose }) {
     panel.replaceChildren();
     return;
   }
-  const { circuits, floors, exclusions } = affectedBy(data, selected);
+  const { circuits, floors, labelOnly, exclusions } = affectedBy(data, selected);
   const several = selected.length > 1;
   const tags = (breakers) =>
     several && h("small", { class: "impact-tag" }, ` ${breakers.map((n) => "#" + n).join(" ")}`);
@@ -148,6 +175,7 @@ export function renderImpactPanel(data, selected, { onClose }) {
     floors.length
       ? floors.map((f) => floorSection(f, tags))
       : h("p", null, "No tested loads are mapped yet. Go by the panel label and test before relying on it."),
+    labelOnly.length > 0 && labelOnlySection(labelOnly, several, tags),
     exclusions.length > 0 &&
       h(
         "section",

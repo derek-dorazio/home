@@ -1,6 +1,6 @@
 // Simulates breakers being off: highlights everything with a matching data-impact and opens the impact panel.
 // Dispatches "breaker-selection" on window with the selected breaker numbers.
-import { q } from "./dom.js";
+import { isFreeEscape, q } from "./dom.js";
 import { renderImpactPanel } from "./impact-panel.js";
 
 /** Returns a function that reapplies the highlighting, for use after rendering new elements. */
@@ -88,7 +88,7 @@ export function initBreakerImpact(data) {
     opened(a, e.detail === 0 && e.isTrusted);
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && active.size) close();
+    if (isFreeEscape(e) && active.size) close();
     if (["Enter", " "].includes(e.key) && e.target.matches("[data-breaker-select]")) {
       e.preventDefault();
       choose(e.target, true);

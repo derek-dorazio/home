@@ -43,5 +43,13 @@ export function downloadJson(name, value) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+/**
+ * True when this Escape press is still unclaimed, so that one press closes one layer: photo dialog, then
+ * linked-controls highlight, then impact panel. A handler that closes something calls preventDefault().
+ * The browser closes an open dialog itself, and a held-down key counts once.
+ */
+export const isFreeEscape = (e) =>
+  e.key === "Escape" && !e.repeat && !e.defaultPrevented && !document.querySelector("dialog[open]");
+
 /** Breaker numbers in a value such as 12, "12 + 13" or null, as strings. */
 export const breakerNumbers = (value) => String(value ?? "").match(/\d+/g) || [];

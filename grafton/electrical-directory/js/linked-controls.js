@@ -1,10 +1,13 @@
 // Highlights every switch in a shared control group (three-way, four-way, Pico).
 // Dispatches "linked-selection" on window with the selected group indexes.
-import { el, link, q } from "./dom.js";
+import { el, isFreeEscape, link, q } from "./dom.js";
 
 export function initLinkedControls({ highlight_groups: groups, switch_box_groups: boxes }) {
   const bar = q("linked-controls");
+  let opener = null;
   function clear() {
+    // Hiding the bar would drop focus from anything inside it.
+    if (bar.contains(document.activeElement) && opener?.isConnected) opener.focus({ preventScroll: true });
     document.querySelectorAll(".linked-active").forEach((x) => {
       x.classList.remove("linked-active");
       if (x.matches(".slot")) x.setAttribute("aria-pressed", "false");
@@ -40,12 +43,17 @@ export function initLinkedControls({ highlight_groups: groups, switch_box_groups
     const t = e.target.closest("[data-control-group]");
     if (!t || e.target.closest(".slot a")) return;
     show(t.dataset.controlGroup);
+    opener = t;
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") clear();
+    if (isFreeEscape(e) && !bar.hidden) {
+      clear();
+      e.preventDefault(); // so the impact panel stays open
+    }
     if ((e.key === "Enter" || e.key === " ") && e.target.matches(".slot[data-control-group]")) {
       e.preventDefault();
       show(e.target.dataset.controlGroup);
+      opener = e.target;
     }
   });
 }

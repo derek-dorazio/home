@@ -108,6 +108,41 @@ for floor, f in floorplans.items():
         if m.get("box") is not None:
             check_index(m["box"], boxes, f"{floor} marker '{m['id']}'")
 
+# The breaker impact panel lists loads from room_index and the switch boxes, so every marker on a breaker must
+# be covered there or be marked label_only. Marker labels differ from room_index labels, so a marker without a
+# box only needs some entry of its type on the same floor and breaker: this can't tell two such loads apart.
+def numbers(value):
+    return set(re.findall(r"\d+", str(value if value is not None else "")))
+
+ROOM_TYPES = {"plug": {"plug"}, "smartplug": {"plug", "appliance"}, "appliance": {"appliance"}}
+for floor, f in floorplans.items():
+    for m in f["markers"]:
+        where = f"{floor} marker '{m['id']}' ({m['label']})"
+        mapped = numbers(m.get("breaker"))
+        if m.get("label_only"):
+            if not mapped or m.get("box") is not None:
+                fail(f"{where}: label_only needs a breaker and no switch box")
+            continue
+        box = boxes[m["box"]] if m.get("box") in range(len(boxes)) else None
+        if floor == "Pool house" and not mapped:
+            if box is None or box["floor"] != floor:
+                fail(f"{where}: needs a pool house switch box, or the #36/38 impact panel leaves it out")
+            continue
+        if box is not None:
+            functions = box["functions"]
+            if m["kind"] != "switch":
+                if not check_index(m.get("slot"), functions, f"{where} slot"):
+                    continue
+                functions = [functions[m["slot"]]]
+            covered = {n for x in functions for n in numbers(x.get("breaker")) or numbers(x.get("load_breaker"))}
+        else:
+            # Lights without a box are either switched loads or plugged in
+            types = ROOM_TYPES.get(m["kind"], {"switch", "plug"})
+            covered = {n for r in panel["room_index"] if r["floor"] == floor and r["type"] in types
+                       for n in numbers(r["breaker"])}
+        for n in sorted(mapped - covered):
+            fail(f"{where}: #{n} impact panel doesn't list it; map the load, or set label_only if it's untested")
+
 # Unique element IDs and valid in-page anchors
 ids = re.findall(r'\sid="([^"]+)"', html)
 for i in sorted({i for i in ids if ids.count(i) > 1}):

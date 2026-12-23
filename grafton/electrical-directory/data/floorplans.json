@@ -1067,7 +1067,8 @@
         "x": 465,
         "y": 276,
         "breaker": 21,
-        "status": "Original label only; not tested"
+        "status": "Original label only; not tested",
+        "label_only": true
       },
       {
         "id": "first-floor-102",
