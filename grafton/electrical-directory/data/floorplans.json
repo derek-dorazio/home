@@ -1215,38 +1215,57 @@
     "note": "Reviewed footprint • Approximate positions • Select a device to see its breaker. A question mark means unverified.",
     "view_rooms": {
       "Family room": [
-        "Family room"
+        "Family room",
+        "Family room by slider",
+        "Family room main box by kitchen",
+        "Family room separate fan control"
       ],
       "Deck": [
         "Back deck"
       ],
       "Kitchen": [
-        "Kitchen"
+        "Kitchen",
+        "Kitchen entrance from foyer",
+        "Kitchen / pantry junction",
+        "Under sink — left hidden Diva box",
+        "Under sink — right hidden Diva box",
+        "Refrigerator — left cabinet on plan, hidden Diva box"
       ],
       "Half bath": [
         "Half bath"
       ],
       "Pantry Hall": [
-        "Pantry"
+        "Pantry",
+        "Kitchen / pantry junction"
       ],
       "Laundry": [
         "Laundry",
         "Laundry room"
       ],
       "Back Hall": [
-        "Back hallway"
+        "Back hallway",
+        "Garage entry",
+        "Garage entry upper box"
       ],
       "Dining room": [
-        "Dining room"
+        "Dining room",
+        "Dining room by foyer"
       ],
       "Foyer": [
-        "Foyer"
+        "Foyer",
+        "Foyer / living room",
+        "Front door"
       ],
       "Living room": [
-        "Living room"
+        "Living room",
+        "Foyer / living room",
+        "Living room by back hall"
       ],
       "Two-car garage": [
-        "Garage"
+        "Garage",
+        "Garage far side",
+        "Garage entry",
+        "Garage entry upper box"
       ]
     },
     "views": {
@@ -2129,14 +2148,17 @@
         "Top of landing"
       ],
       "Master hall": [
-        "Master hallway"
+        "Master hallway",
+        "Master suite entrance",
+        "Far end of master hallway"
       ],
       "Hailey": [
         "Hailey bedroom entrance",
         "Hailey closet"
       ],
       "Small closet": [
-        "Opposite closet"
+        "Opposite closet",
+        "Opposite walk-in closet"
       ],
       "Master bedroom": [
         "Master bedroom",
@@ -3268,7 +3290,8 @@
       "Family room and walkout": [
         "TV room",
         "Walkout exterior",
-        "Right of basement walkout door"
+        "Right of basement walkout door",
+        "Family room entrance / end of shelves"
       ],
       "Window seat": [
         "Corner nook",
@@ -3276,19 +3299,29 @@
       ],
       "Bar and shelves": [
         "Bar",
-        "Behind bar"
+        "Behind bar",
+        "Bar hallway entrance / shelves",
+        "Family room entrance / end of shelves"
       ],
       "Front lounge and panel": [
         "Front lounge",
         "Breaker closet"
       ],
+      "Beverage nook": [
+        "Beverage nook",
+        "Beverage storage closet",
+        "Beverage nook storage closet"
+      ],
       "Beverage nook detail": [
-        "Beverage nook"
+        "Beverage nook",
+        "Beverage storage closet",
+        "Beverage nook storage closet"
       ],
       "Stairs and cubby": [
         "Stairway",
         "Under-stair cubby",
-        "Under-stair cubby / closet"
+        "Under-stair cubby / closet",
+        "Top of basement stairs"
       ],
       "Gym and oil closet": [
         "Gym",
@@ -3308,6 +3341,116 @@
       ],
       "Tool room/boiler room": [
         "Tool room/boiler room"
+      ]
+    },
+    "room_areas": {
+      "Family room and walkout": [
+        [
+          45,
+          20,
+          242,
+          190
+        ]
+      ],
+      "Window seat": [
+        [
+          45,
+          20,
+          85,
+          55
+        ]
+      ],
+      "Bar and shelves": [
+        [
+          94,
+          210,
+          174,
+          114
+        ]
+      ],
+      "Front lounge and panel": [
+        [
+          45,
+          324,
+          189,
+          116
+        ]
+      ],
+      "Beverage nook": [
+        [
+          234,
+          342,
+          55,
+          98
+        ]
+      ],
+      "Beverage nook detail": [
+        [
+          299,
+          22,
+          191,
+          163
+        ]
+      ],
+      "Stairs and cubby": [
+        [
+          234,
+          318,
+          89,
+          24
+        ],
+        [
+          289,
+          334,
+          34,
+          106
+        ],
+        [
+          323,
+          340,
+          46,
+          25
+        ]
+      ],
+      "Gym and oil closet": [
+        [
+          323,
+          339,
+          157,
+          101
+        ]
+      ],
+      "Hall and closet": [
+        [
+          268,
+          310,
+          212,
+          27
+        ]
+      ],
+      "Bedroom": [
+        [
+          268,
+          210,
+          108,
+          100
+        ]
+      ],
+      "Bathroom": [
+        [
+          376,
+          210,
+          104,
+          100
+        ]
+      ],
+      "Tool room/boiler room": [
+        [
+          45,
+          210,
+          49,
+          114
+        ]
       ]
     },
     "views": {
@@ -3340,6 +3483,12 @@
         307,
         200,
         147
+      ],
+      "Beverage nook": [
+        232,
+        342,
+        58,
+        92
       ],
       "Beverage nook detail": [
         290,

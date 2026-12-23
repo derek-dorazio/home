@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Rooms on the floor plan: clicking the beverage nook lists the nook, switch boxes appear in the room their name or note says, and a device without a recorded room appears in one room only (#48).
 - Search: says clearly when it looked for a similar word instead, and no longer swaps doubtful ones ("intercom"). "branch 6", "p.6", "sub panel 6" and "P06" find the pool branch, #36 lists the feeder first, and "livingroom" works (#46).
 - Page order: search, panel, floor plans with rooms, switch boxes, circuit details, then supporting sections that stay collapsed until you open them or follow a link into them. The reminder to verify absence of voltage is directly under the search (#11).
 - Click a room on the floor plan, or its name below, to list its devices and breakers. This replaces the room directory dropdowns (#11).
