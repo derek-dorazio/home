@@ -10,7 +10,7 @@
       "label": "Master outlets / hallway / closets",
       "original_label": "Master bedroom + smokes",
       "category": "mixed",
-      "warning": "Switching this off cuts AC power to all the smoke detectors, not only the one in the master bedroom."
+      "warning": "Switching this off appears to cut AC power to all the smoke detectors, not only the one in the master bedroom."
     },
     {
       "positions": [
@@ -332,7 +332,7 @@
       "type": "appliance",
       "label": "Dryer",
       "breaker": 33,
-      "status": "Confirmed"
+      "status": "Confirmed by panel label, not tested"
     },
     {
       "id": "range",
