@@ -4,7 +4,7 @@ import { deviceBreakers, feedHeading } from "./device-breakers.js";
 import { resultItem } from "./device-result.js";
 import { breakerNumbers, downloadJson, el, h, join, q } from "./dom.js";
 import { deviceFeed, markerTentativeBreakers } from "./impact-data.js";
-import { askWhich, markersNear } from "./marker-picker.js";
+import { askWhich, markersNear, trackFinger } from "./marker-picker.js";
 import { isSheet, sidePanel } from "./side-panels.js";
 
 const WIRING_PDF = "assets/wiring-diagrams/Wiring%20Photos.pdf";
@@ -343,6 +343,39 @@ export function initFloorPlans(data, index) {
       .filter((r) => r.bounds && offCentre(r) <= 1)
       .sort((a, b) => offCentre(a) - offCentre(b))[0];
   }
+  /** What a marker is and its breaker, for the list of close markers. Says when a part of it has another one. */
+  function inShort(m) {
+    const kinds = {
+      switch: "Switch box",
+      light: "Light",
+      recessed: "Recessed light",
+      sconce: "Wall light",
+      chandelier: "Chandelier",
+      fan: "Fan",
+      plug: "Outlet",
+      smartplug: "Smart plug",
+      appliance: "Appliance",
+      camera: "Camera",
+    };
+    const found = parts(m).map((p) => {
+      const feed = deviceFeed(data, floor, p);
+      const text = feedHeading(data, feed).heading;
+      return {
+        name: parts(m).length > 1 ? boxes[p.box].functions[p.slot].description + ": " : "",
+        text: text + (feed.unknownSwitches.length ? "; part of this box unknown" : ""),
+      };
+    });
+    const same = found.every((f) => f.text === found[0].text);
+    return {
+      kind: kinds[m.kind],
+      breaker: same ? found[0].text : found.map((f) => f.name + f.text).join("; "),
+    };
+  }
+  /** List the room at a clicked or tapped point, unless markers are being edited. */
+  function openRoomAt(point) {
+    const room = !q("plan-edit").checked && roomAt(point);
+    if (room) showRoom(room, null, false);
+  }
   /** Bring the plan into view, above a panel that covers the lower half of an upright phone. */
   function scrollToPlan() {
     host.scrollIntoView({ block: isSheet() || innerHeight < host.offsetHeight ? "start" : "center" });
@@ -352,6 +385,9 @@ export function initFloorPlans(data, index) {
    * the side, and the page scrolls: not at all if possible, else to the whole plan, else to the marker.
    */
   function showMarker(target = host.querySelector(".map-marker.selected")) {
+    // Start from the plan's own position, not from where it was moved for the previous selection.
+    shift = 0;
+    view();
     const box = () => target.getBoundingClientRect();
     const panel = detail.root.getBoundingClientRect();
     const plan = host.getBoundingClientRect();
@@ -398,7 +434,6 @@ export function initFloorPlans(data, index) {
     y = 242.5,
     z = 1,
     shift = 0, // moves the plan left, out from under a side panel
-    touch = false,
     drag = null,
     blocked = false;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -500,7 +535,7 @@ export function initFloorPlans(data, index) {
     view(drag.x - dx / drag.s, drag.y - dy / drag.s);
   };
   host.onpointerup = host.onpointercancel = () => (drag = null);
-  host.addEventListener("pointerdown", (e) => (touch = e.pointerType === "touch"), true);
+  const fingerBehind = trackFinger();
   host.addEventListener(
     "click",
     (e) => {
@@ -509,24 +544,32 @@ export function initFloorPlans(data, index) {
         blocked = false;
         return;
       }
-      if (!touch || !e.detail || e.target.closest("[data-breaker-select]")) return; // the basement key
+      // Everything but a tap, and the basement key when it is what was tapped, acts on its exact target.
+      const finger = fingerBehind(e);
+      if (!finger) return;
+      const key = document
+        .elementFromPoint(finger.clientX, finger.clientY)
+        ?.closest("#plan-map [data-breaker-select]");
+      if (key && key.contains(e.target)) return;
+      e.stopPropagation();
+      if (key) {
+        key.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
+        return;
+      }
       if (moving) {
-        // The tap says where the marker goes. Browsers may aim it at another marker nearby.
-        e.stopPropagation();
-        place(e);
+        place(finger); // the tap says where the marker goes
         return;
       }
       const near = markersNear(
         host,
-        e,
+        finger,
         (id) => plans[floor].markers.find((m) => m.id === id),
         (m) => [m.label, m.breaker, m.box, m.slot].join("|"),
       );
-      if (!near.length) return;
-      e.stopPropagation();
       const pick = ({ g, m }) => select(m, g, false);
       if (near.length === 1) pick(near[0]);
-      else askWhich(near, (m) => feedHeading(data, deviceFeed(data, floor, m)).heading, pick);
+      else if (near.length) askWhich(near, inShort, pick);
+      else openRoomAt(finger);
     },
     true,
   );
@@ -624,12 +667,8 @@ export function initFloorPlans(data, index) {
     }
     map.addEventListener("click", (e) => {
       if (e.target?.closest?.("[data-breaker-select]")) return;
-      if (q("plan-edit").checked) {
-        if (moving) place(e);
-        return;
-      }
-      const room = roomAt(e);
-      if (room) showRoom(room, null, false);
+      if (moving) place(e);
+      else openRoomAt(e);
     });
     host.append(map);
     view();
