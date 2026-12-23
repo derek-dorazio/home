@@ -424,6 +424,11 @@
   color: #172554;
   border-color: #b8d0de;
 }
+#marker-choices small {
+  flex: 1;
+  min-width: 90px;
+  color: #536477;
+}
 #photo-original {
   display: block;
   margin-top: 8px;
