@@ -16,10 +16,7 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <h1>
-      Grafton electrical directory
-      <span id="version"></span>
-    </h1>
+    <h1>Grafton electrical directory</h1>
     <p class="warn" id="load-status" role="status">
       Loading circuit data… If this message stays, the page can't load its data. When running locally, serve
       it with
@@ -40,21 +37,48 @@
       <p id="search-status" role="status"></p>
       <div hidden="" id="search-results"></div>
     </search>
-    <div class="v12nav" id="v12nav">
-      <!-- First, so that an open side panel doesn't cover it -->
-      <button aria-pressed="false" id="multi-toggle">Multi-breaker selection: off</button>
+    <p class="safety">
+      <strong>Verify absence of voltage on every conductor before work.</strong>
+      Ratings and positions preliminary.
+    </p>
+    <nav class="v12nav" id="v12nav">
+      <a href="#panel">Panel</a>
+      ·
       <a href="#floor-plans">Floor plans</a>
       ·
       <a href="#basement">Basement</a>
       ·
+      <a href="#room-directory">Rooms</a>
+      ·
       <a href="#switch-directory">Switch boxes</a>
       ·
-      <a href="#room-directory">Room directory</a>
+      <a href="#circuit-cards">Circuit details</a>
       ·
       <a href="#relationship-view">Control relationships</a>
       ·
       <a href="#replacement-view">Replacement tracker</a>
+      <button onclick="print()">Print / Save PDF</button>
+    </nav>
+    <h2 id="panel">Panel</h2>
+    <div class="multi">
+      <!-- At the left, so that an open side panel doesn't cover it -->
+      <button aria-describedby="multi-help" aria-pressed="false" id="multi-toggle">
+        Multi-breaker selection: off
+      </button>
+      <span id="multi-help">Turn on to see what several breakers affect together.</span>
     </div>
+    <div class="legend">
+      <span style="border-color: #64748b">Mixed use</span>
+      <span style="border-color: #39846e">Lighting</span>
+      <span style="border-color: #b28a24">Outlets</span>
+      <span style="border-color: #c37649">Appliances</span>
+      <span style="border-color: #357da9">HVAC / mechanical</span>
+      <span style="border-color: #8766a8">Specialty</span>
+    </div>
+    <table id="panel-grid"></table>
+    <h2 id="pool">Pool subpanel</h2>
+    <p id="pool-feeder"></p>
+    <table id="pool-branches"></table>
     <section id="floor-plans">
       <span id="basement"></span>
       <h2>Interactive floor plans</h2>
@@ -62,7 +86,10 @@
         Architectural reference only; not a wiring diagram or proof of electrical isolation.
       </p>
       <div class="plan-tabs" id="plan-tabs"></div>
-      <div class="plan-tools">
+      <button aria-controls="plan-edit-tools" aria-expanded="false" class="locate-box" id="plan-editing">
+        Edit plan
+      </button>
+      <div class="plan-tools" hidden="" id="plan-edit-tools">
         <label>
           <input id="plan-breakers" type="checkbox" />
           Breaker labels
@@ -84,6 +111,9 @@
         ▣ Switch box · ⊕ Recessed · ◉ Ceiling light · ✳ Chandelier · ▥ Outlet · ◈ Appliance · ? Unknown
         circuit
       </div>
+      <h3 id="room-directory">Rooms on this floor</h3>
+      <p class="plan-note">Select a room here or on the plan to list its devices and breakers.</p>
+      <div id="room-buttons"></div>
       <details open="">
         <summary>Switch locations — select here or on the diagram</summary>
         <div id="plan-switch-buttons"></div>
@@ -118,6 +148,61 @@
         </div>
       </details>
     </section>
+    <div aria-live="polite" hidden="" id="linked-controls"></div>
+    <h2 id="switch-directory">Switch box directory</h2>
+    <p>
+      Known load circuits only, not proof of isolation. Wireless controls do not establish wired feeds. Order
+      shown only where confirmed.
+    </p>
+    <div class="ganggrid" id="switch-boxes"></div>
+    <h2 id="circuit-cards">Circuit details</h2>
+    <div class="details" id="circuit-details"></div>
+    <div id="v12views">
+      <details class="support">
+        <summary><h2 id="relationship-view">Visual control relationships</h2></summary>
+        <article>
+          <label>
+            Control group
+            <select id="relationship-select"></select>
+          </label>
+          <div id="relationship-diagram"></div>
+          <p>Functional relationships only; not a wiring diagram.</p>
+        </article>
+      </details>
+      <details class="support">
+        <summary><h2>Multi-location controls</h2></summary>
+        <table id="multi-location"></table>
+        <p>Functional associations only; exact conductor topology not verified.</p>
+      </details>
+      <details class="support">
+        <summary><h2>Kitchen wiring reference</h2></summary>
+        <p id="kitchen-wiring"></p>
+      </details>
+      <details class="support">
+        <summary><h2 id="replacement-view">Smart switch replacement tracker</h2></summary>
+        <article>
+          <p>
+            Planning record only. Current installation status is not assumed. Edits can be exported as JSON
+            for the next revision.
+          </p>
+          <div id="tracker-rows"></div>
+          <button id="tracker-export">Export tracker JSON</button>
+        </article>
+      </details>
+      <details class="support">
+        <summary><h2>Outstanding investigations</h2></summary>
+        <ul id="investigations"></ul>
+      </details>
+      <details class="support" id="v13-notes">
+        <summary><h2>House layout notes and history</h2></summary>
+        <ul id="layout-notes"></ul>
+        <p>Older printed references are historical. Mapped loads do not establish safe isolation.</p>
+      </details>
+    </div>
+    <footer>
+      Version
+      <span id="version"></span>
+    </footer>
     <dialog id="photo-dialog">
       <button id="photo-close">Close</button>
       <p aria-live="polite" id="photo-caption"></p>
@@ -142,103 +227,5 @@
     <p class="sr-only" id="panel-announcement" role="status"></p>
     <aside class="side-panel" hidden="" id="impact-panel"></aside>
     <aside class="side-panel" hidden="" id="detail-panel"></aside>
-    <div aria-live="polite" hidden="" id="linked-controls"></div>
-    <p>Verify absence of voltage on every conductor before work. Ratings and positions preliminary.</p>
-    <button onclick="print()">Print / Save PDF</button>
-    <h2>Panel</h2>
-    <div class="legend">
-      <span style="border-color: #64748b">Mixed use</span>
-      <span style="border-color: #39846e">Lighting</span>
-      <span style="border-color: #b28a24">Outlets</span>
-      <span style="border-color: #c37649">Appliances</span>
-      <span style="border-color: #357da9">HVAC / mechanical</span>
-      <span style="border-color: #8766a8">Specialty</span>
-    </div>
-    <table id="panel-grid"></table>
-    <h2>Circuit details</h2>
-    <div class="details" id="circuit-details"></div>
-    <h2 id="pool">Pool subpanel</h2>
-    <p id="pool-feeder"></p>
-    <table id="pool-branches"></table>
-    <h2 id="switch-directory">Switch box directory</h2>
-    <p>
-      Known load circuits only, not proof of isolation. Wireless controls do not establish wired feeds. Order
-      shown only where confirmed.
-    </p>
-    <div class="ganggrid" id="switch-boxes"></div>
-    <article>
-      <h3>Kitchen wiring reference</h3>
-      <p id="kitchen-wiring"></p>
-    </article>
-    <h2>Multi-location controls</h2>
-    <table id="multi-location"></table>
-    <p>Functional associations only; exact conductor topology not verified.</p>
-    <h2>Outstanding investigations</h2>
-    <ul id="investigations"></ul>
-    <div id="v12views">
-      <h2 id="room-directory">Interactive room directory</h2>
-      <article>
-        <label>
-          Floor
-          <select id="room-floor"></select>
-        </label>
-        <label>
-          Room
-          <select id="room-name"></select>
-        </label>
-        <div id="room-results"></div>
-      </article>
-      <h2 id="relationship-view">Visual control relationships</h2>
-      <article>
-        <label>
-          Control group
-          <select id="relationship-select"></select>
-        </label>
-        <div id="relationship-diagram"></div>
-        <p>Functional relationships only; not a wiring diagram.</p>
-      </article>
-      <h2 id="replacement-view">Smart switch replacement tracker</h2>
-      <article>
-        <p>
-          Planning record only. Current installation status is not assumed. Edits can be exported as JSON for
-          the next revision.
-        </p>
-        <div id="tracker-rows"></div>
-        <button id="tracker-export">Export tracker JSON</button>
-      </article>
-    </div>
-    <section id="v13-notes">
-      <h2>Version 13 — historical verification notes</h2>
-      <ul>
-        <li>Laundry room outlet (excluded from #12 earlier; try #16 or #21)</li>
-        <li>Garage wall outlets</li>
-        <li>Foyer wall outlet</li>
-        <li>Hailey bathroom outlets; upstairs room circuits and switch boxes</li>
-        <li>Under-stair wall outlet near living room if separate from four tested outlets</li>
-        <li>Dedicated range, washer, dryer, HVAC, boiler and likely Jacuzzi #18 deferred</li>
-        <li>
-          Pool subpanel ratings and individual branch assignments; P2 landscape and P4/P6 pool house tentative
-        </li>
-        <li>Garage entry outer switch order; deck companion; Pico order/programming; Hailey bathroom box</li>
-        <li>
-          Master fan motor, smoke detectors, Jacuzzi #18; #4 likely Madison and Hailey; kids bathroom lights
-          and hall closet unverified
-        </li>
-        <li>
-          Confirm master hallway walk-in box orientation and replacement completion; front door replacement
-          completion
-        </li>
-        <li>
-          Jackson rear left above kitchen/table; Madison front left above dining; Hailey front right above
-          living room; open foyer between front bedrooms.
-        </li>
-        <li>
-          Landing approximately six feet wide; next to Jackson: hall closet, kids full bath, master entrance.
-          Master hall first left bath, second left walk-in closet, opposite closet; bedroom front to back over
-          garage.
-        </li>
-      </ul>
-      <p>Older printed references are historical. Mapped loads do not establish safe isolation.</p>
-    </section>
   </body>
 </html>

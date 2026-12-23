@@ -29,12 +29,12 @@
   margin: 14px 0 4px;
   font-size: 15px;
 }
-#search-results ul {
+.results {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-#search-results li {
+.results li {
   padding: 8px 0;
   border-top: 1px solid #dbe3eb;
 }

@@ -1,6 +1,7 @@
 // Interactive floor plans: tabs, zoom/pan, markers, device details and marker relocation.
 // Reads the rendered switch box cards (#gangN) and circuit cards (#bN), so call it after those exist.
 import { deviceBreakers, feedHeading } from "./device-breakers.js";
+import { resultItem } from "./device-result.js";
 import { breakerNumbers, downloadJson, el, h, join, q } from "./dom.js";
 import { deviceFeed, markerTentativeBreakers } from "./impact-data.js";
 import { askWhich, markersNear, trackFinger } from "./marker-picker.js";
@@ -22,7 +23,8 @@ function wiringPages(pages) {
   );
 }
 
-export function initFloorPlans(data) {
+/** `index` is what the search can find; rooms list their devices from it. */
+export function initFloorPlans(data, index) {
   const { version, floorplans: plans, switch_box_groups: boxes, highlight_groups: groups } = data;
   let floor = "First floor",
     selected = null,
@@ -46,6 +48,7 @@ export function initFloorPlans(data) {
       shift = 0;
       view();
       matched = [];
+      outline(null);
       state();
     },
   });
@@ -155,11 +158,17 @@ export function initFloorPlans(data) {
     }
   }
   /** Open the detail panel for a marker on floor f, which need not be the floor on screen. */
-  function show(m, f = floor) {
+  function show(m, f = floor, room = null) {
     selected = m.id;
     matched = [];
+    outline(null);
     let panel = el("div");
     panel.className = "plan-detail";
+    if (room) {
+      const back = h("button", { type: "button", class: "bs-link" }, "Back to " + room.name);
+      back.onclick = (e) => showRoom(room, null, byKeyboard(e));
+      panel.append(back);
+    }
     panel.append(deviceBreakers(data, f, parts(m, f)), el("p", "On the plan: " + m.status));
     for (const part of parts(m, f)) {
       const m = part;
@@ -241,6 +250,99 @@ export function initFloorPlans(data) {
     );
     detail.openedBy(opener, moveFocus);
   }
+  /** What a room lists: devices and switch boxes recorded for it, then others drawn inside it on the plan. */
+  function roomItems({ names, bounds }) {
+    const here = [...index.devices, ...index.boxes].filter((x) => x.floor === floor);
+    const listed = here.filter((x) => names.includes(x.kind === "box" ? x.title : x.room));
+    const inside = ({ x, y }) =>
+      bounds && x >= bounds[0] && x <= bounds[0] + bounds[2] && y >= bounds[1] && y <= bounds[1] + bounds[3];
+    // The areas are drawn generously, so a device of the room next door doesn't count.
+    const elsewhere = new Set(Object.values(plans[floor].view_rooms).flat());
+    const own = (x) => (x.kind === "box" ? x.title : x.room);
+    const drawn = here.filter(
+      (x) =>
+        !elsewhere.has(own(x)) &&
+        x.markers.some((id) => inside(plans[floor].markers.find((m) => m.id === id))),
+    );
+    return { listed, drawn };
+  }
+  /** List a room's devices in the detail panel. A room is { name, names, bounds }; see roomsOn. */
+  function showRoom(room, opener, moveFocus) {
+    const { listed, drawn } = roomItems(room);
+    const list = (title, items) =>
+      items.length > 0 && [
+        h("h3", null, title),
+        h(
+          "ul",
+          { class: "results" },
+          items.map((x) => resultItem(data, x, (item, b, keys) => openOnPlan(item, b, keys, room))),
+        ),
+      ];
+    selected = null;
+    matched = [];
+    shift = 0;
+    view();
+    detail.show({
+      heading: room.name,
+      linkText: "Back to " + room.name,
+      summary: `${listed.length + drawn.length} devices and switch boxes`,
+      content: h(
+        "div",
+        { class: "plan-detail" },
+        ...[
+          list(
+            "Devices",
+            listed.filter((x) => x.kind === "device"),
+          ),
+          list(
+            "Switch boxes",
+            listed.filter((x) => x.kind === "box"),
+          ),
+          list("Also drawn here on the plan (positions approximate)", drawn),
+        ]
+          .filter(Boolean)
+          .flat(),
+        !listed.length && !drawn.length && h("p", null, "Nothing is recorded for this room yet."),
+        h("p", { class: "device-verify" }, "A device that isn't listed may not be mapped yet."),
+      ),
+    });
+    detail.openedBy(opener, moveFocus);
+    outline(room.bounds);
+    state();
+    if (room.bounds) showMarker(host.querySelector(".room-picked"));
+  }
+  /** Ring around the room whose devices are listed. */
+  function outline(bounds) {
+    host.querySelector(".room-picked")?.remove();
+    if (!bounds) return;
+    const [x, y, width, height] = bounds;
+    host
+      .querySelector('[data-layer="electrical"]')
+      .before(svg("rect", { x, y, width, height, rx: 3, class: "room-picked" }));
+  }
+  /**
+   * Rooms on a floor: those of the plan, with the room names that the data uses for them (`view_rooms`), then
+   * every other room or switch box location in the data, so that nothing is out of reach.
+   */
+  function roomsOn(f) {
+    const { views, view_rooms: known = {} } = plans[f];
+    const drawn = Object.entries(known).map(([name, names]) => ({ name, names, bounds: views[name] }));
+    const used = new Set(drawn.flatMap((r) => r.names));
+    const others = [...index.devices, ...index.boxes]
+      .filter((x) => x.floor === f)
+      .map((x) => (x.kind === "box" ? x.title : x.room))
+      .filter((name) => name && !used.has(name));
+    return [...drawn, ...[...new Set(others)].sort().map((name) => ({ name, names: [name], bounds: null }))];
+  }
+  /** The room at a point of the plan. Areas overlap at the edges, so it is the one the point is most central to. */
+  function roomAt({ clientX, clientY }) {
+    const p = new DOMPoint(clientX, clientY).matrixTransform(host.firstChild.getScreenCTM().inverse());
+    const offCentre = ({ bounds: [x, y, w, h] }) =>
+      Math.max(Math.abs(p.x - x - w / 2) / (w / 2), Math.abs(p.y - y - h / 2) / (h / 2));
+    return roomsOn(floor)
+      .filter((r) => r.bounds && offCentre(r) <= 1)
+      .sort((a, b) => offCentre(a) - offCentre(b))[0];
+  }
   /** What a marker is and its breaker, for the list of close markers. Says when a part of it has another one. */
   function inShort(m) {
     const kinds = {
@@ -269,23 +371,28 @@ export function initFloorPlans(data) {
       breaker: same ? found[0].text : found.map((f) => f.name + f.text).join("; "),
     };
   }
+  /** List the room at a clicked or tapped point, unless markers are being edited. */
+  function openRoomAt(point) {
+    const room = !q("plan-edit").checked && roomAt(point);
+    if (room) showRoom(room, null, false);
+  }
   /** Bring the plan into view, above a panel that covers the lower half of an upright phone. */
   function scrollToPlan() {
     host.scrollIntoView({ block: isSheet() || innerHeight < host.offsetHeight ? "start" : "center" });
   }
   /**
-   * Make sure the selected marker isn't off screen or behind the detail panel. The plan moves under a panel at
+   * Make sure the selected marker, or the room, isn't off screen or behind the detail panel. The plan moves under a panel at
    * the side, and the page scrolls: not at all if possible, else to the whole plan, else to the marker.
    */
-  function showMarker() {
+  function showMarker(target = host.querySelector(".map-marker.selected")) {
     // Start from the plan's own position, not from where it was moved for the previous selection.
     shift = 0;
     view();
-    const box = () => host.querySelector(".map-marker.selected").getBoundingClientRect();
+    const box = () => target.getBoundingClientRect();
     const panel = detail.root.getBoundingClientRect();
     const plan = host.getBoundingClientRect();
     const GAP = 12;
-    if (!isSheet() && box().right > panel.left - GAP) {
+    if (!isSheet() && box().right > panel.left - GAP && box().width < panel.left) {
       shift += (box().right - panel.left + GAP) / host.firstChild.getScreenCTM().a;
       view();
     }
@@ -295,7 +402,7 @@ export function initFloorPlans(data) {
     const wholePlan = isSheet() || plan.height > bottom ? plan.top : plan.top - (bottom - plan.height) / 2;
     if (!fits(0)) scrollBy({ top: fits(wholePlan) ? wholePlan : (top + end - bottom) / 2 });
   }
-  function select(m, opener, moveFocus) {
+  function select(m, opener, moveFocus, room) {
     reveal(m);
     if (q("plan-edit").checked) {
       // No panel here: it would cover the places a marker can move to.
@@ -305,7 +412,7 @@ export function initFloorPlans(data) {
       q("plan-note").textContent = "Moving " + m.label + " — click the new location on the plan.";
       return;
     }
-    show(m);
+    show(m, floor, room);
     detail.openedBy(opener, moveFocus);
     showMarker();
     if (floor === "Basement" && !ids(m).length && !q("linked-controls").hidden)
@@ -462,6 +569,7 @@ export function initFloorPlans(data) {
       const pick = ({ g, m }) => select(m, g, false);
       if (near.length === 1) pick(near[0]);
       else if (near.length) askWhich(near, inShort, pick);
+      else openRoomAt(finger);
     },
     true,
   );
@@ -558,11 +666,20 @@ export function initFloorPlans(data) {
       devices.append(g);
     }
     map.addEventListener("click", (e) => {
-      if (moving && q("plan-edit").checked && !e.target?.closest?.("[data-breaker-select]")) place(e);
+      if (e.target?.closest?.("[data-breaker-select]")) return;
+      if (moving) place(e);
+      else openRoomAt(e);
     });
     host.append(map);
     view();
     filter();
+    q("room-buttons").replaceChildren(
+      ...roomsOn(floor).map((room) => {
+        const b = h("button", { type: "button" }, room.name);
+        b.onclick = (e) => showRoom(room, b, byKeyboard(e));
+        return b;
+      }),
+    );
     q("plan-switch-buttons").replaceChildren();
     q("plan-device-list").replaceChildren();
     for (let m of p.markers) {
@@ -615,6 +732,20 @@ export function initFloorPlans(data) {
     q("plan-note").textContent = q("plan-edit").checked
       ? "Select a marker, then click its new position. Export positions when finished."
       : plans[floor].note;
+  };
+  q("plan-editing").onclick = () => {
+    const open = q("plan-edit-tools").hidden;
+    q("plan-edit-tools").hidden = !open;
+    q("plan-editing").setAttribute("aria-expanded", String(open));
+    q("plan-editing").textContent = open ? "Done editing" : "Edit plan";
+    if (open) return;
+    if (q("plan-edit").checked) q("plan-edit").click(); // never leave marker moving on out of sight
+    const moved = Object.values(plans).some((p) =>
+      p.markers.some((m) => m.x !== original[m.id][0] || m.y !== original[m.id][1]),
+    );
+    if (moved)
+      q("plan-note").textContent =
+        "Moved markers stay where you put them until you leave this page. To keep them, export the positions.";
   };
   q("plan-export").onclick = () => {
     let payload = {
@@ -723,16 +854,21 @@ export function initFloorPlans(data) {
   window.addEventListener("hashchange", planRoute);
   planRoute();
 
-  /** Show a device from the search: details for its first marker, and a ring around the others. */
-  return function openOnPlan(f, ids, opener, moveFocus) {
+  /**
+   * Show a device from the search or a room: details for its first marker, and a ring around the others. From a
+   * room, the details lead back to it.
+   */
+  function openOnPlan({ floor: f, markers: ids }, opener, moveFocus, room) {
     if (q("plan-edit").checked) q("plan-edit").click(); // selecting would start moving the marker
     if (floor !== f) change(f);
     select(
       plans[f].markers.find((m) => m.id === ids[0]),
       opener,
       moveFocus,
+      room,
     );
     matched = ids.slice(1);
     state();
-  };
+  }
+  return openOnPlan;
 }

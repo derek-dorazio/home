@@ -16,16 +16,6 @@ select {
   background: white;
   max-width: 100%;
 }
-.roomrow {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 7px;
-  border-bottom: 1px solid #dbe3eb;
-}
-.roomrow span:first-child {
-  flex: 1;
-}
 .relboxes {
   display: flex;
   flex-wrap: wrap;
@@ -63,8 +53,52 @@ select {
 }
 @media print {
   .v12nav,
+  .multi,
+  #room-directory,
+  #room-directory + .plan-note,
   #v12views select,
   #linked-controls {
     display: none !important;
   }
+}
+.safety {
+  margin: 12px 0;
+  padding: 8px 12px;
+  background: #fff8e4;
+  border-left: 4px solid #d97706;
+}
+.multi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 13px;
+  color: #536477;
+}
+.multi button {
+  margin: 0;
+}
+#multi-toggle[aria-pressed="true"] {
+  background: #235c90;
+  outline: 3px solid #93c5fd;
+}
+.support {
+  margin: 10px 0;
+}
+.support > summary {
+  padding: 8px 0;
+  border-bottom: 2px solid #cbd5e1;
+  cursor: pointer;
+}
+.support > summary h2 {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 20px;
+}
+footer {
+  margin-top: 36px;
+  font-size: 13px;
+  color: #536477;
 }

@@ -1213,6 +1213,42 @@
       }
     ],
     "note": "Reviewed footprint • Approximate positions • Select a device to see its breaker. A question mark means unverified.",
+    "view_rooms": {
+      "Family room": [
+        "Family room"
+      ],
+      "Deck": [
+        "Back deck"
+      ],
+      "Kitchen": [
+        "Kitchen"
+      ],
+      "Half bath": [
+        "Half bath"
+      ],
+      "Pantry Hall": [
+        "Pantry"
+      ],
+      "Laundry": [
+        "Laundry",
+        "Laundry room"
+      ],
+      "Back Hall": [
+        "Back hallway"
+      ],
+      "Dining room": [
+        "Dining room"
+      ],
+      "Foyer": [
+        "Foyer"
+      ],
+      "Living room": [
+        "Living room"
+      ],
+      "Two-car garage": [
+        "Garage"
+      ]
+    },
     "views": {
       "Family room": [
         27,
@@ -2061,6 +2097,54 @@
       }
     ],
     "note": "Reviewed layout · Outlet symbols indicate wall coverage where counts are unknown. Select a fixture for its switches. Fan motors and lights have separate controls.",
+    "view_rooms": {
+      "Jackson": [
+        "Jackson bedroom",
+        "Jackson bedroom entrance",
+        "Jackson closet"
+      ],
+      "Madison": [
+        "Madison bedroom entrance",
+        "Madison closet"
+      ],
+      "Kids bath": [
+        "Kids bathroom",
+        "Kids shared bathroom"
+      ],
+      "Master bath": [
+        "Master bath",
+        "Master bathroom"
+      ],
+      "Walk-in closet": [
+        "Master walk-in closet"
+      ],
+      "Hall closet": [],
+      "6 ft hallway": [],
+      "Open foyer": [
+        "Open foyer / stairs / landing",
+        "Top of landing"
+      ],
+      "Landing": [
+        "Open foyer / stairs / landing",
+        "Top of landing"
+      ],
+      "Master hall": [
+        "Master hallway"
+      ],
+      "Hailey": [
+        "Hailey bedroom entrance",
+        "Hailey closet"
+      ],
+      "Small closet": [
+        "Opposite closet"
+      ],
+      "Master bedroom": [
+        "Master bedroom",
+        "Master bedroom main box",
+        "Master bedroom above main box",
+        "Master bedroom camera control"
+      ]
+    },
     "views": {
       "Jackson": [
         27,
@@ -3180,6 +3264,52 @@
       }
     ],
     "note": "Reviewed basement · Dotted outlines indicate approximate positions. Some symbols represent grouped outlets. The inset repeats the four nook connections. Select a symbol to see its circuits and controls.",
+    "view_rooms": {
+      "Family room and walkout": [
+        "TV room",
+        "Walkout exterior",
+        "Right of basement walkout door"
+      ],
+      "Window seat": [
+        "Corner nook",
+        "Window seat"
+      ],
+      "Bar and shelves": [
+        "Bar",
+        "Behind bar"
+      ],
+      "Front lounge and panel": [
+        "Front lounge",
+        "Breaker closet"
+      ],
+      "Beverage nook detail": [
+        "Beverage nook"
+      ],
+      "Stairs and cubby": [
+        "Stairway",
+        "Under-stair cubby",
+        "Under-stair cubby / closet"
+      ],
+      "Gym and oil closet": [
+        "Gym",
+        "Oil tank closet",
+        "Gym oil tank closet"
+      ],
+      "Hall and closet": [
+        "Basement hallway",
+        "Hall end closet",
+        "Far end of basement hallway"
+      ],
+      "Bedroom": [
+        "Basement bedroom"
+      ],
+      "Bathroom": [
+        "Basement bathroom"
+      ],
+      "Tool room/boiler room": [
+        "Tool room/boiler room"
+      ]
+    },
     "views": {
       "Basement overview": [
         0,
@@ -3382,6 +3512,15 @@
       }
     ],
     "note": "Room relationship and all device positions provisional; branch assignments unverified.",
+    "view_rooms": {
+      "Pool house kitchen": [
+        "Kitchen",
+        "Kitchen opposite end"
+      ],
+      "Storage room": [
+        "Storage room"
+      ]
+    },
     "views": {
       "Pool house kitchen": [
         77,

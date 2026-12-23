@@ -4,7 +4,6 @@ import { h, q } from "./dom.js";
 import { renderImpactPanel } from "./impact-panel.js";
 import { sidePanel } from "./side-panels.js";
 
-/** Returns a function that reapplies the highlighting, for use after rendering new elements. */
 export function initBreakerImpact(data) {
   const toggle = q("multi-toggle");
   // The same switch inside the panel, for when the page is scrolled away from the first one.
@@ -105,5 +104,4 @@ export function initBreakerImpact(data) {
       choose(e.target, true);
     }
   });
-  return highlight;
 }

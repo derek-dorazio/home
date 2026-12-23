@@ -17,7 +17,8 @@ Type a device, a room or a breaker number in the search at the top: "fridge", "f
 - On a phone, tap near a device. If several are about as close, the page asks which one you meant; zooming in helps.
 - Click a Decora-style switch marker on the plan or its matching button below to open a panel with its breaker, switch layout and photos. Clicking a switch box card opens the same panel. Click a light to highlight its mapped controls.
 - Select a breaker in the panel, or any `#N` link, to list everything mapped to it by floor and room. The mapped markers highlight across floors too. Turn on multi-breaker selection to combine several breakers. This is a simulation, not a test of electrical isolation.
-- Enable **Move markers**, select a marker, then click its new position. Export marker positions to JSON to preserve edits; import the JSON in another session. Reset returns to the v14.3 baseline. Changes do not automatically rewrite the project.
+- Click a room, or its name below the plan, to list its devices and breakers.
+- Press **Edit plan** and enable **Move markers**, then select a marker, then click its new position. Export marker positions to JSON to preserve edits; import the JSON in another session. Reset returns to the v14.3 baseline. Changes do not automatically rewrite the project.
 - Click a photo thumbnail for a larger view, and use the buttons, arrow keys or a swipe for the box's other photos. Some first-floor boxes also link to pages of the wiring photo PDF. Before/after labels describe the installation history, not an electrical safety certification.
 
 ## Source and limitations

@@ -180,6 +180,16 @@ for floor, f in floorplans.items():
         for n in sorted(mapped - covered):
             fail(f"{where}: #{n} impact panel doesn't list it; {advice}, or set label_only if it's untested")
 
+# Rooms on the plan: the areas exist, and they name rooms or switch boxes that the data really has
+for floor, f in floorplans.items():
+    known = {r["room"] for r in panel["room_index"] if r["floor"] == floor}
+    known |= {b["location"] for b in boxes if b["floor"] == floor}
+    named = [n for names in f["view_rooms"].values() for n in names]
+    for v in sorted(set(f["view_rooms"]) - set(f["views"])):
+        fail(f"{floor} view_rooms '{v}' isn't one of the views")
+    for n in sorted(set(named) - known):
+        fail(f"{floor} view_rooms names '{n}', which is neither a room nor a switch box there")
+
 # Two names for one load: the search lists it once, under the entry that same_as names
 for r in panel["room_index"]:
     if "same_as" in r and not any(o["label"] == r["same_as"] and "same_as" not in o and

@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Page order: search, panel, floor plans with rooms, switch boxes, circuit details, then supporting sections that stay collapsed until you open them or follow a link into them. The reminder to verify absence of voltage is directly under the search (#11).
+- Click a room on the floor plan, or its name below, to list its devices and breakers. This replaces the room directory dropdowns (#11).
+- Marker labels, moving, export and import are behind "Edit plan". Filters show on and off by more than colour (#11).
+- The Version 13 notes repeated the outstanding investigations and are gone; the house layout notes are kept. The version is at the end of the page (#11).
 - Phones: tapping near a floor plan device selects the nearest one, and asks which one you meant when several are about as close. Buttons, menus and stand-alone links are at least 44px high (#9).
 - The multi-breaker switch can be reached while a panel is open, and there is one inside the impact panel (#24).
 - The selected device stays visible beside or above the details, also with a phone on its side (#36). Going back to the breaker list always shows it, and hidden details still say which breakers are selected (#35).

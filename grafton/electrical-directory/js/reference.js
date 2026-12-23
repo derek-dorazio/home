@@ -1,4 +1,4 @@
-// Multi-location table, wiring reference and outstanding investigations.
+// Multi-location table, wiring reference, outstanding investigations and layout notes.
 import { breakerNumbers, el, h, q } from "./dom.js";
 
 export function renderReference(data) {
@@ -24,4 +24,5 @@ export function renderReference(data) {
   q("kitchen-wiring").textContent =
     `Light junctions: ${w.kitchen_junction} (${w.source}). No conductor roles inferred from photographs.`;
   q("investigations").replaceChildren(...data.pending.map((t) => el("li", t)));
+  q("layout-notes").replaceChildren(...data.spatial_notes.map((t) => el("li", t)));
 }
