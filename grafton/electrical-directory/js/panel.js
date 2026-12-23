@@ -52,7 +52,7 @@ export function renderPoolSubpanel({ pool_subpanel: pool }) {
       {
         "data-impact": pool.feeder[0],
         "data-tentative": "true",
-        style: `background:${b.status === "Tentative" ? "#fff2cf" : "#eee6f5"}`,
+        style: `background:${/^owner identified/i.test(b.status) ? "#eee6f5" : "#fff2cf"}`,
       },
       h("b", null, b.id),
       ` ${b.function}${b.amps ? ` (${b.amps}A)` : ""}`,

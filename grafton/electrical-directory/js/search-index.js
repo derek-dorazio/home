@@ -357,7 +357,7 @@ export function buildIndex(data) {
         branch: b.id,
         title: `${b.id} ${b.function}`,
         place: "Pool subpanel",
-        text: "pool subpanel",
+        text: `pool subpanel ${b.status}`,
         status: b.status,
         feed: { ...deviceFeed(data, "", {}), feeder: String(pool.feeder[0]) },
         markers: [],
