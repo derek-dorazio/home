@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Breaker impact panel: selecting a breaker, or any `#N` link, lists everything affected by floor and room, with how certain the list is and what is *not* on the circuit. Several breakers combine into one list (#3).
 - Circuit cards name the switch box for every switched load, including loads with a single switch (#14).
 - Master bedroom camera control: links to #12 for the camera load again and highlights as tentative when #12 is off. The switch feed is still unverified (#15).
 - The page now renders from `data/panel-data.json` and `data/floorplans.json`; CSS and JavaScript are separate named files (#1).

@@ -11,7 +11,7 @@ Which plugs, switches, lights and appliances are on each breaker, and which brea
 
 - Select First floor, Second floor, Basement or Pool house.
 - Click a Decora-style switch marker on the plan or its matching button below to view the switch layout and photos. Click a light to highlight its mapped controls.
-- Select a breaker in the existing panel (enable multi-breaker selection for more than one). The mapped markers highlight across floors. This is a simulation, not a test of electrical isolation.
+- Select a breaker in the panel, or any `#N` link, to list everything mapped to it by floor and room. The mapped markers highlight across floors too. Turn on multi-breaker selection to combine several breakers. This is a simulation, not a test of electrical isolation.
 - Enable **Move markers**, select a marker, then click its new position. Export marker positions to JSON to preserve edits; import the JSON in another session. Reset returns to the v14.3 baseline. Changes do not automatically rewrite the project.
 - Click a photo thumbnail for a larger view. Before/after labels describe the installation history, not an electrical safety certification.
 

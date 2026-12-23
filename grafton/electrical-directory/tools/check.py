@@ -76,6 +76,11 @@ for c in circuits:
     for x in c.get("excluded_devices", []):
         check_breaker(x.get("actual_breaker"), f"{name} excluded device '{x['description']}'")
     shown = [d for loads in c.get("display_groups", {}).values() for d in loads]
+    # The breaker impact panel lists loads from room_index, so a gap there would hide an affected device
+    for label in shown:
+        if not any(r["label"] == label and str(c["positions"][0]) in re.findall(r"\d+", str(r["breaker"]))
+                   for r in panel["room_index"]):
+            fail(f"{name}: '{label}' is in display_groups but not in room_index for this breaker")
     for label, control in c.get("load_controls", {}).items():
         where = f"{name} load_controls '{label}'"
         if label not in shown:

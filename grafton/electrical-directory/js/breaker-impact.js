@@ -1,14 +1,16 @@
-// Simulates breakers being off by highlighting everything with a matching data-impact.
+// Simulates breakers being off: highlights everything with a matching data-impact and opens the impact panel.
 // Dispatches "breaker-selection" on window with the selected breaker numbers.
-import { el, link, q } from "./dom.js";
+import { q } from "./dom.js";
+import { renderImpactPanel } from "./impact-panel.js";
 
 /** Returns a function that reapplies the highlighting, for use after rendering new elements. */
-export function initBreakerImpact() {
-  const bar = q("impact-toolbar"),
-    toggle = q("multi-toggle");
-  let multi = false;
+export function initBreakerImpact(data) {
+  const toggle = q("multi-toggle");
   const active = new Set();
-  function render() {
+  let multi = false;
+  let opener = null;
+
+  function highlight() {
     document
       .querySelectorAll(".impact-active,.impact-card")
       .forEach((x) => x.classList.remove("impact-active", "impact-card"));
@@ -21,65 +23,76 @@ export function initBreakerImpact() {
         if (x.dataset.breakerSelect) x.setAttribute("aria-pressed", "true");
       }
     });
+    for (const n of active) q("b" + n)?.classList.add("impact-card");
+  }
+
+  function update() {
+    highlight();
     window.dispatchEvent(new CustomEvent("breaker-selection", { detail: [...active] }));
-    bar.replaceChildren();
-    bar.hidden = !active.size;
-    if (!active.size) return;
-    bar.append(
-      el("strong", "Simulated off: " + [...active].map((n) => "#" + n).join(", ")),
-      el(
-        "p",
-        "Blue = mapped affected load/control; dashed = tentative. Other loads are not proven energized or safe.",
-      ),
-    );
-    for (const n of active) {
-      const c = q("b" + n);
-      if (c) c.classList.add("impact-card");
-      bar.append(link(" #" + n + " details ", "b" + n));
-    }
-    if (active.has("16"))
-      bar.append(el("p", "Indirect impact: home networking and connected devices may lose connectivity."));
-    if (active.has("36")) bar.append(el("p", "Pool feeder: downstream pool subpanel affected."));
-    let b = el("button", "Clear breaker selection");
-    b.onclick = () => {
-      active.clear();
-      render();
-    };
-    bar.append(b);
+    renderImpactPanel(data, [...active], { onClose: close });
   }
-  function choose(n) {
-    if (active.has(n)) active.delete(n);
-    else {
-      if (!multi) active.clear();
-      active.add(n);
-    }
-    render();
+
+  function clear() {
+    active.clear();
+    update();
   }
+
+  function close() {
+    clear();
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  }
+
+  function open(n) {
+    if (!multi) active.clear();
+    active.add(n);
+    update();
+  }
+
+  /** Keyboard users land in the panel; mouse users keep their place. Adding more breakers keeps focus put. */
+  function opened(element, byKeyboard) {
+    if (!q("impact-panel").contains(element)) opener = element;
+    if (byKeyboard && !multi && active.size)
+      q("impact-panel").querySelector("h2").focus({ preventScroll: true });
+  }
+
+  function choose(cell, byKeyboard) {
+    const n = cell.dataset.breakerSelect;
+    if (active.has(n)) {
+      active.delete(n);
+      update();
+    } else open(n);
+    opened(cell, byKeyboard);
+  }
+
   toggle.onclick = () => {
     multi = !multi;
     toggle.textContent = "Multi-breaker selection: " + (multi ? "on" : "off");
     toggle.setAttribute("aria-pressed", String(multi));
-    if (!multi && active.size > 1) {
-      active.clear();
-      render();
-    }
+    if (!multi && active.size > 1) clear();
   };
+
   document.addEventListener("click", (e) => {
-    let t = e.target.closest("[data-breaker-select]");
-    if (t) {
+    const cell = e.target.closest("[data-breaker-select]");
+    if (cell) {
       e.preventDefault();
-      choose(t.dataset.breakerSelect);
+      choose(cell, e.detail === 0 && e.isTrusted);
+      return;
     }
+    // Every plain "#N" link opens the panel. Links with other text go to the circuit card.
+    const a = e.target.closest('a[href^="#b"]');
+    const n = a?.getAttribute("href").match(/^#b(\d+)$/)?.[1];
+    if (!n || !/^#\d+$/.test(a.textContent.trim())) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    open(n);
+    opened(a, e.detail === 0 && e.isTrusted);
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      active.clear();
-      render();
-    }
+    if (e.key === "Escape" && active.size) close();
     if (["Enter", " "].includes(e.key) && e.target.matches("[data-breaker-select]")) {
       e.preventDefault();
-      choose(e.target.dataset.breakerSelect);
+      choose(e.target, true);
     }
   });
-  return render;
+  return highlight;
 }

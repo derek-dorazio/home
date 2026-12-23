@@ -1,8 +1,8 @@
 // Switch box directory. A box's index in switch_box_groups is its stable ID (#gangN, box-N photo folders).
 import { breakerNumbers, h, join, link, q } from "./dom.js";
 import { deviceDrawing } from "./icons.js";
+import { FLOORS } from "./impact-data.js";
 
-const FLOORS = ["First floor", "Second floor", "Basement", "Pool house"];
 const isWireless = (f) => /wireless|pico/i.test(f.control || "");
 
 function slot(box, f, boxId, slotId, groups) {
