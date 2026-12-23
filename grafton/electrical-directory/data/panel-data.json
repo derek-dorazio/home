@@ -335,7 +335,8 @@
         "Kitchen table chandelier",
         "Family room main recessed lights",
         "Family room ceiling fan motor and light",
-        "Family room fireplace accent lights"
+        "Family room fireplace accent lights",
+        "Exterior outlet beside slider"
       ],
       "verified": false,
       "original_label": "Family / kitchen lights",
@@ -343,7 +344,8 @@
         "Kitchen table chandelier",
         "Family room main recessed lights",
         "Family room ceiling fan motor and light",
-        "Family room fireplace accent lights"
+        "Family room fireplace accent lights",
+        "Exterior outlet beside slider"
       ],
       "status": "Tested loads; other loads possible",
       "display_groups": {
@@ -353,7 +355,9 @@
           "Family room ceiling fan motor and light",
           "Family room fireplace accent lights"
         ],
-        "plug": [],
+        "plug": [
+          "Exterior outlet beside slider"
+        ],
         "appliance": []
       },
       "load_controls": {
@@ -1392,7 +1396,6 @@
   "pending": [
     "Laundry room outlet (not on #12; try #16 or #21)",
     "Garage wall outlets (not on #12) and garage refrigerator",
-    "Exterior outlet beside the family room slider",
     "Kitchen under-bar outlet, if separate from the power strip on #23",
     "Front bar beverage fridge in the basement (not the beverage nook fridge on #32)",
     "Foyer wall outlet (not on #14)",
@@ -4213,8 +4216,8 @@
       "room": "Back deck",
       "type": "plug",
       "label": "Exterior outlet beside slider",
-      "breaker": null,
-      "status": "Unknown"
+      "breaker": 9,
+      "status": "Confirmed"
     },
     {
       "floor": "First floor",

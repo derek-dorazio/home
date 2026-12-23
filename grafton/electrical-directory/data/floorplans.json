@@ -818,7 +818,7 @@
         "label": "Exterior outlet beside slider",
         "x": 300,
         "y": 205,
-        "breaker": null,
+        "breaker": 9,
         "load": "Exterior outlet beside slider",
         "status": "Approximate position"
       },
