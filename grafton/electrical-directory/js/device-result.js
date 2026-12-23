@@ -62,7 +62,7 @@ export function resultItem(data, item, open) {
   const { heading, level } = resultHeading(data, item);
   const sure = certainty(data, item);
   const breakers = [...feed.breakers, ...feed.loadBreakers, ...feed.suspectedBreakers];
-  if (feed.feeder) breakers.push(feed.feeder);
+  if (feed.feeder && !breakers.includes(feed.feeder)) breakers.push(feed.feeder);
   const text = [
     h("span", { class: "search-title" }, item.title),
     h("span", { class: "search-place" }, item.place),

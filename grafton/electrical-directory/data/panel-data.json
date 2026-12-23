@@ -1703,7 +1703,10 @@
       "label": "Pool house storage room exterior door light",
       "breaker": 36,
       "pool_breaker": 8,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "also_called": [
+        "Exterior sconce"
+      ]
     },
     {
       "id": "pool-house-rear-spotlight",
@@ -1733,14 +1736,17 @@
       "label": "Pool house kitchen exterior door light",
       "breaker": 36,
       "pool_breaker": 8,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "also_called": [
+        "Exterior sconce"
+      ]
     },
     {
       "id": "pool-house-exterior-recessed-light-over-bar-stools",
       "floor": "Pool house",
       "room": "Kitchen",
       "type": "switch",
-      "label": "Pool house exterior recessed light over bar stools",
+      "label": "Pool house two exterior recessed lights over bar",
       "breaker": 36,
       "pool_breaker": 8,
       "status": "Confirmed"
@@ -1828,7 +1834,10 @@
       "label": "Pool control post outlet for landscape lights",
       "breaker": 36,
       "pool_breaker": 6,
-      "status": "Confirmed"
+      "status": "Confirmed",
+      "also_called": [
+        "Pool landscape lighting outlet"
+      ]
     }
   ],
   "switch_box_groups": [
@@ -2923,13 +2932,7 @@
       "functions": [
         {
           "controls": [
-            "pool-house-kitchen-ceiling-light"
-          ],
-          "control": "Wired switch"
-        },
-        {
-          "controls": [
-            "pool-house-kitchen-exterior-door-light"
+            "pool-house-switched-globe-lights-outlet"
           ],
           "control": "Wired switch"
         },
@@ -2941,9 +2944,16 @@
         },
         {
           "controls": [
-            "pool-house-switched-globe-lights-outlet"
+            "pool-house-kitchen-exterior-door-light"
           ],
           "control": "Wired switch"
+        },
+        {
+          "controls": [
+            "pool-house-kitchen-ceiling-light"
+          ],
+          "control": "Manual Decora dimmer",
+          "unconfirmed": "type"
         }
       ]
     },
