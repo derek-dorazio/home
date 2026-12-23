@@ -13,7 +13,7 @@ Which plugs, switches, lights and appliances are on each breaker, and which brea
 - Click a Decora-style switch marker on the plan or its matching button below to open a panel with its breaker, switch layout and photos. Clicking a switch box card opens the same panel. Click a light to highlight its mapped controls.
 - Select a breaker in the panel, or any `#N` link, to list everything mapped to it by floor and room. The mapped markers highlight across floors too. Turn on multi-breaker selection to combine several breakers. This is a simulation, not a test of electrical isolation.
 - Enable **Move markers**, select a marker, then click its new position. Export marker positions to JSON to preserve edits; import the JSON in another session. Reset returns to the v14.3 baseline. Changes do not automatically rewrite the project.
-- Click a photo thumbnail for a larger view. Before/after labels describe the installation history, not an electrical safety certification.
+- Click a photo thumbnail for a larger view, and use the buttons, arrow keys or a swipe for the box's other photos. Some first-floor boxes also link to pages of the wiring photo PDF. Before/after labels describe the installation history, not an electrical safety certification.
 
 ## Source and limitations
 

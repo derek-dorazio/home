@@ -42,6 +42,20 @@ for b in boxes:
         if not (ROOT / d["path"]).exists():
             fail(f"missing photo for {b['location']}: {d['path']}")
 
+# Wiring PDF pages exist, and stay within what the box's own source text cites
+pdf = (ROOT / "assets/wiring-diagrams/Wiring Photos.pdf").read_bytes()
+pdf_pages = len(re.findall(rb"/Type\s*/Page\b", pdf))
+for b in boxes:
+    if "wiring_pdf_pages" not in b:
+        continue
+    pages = b["wiring_pdf_pages"]
+    if not pages or not all(type(n) is int and 1 <= n <= pdf_pages for n in pages) or pages != sorted(set(pages)):
+        fail(f"{b['location']}: wiring_pdf_pages {pages} must be ascending page numbers from 1 to {pdf_pages}")
+        continue
+    cited = re.search(r"Wiring Photos\.pdf pp?\. (\d+)(?:–(\d+))?", b.get("source", ""))
+    if not cited or pages[0] < int(cited[1]) or pages[-1] > int(cited[2] or cited[1]):
+        fail(f"{b['location']}: wiring_pdf_pages {pages} go beyond its source '{b.get('source')}'")
+
 # Breaker numbers refer to real circuits, and no position is used twice
 positions = [p for c in circuits for p in c["positions"]]
 for p in sorted({p for p in positions if positions.count(p) > 1}):

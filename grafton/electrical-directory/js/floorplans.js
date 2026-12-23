@@ -1,9 +1,25 @@
-// Interactive floor plans: tabs, zoom/pan, markers, device details, marker relocation and photo dialog.
+// Interactive floor plans: tabs, zoom/pan, markers, device details and marker relocation.
 // Reads the rendered switch box cards (#gangN) and circuit cards (#bN), so call it after those exist.
 import { deviceBreakers } from "./device-breakers.js";
-import { breakerNumbers, downloadJson, el, q } from "./dom.js";
+import { breakerNumbers, downloadJson, el, h, join, q } from "./dom.js";
 import { markerTentativeBreakers } from "./impact-data.js";
 import { isPhone, sidePanel } from "./side-panels.js";
+
+const WIRING_PDF = "assets/wiring-diagrams/Wiring%20Photos.pdf";
+
+/** Links to a switch box's pages in the wiring photo PDF. Some phone browsers ignore #page and open page 1. */
+function wiringPages(pages) {
+  const links = pages.map((n) =>
+    h("a", { href: `${WIRING_PDF}#page=${n}`, target: "_blank", rel: "noopener" }, `Page ${n}`),
+  );
+  return h(
+    "div",
+    { class: "wiring-pages" },
+    h("h4", null, "Wiring photos (PDF)"),
+    h("p", null, ...join(links, " ")),
+    h("small", null, "If the PDF opens at page 1, scroll to the page number shown here."),
+  );
+}
 
 export function initFloorPlans(data) {
   const { version, floorplans: plans, switch_box_groups: boxes, highlight_groups: groups } = data;
@@ -153,6 +169,7 @@ export function initFloorPlans(data) {
           let photos = card.querySelector(".photo-gallery");
           if (photos) panel.append(photos.cloneNode(true));
           else panel.append(el("p", "No photos yet"));
+          if (b.wiring_pdf_pages) panel.append(wiringPages(b.wiring_pdf_pages));
           if (b.notes) panel.append(el("p", b.notes));
         }
       }
@@ -568,16 +585,7 @@ export function initFloorPlans(data) {
       if (own === button || (!own && !String(getSelection())))
         showBox(Number(button.dataset.boxDetails), button, byKeyboard(e));
     }
-    let a = e.target.closest(".photo-open");
-    if (a) {
-      e.preventDefault();
-      q("photo-full").src = a.href;
-      q("photo-caption").textContent = a.dataset.caption;
-      q("photo-original").href = a.href;
-      q("photo-dialog").showModal();
-    }
   });
-  q("photo-close").onclick = () => q("photo-dialog").close();
   for (const f of ["Second floor", "Basement"]) {
     const numbers = new Set(plans[f].markers.flatMap(num));
     for (const n of numbers) {

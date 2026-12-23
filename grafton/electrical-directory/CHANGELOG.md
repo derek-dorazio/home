@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Photo dialog: previous/next buttons, arrow keys and swiping page through one switch box's photos, with "n of m" (#7).
+- Five first-floor switch boxes link to their pages in `Wiring Photos.pdf` from the details panel (#8).
 - Selecting a device on the floor plan opens its details in a side panel (a bottom sheet on phones) instead of below the plan. It shares its place with the breaker impact panel: the one opened last is on top, with a button back to the other (#5).
 - Switch box cards open the same details, by clicking the card or "Open details". Boxes without photos say "No photos yet" (#6).
 - Selecting #4 lists the Madison and Hailey wall outlets as "Suspected, not tested" and highlights them as tentative (dashed) on the plan. Their breaker is still unknown (#23).
