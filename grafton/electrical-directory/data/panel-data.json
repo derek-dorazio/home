@@ -1548,7 +1548,8 @@
       "room": "Madison bedroom",
       "type": "switch",
       "label": "Madison ceiling light",
-      "breaker": null,
+      "breaker": 4,
+      "status": "Confirmed",
       "also_called": [
         "Madison bedroom flush-mount ceiling light"
       ]
@@ -1559,7 +1560,8 @@
       "room": "Madison bedroom",
       "type": "switch",
       "label": "Madison closet light",
-      "breaker": null
+      "breaker": 4,
+      "status": "Confirmed"
     },
     {
       "id": "madison-bedroom-wall-outlets",
@@ -1567,8 +1569,8 @@
       "room": "Madison bedroom",
       "type": "plug",
       "label": "Madison bedroom wall outlets",
-      "breaker": null,
-      "suspected_breaker": 4
+      "breaker": 4,
+      "status": "Confirmed"
     },
     {
       "id": "hailey-ceiling-light",
@@ -1576,7 +1578,8 @@
       "room": "Hailey bedroom",
       "type": "switch",
       "label": "Hailey ceiling light",
-      "breaker": null,
+      "breaker": 4,
+      "status": "Confirmed",
       "also_called": [
         "Hailey bedroom flush-mount ceiling light"
       ]
@@ -1587,7 +1590,8 @@
       "room": "Hailey bedroom",
       "type": "switch",
       "label": "Hailey closet light",
-      "breaker": null
+      "breaker": 4,
+      "status": "Confirmed"
     },
     {
       "id": "hailey-bedroom-wall-outlets",
@@ -1595,8 +1599,8 @@
       "room": "Hailey bedroom",
       "type": "plug",
       "label": "Hailey bedroom wall outlets",
-      "breaker": null,
-      "suspected_breaker": 4
+      "breaker": 4,
+      "status": "Confirmed"
     },
     {
       "id": "master-bathroom-jacuzzi",
