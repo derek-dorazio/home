@@ -114,6 +114,9 @@
   .load {
     break-inside: avoid;
   }
+  .loadbox h5 {
+    break-after: avoid;
+  }
 
   body.print-short > :not(.in-short) {
     display: none !important;

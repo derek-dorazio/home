@@ -1,65 +1,79 @@
 // Circuit detail cards, laid out in odd/even pairs like the panel.
-import { breakerNumbers, h, join, link, q } from "./dom.js";
+import { h, join, link, q } from "./dom.js";
 import { icon } from "./icons.js";
-import { isConfirmed, partlyLiveBoxes } from "./impact-data.js";
+import { circuitCertainty, partlyLiveBoxes } from "./impact-data.js";
 import { CATEGORY_COLORS } from "./panel.js";
 import { partlyLiveWarnings } from "./partly-live.js";
 
-const LOAD_GROUPS = [
-  ["switch", "lighting", "Switch-controlled loads / lighting"],
-  ["plug", "outlets", "Outlets & power strips"],
-  ["appliance", "appliance", "Appliances & equipment"],
-];
+const section = (category, title, ...content) =>
+  h(
+    "section",
+    { class: "loadgroup", style: `--accent:${CATEGORY_COLORS[category]}` },
+    h("h4", null, icon(category), " " + title),
+    ...content,
+  );
 
-function load(circuit, name, boxes) {
-  const control = circuit.load_controls?.[name];
-  let body = name;
-  if (control) {
-    body = h(
-      "div",
-      { class: "loadlinkbody" },
+/** One load as plain text. `others` are the further switch boxes that control it. */
+function load(circuit, name, others = []) {
+  return h(
+    "li",
+    { class: "load", "data-impact": circuit.positions[0] },
+    name,
+    others.length > 0 &&
       h(
-        "a",
-        {
-          class: "loadlink",
-          href: "#gang" + control.boxes[0],
-          "data-control-group": control.highlight_group,
-        },
-        name,
+        "small",
+        null,
+        "Also switched at ",
+        join(
+          others.map(({ id, location }) => link(location, "gang" + id)),
+          ", ",
+        ),
       ),
-      h(
-        "div",
-        { class: "loadlocations" },
-        control.boxes.map((i) => link(boxes[i].location, "gang" + i)),
-      ),
+  );
+}
+
+/**
+ * Everything with a wall switch, under the box that controls it, so each box is a heading once. A load with switches
+ * in several boxes is under its main one, the first in `load_controls`, and names the others.
+ */
+function switchedLoads(circuit, names, boxes) {
+  const byBox = new Map();
+  const noSwitch = [];
+  for (const name of names) {
+    const control = circuit.load_controls?.[name];
+    if (!control) {
+      noSwitch.push(load(circuit, name));
+      continue;
+    }
+    const [main, ...others] = control.boxes;
+    if (!byBox.has(main)) byBox.set(main, []);
+    const item = load(
+      circuit,
+      name,
+      others.map((id) => ({ id, location: boxes[id].location })),
     );
+    byBox.get(main).push(item);
   }
-  return h("div", { class: "load", "data-impact": circuit.positions[0] }, icon("bolt", "bolt"), body);
+  const group = (heading, items) => h("div", { class: "loadbox" }, h("h5", null, heading), h("ul", null, items));
+  return [
+    ...[...byBox].map(([id, items]) => group(link(boxes[id].location, "gang" + id), items)),
+    ...(noSwitch.length ? [group("Switch location not recorded", noSwitch)] : []),
+  ];
 }
 
 function loadGroups(circuit, boxes) {
-  return LOAD_GROUPS.filter(([key]) => circuit.display_groups?.[key]?.length).map(([key, category, title]) =>
-    h(
-      "section",
-      { class: "loadgroup", style: `--accent:${CATEGORY_COLORS[category]}` },
-      h("h4", null, icon(category), " " + title),
-      circuit.display_groups[key].map((name) => load(circuit, name, boxes)),
-    ),
-  );
-}
-
-/** Switch boxes with a function on this breaker. */
-function controlRefs(circuit, boxes) {
-  const n = String(circuit.positions[0]);
-  const refs = boxes.flatMap((b, i) =>
-    b.functions.some((f) => breakerNumbers(f.breaker).includes(n)) ? [link(b.location, "gang" + i)] : [],
-  );
-  return refs.length ? h("div", { class: "gangrefs" }, "Controls: ", join(refs, " · ")) : null;
-}
-
-function loadsHeading({ status }, groups) {
-  if (!groups.length) return "Unverified label";
-  return isConfirmed(status) ? status : "Confirmed loads (observed power loss / restoration)";
+  const { switch: lights = [], plug: outlets = [], appliance: appliances = [] } = circuit.display_groups || {};
+  // A switched outlet belongs with its switch.
+  const isSwitched = (name) => Boolean(circuit.load_controls?.[name]);
+  const switched = [...lights, ...[...outlets, ...appliances].filter(isSwitched)];
+  const plain = (names) => names.filter((name) => !isSwitched(name)).map((name) => load(circuit, name));
+  const list = (category, title, items) => items.length > 0 && section(category, title, h("ul", null, items));
+  return [
+    switched.length > 0 &&
+      section("lighting", "Lights, by switch location", ...switchedLoads(circuit, switched, boxes)),
+    list("outlets", "Outlets", plain(outlets)),
+    list("appliance", "Appliances", plain(appliances)),
+  ].filter(Boolean);
 }
 
 function card(circuit, data) {
@@ -78,24 +92,16 @@ function card(circuit, data) {
         link("pool subpanel", "pool"),
         ". Individual branch loads not fully verified.",
       ),
-      circuit.notes && h("p", null, circuit.notes),
     );
-  const groups = loadGroups(circuit, data.switch_box_groups);
+  const certainty = circuitCertainty(circuit);
   return h(
     "article",
     attrs,
     h("h3", null, `${number} ${circuit.label}`),
-    h("p", null, loadsHeading(circuit, groups)),
-    groups.length
-      ? groups
-      : h(
-          "ul",
-          { class: "unverified", "data-impact": main, "data-tentative": "true" },
-          h("li", null, circuit.label),
-        ),
+    h("p", null, h("span", { class: "badge " + certainty.level }, certainty.text)),
+    circuit.warning && h("p", { class: "warn" }, "⚠ ", circuit.warning),
+    loadGroups(circuit, data.switch_box_groups),
     partlyLiveWarnings(partlyLiveBoxes(data, [String(main)])),
-    circuit.notes && h("p", null, circuit.notes),
-    controlRefs(circuit, data.switch_box_groups),
   );
 }
 

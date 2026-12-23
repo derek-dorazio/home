@@ -29,9 +29,7 @@
 
   /* Links that stand on their own */
   .v12nav a,
-  .loadlink,
-  .loadlocations a,
-  .gangrefs a,
+  .loadbox h5 a,
   .slot b a,
   .polecontinuation a,
   .impact-circuit > a,

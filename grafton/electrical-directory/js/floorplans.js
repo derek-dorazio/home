@@ -880,7 +880,7 @@ export function initFloorPlans(data, index) {
     for (const n of numbers) {
       const card = q("b" + n);
       if (!card) continue;
-      const jump = el("button", f + " · #" + n + " on plan");
+      const jump = el("button", "See on " + f.toLowerCase() + " plan");
       jump.className = "locate-box";
       jump.dataset.breakerOpen = n; // breaker-impact.js selects the breaker once this handler has run
       jump.onclick = () => {

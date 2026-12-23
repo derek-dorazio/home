@@ -7,7 +7,6 @@ const ICONS = {
     '<rect height="18" rx="3" width="18" x="3" y="3"/><circle cx="12" cy="14" r="4"/><path d="M6 6h2m3 0h2"/>',
   hvac: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
   specialty: '<path d="m12 2 10 10-10 10L2 12z"/>',
-  bolt: '<path d="m13 2-9 12h7l-1 8 10-12h-7z" fill="currentColor" stroke="none"/>',
 };
 
 /** Icon by name, or null when there is none (mixed-use circuits). */

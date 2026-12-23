@@ -111,6 +111,11 @@ for c in circuits:
             check_index(i, boxes, where)
         if "highlight_group" in control:
             check_index(control["highlight_group"], groups, where)
+    # The circuit card reaches switch boxes only through its loads
+    linked = {i for control in c.get("load_controls", {}).values() for i in control["boxes"]}
+    for i, b in enumerate(boxes):
+        if i not in linked and any(str(c["positions"][0]) in re.findall(r"\d+", str(f["breaker"])) for f in b["functions"]):
+            fail(f"{name}: switch box {i} ({b['location']}) has a switch on it, but no load_controls entry names the box")
 for g in groups:
     for m in g["members"]:
         if check_index(m["box"], boxes, f"highlight group '{g['name']}'"):
