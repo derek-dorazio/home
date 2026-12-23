@@ -36,11 +36,6 @@ const DEVICE_DRAWINGS = [
   [/dimmer|diva/i, slider],
   [/companion/i, face(13, 28) + '<path d="M14 44h26" stroke="#aaa"/>'],
   [
-    /wemo/i,
-    '<rect fill="#f6f7f8" height="64" rx="3" stroke="#bbb" width="30" x="12" y="12"/>' +
-      '<circle cx="27" cy="62" fill="none" r="5" stroke="#3986bb"/>',
-  ],
-  [
     /rotary/i,
     '<circle cx="27" cy="44" fill="#eee" r="14" stroke="#aaa"/><path d="M27 32v10" stroke="#777" stroke-width="2"/>',
   ],

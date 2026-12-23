@@ -16,47 +16,11 @@ select {
   background: white;
   max-width: 100%;
 }
-.relboxes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-}
-.relboxes a {
-  flex: 1;
-  min-width: 130px;
-  text-align: center;
-  padding: 12px;
-  background: #fff0b8;
-  border: 1px solid #d97706;
-  border-radius: 6px;
-}
-.relstem {
-  text-align: center;
-  color: #a16207;
-  padding: 10px;
-}
-.trackerrow {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid #dbe3eb;
-}
-.trackerrow select {
-  width: 100%;
-}
-@media (max-width: 700px) {
-  .trackerrow {
-    grid-template-columns: 1fr;
-  }
-}
 @media print {
   .v12nav,
   .multi,
   #room-directory,
   #room-directory + .plan-note,
-  #v12views select,
   #linked-controls {
     display: none !important;
   }
@@ -81,21 +45,6 @@ select {
 #multi-toggle[aria-pressed="true"] {
   background: #235c90;
   outline: 3px solid #93c5fd;
-}
-.support {
-  margin: 10px 0;
-}
-.support > summary {
-  padding: 8px 0;
-  border-bottom: 2px solid #cbd5e1;
-  cursor: pointer;
-}
-.support > summary h2 {
-  display: inline;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: 20px;
 }
 footer {
   margin-top: 36px;

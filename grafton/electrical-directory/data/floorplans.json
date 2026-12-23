@@ -798,7 +798,8 @@
         "x": 194,
         "y": 213,
         "breaker": null,
-        "status": "Physical location documented; exact feed unverified"
+        "status": "Physical location documented; exact feed unverified",
+        "load": "Under-bar outlet"
       },
       {
         "id": "first-floor-67",
@@ -938,7 +939,8 @@
         "x": 245,
         "y": 411,
         "breaker": null,
-        "status": "Approximate position"
+        "status": "Approximate position",
+        "load": "Foyer wall outlet"
       },
       {
         "id": "first-floor-81",
@@ -1568,7 +1570,7 @@
         "load": "Walk-in closet light",
         "status": "Provisional position; grouped load, count not inferred",
         "box": 20,
-        "slot": 1
+        "slot": 0
       },
       {
         "id": "second-floor-20",
@@ -1807,16 +1809,6 @@
         "breaker": 20,
         "load": "Master bathroom outlets",
         "status": "Wall coverage · Location approximate"
-      },
-      {
-        "id": "second-floor-40",
-        "kind": "plug",
-        "label": "Legacy bathroom outlet · Room unverified",
-        "x": 385,
-        "y": 420,
-        "breaker": null,
-        "status": "Provisional staging position; Unknown",
-        "unplaced": true
       },
       {
         "id": "second-floor-41",
@@ -2385,7 +2377,7 @@
         "x": 279,
         "y": 317,
         "breaker": "14",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "box": 41,
         "count": 1,
         "estimate": true
@@ -2431,7 +2423,7 @@
         "x": 432,
         "y": 303,
         "breaker": "34",
-        "status": "Three switches · Verify fan and shower light order",
+        "status": "Three switches · Fan and shower light order not confirmed",
         "box": 45,
         "count": 3
       },
@@ -2443,7 +2435,7 @@
         "y": 381,
         "breaker": 7,
         "load": "Basement staircase light",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "box": 32,
         "slot": 0,
         "group": 9,
@@ -2470,7 +2462,7 @@
         "y": 233,
         "breaker": 34,
         "load": "Glass shelf lights",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "box": 33,
         "slot": 2,
         "estimate": true
@@ -2691,7 +2683,7 @@
         "y": 433,
         "breaker": 16,
         "load": "Basement front lounge front wall outlets",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "estimate": true
       },
       {
@@ -2712,7 +2704,7 @@
         "y": 433,
         "breaker": 32,
         "load": "Gym wall outlets",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "estimate": true
       },
       {
@@ -2783,7 +2775,7 @@
         "y": 302,
         "breaker": 34,
         "load": "Glass shelf upper and lower outlets",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "estimate": true
       },
       {
@@ -2817,7 +2809,7 @@
         "y": 316,
         "breaker": 34,
         "load": "Bar hallway outlets",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "estimate": true
       },
       {
@@ -2828,7 +2820,7 @@
         "y": 268,
         "breaker": 34,
         "load": "Basement bedroom outlets",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "estimate": true
       },
       {
@@ -2839,7 +2831,7 @@
         "y": 333,
         "breaker": 34,
         "load": "Basement hallway outlets",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "estimate": true
       },
       {
@@ -2850,7 +2842,7 @@
         "y": 271,
         "breaker": 34,
         "load": "Basement bathroom outlet",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "estimate": true
       },
       {
@@ -2861,7 +2853,7 @@
         "y": 158,
         "breaker": 40,
         "load": "Basement TV room wall outlets",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "estimate": true
       },
       {
@@ -2872,7 +2864,7 @@
         "y": 31,
         "breaker": 40,
         "load": "Corner seating nook outlet",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "estimate": true
       },
       {
@@ -2883,7 +2875,7 @@
         "y": 31,
         "breaker": 40,
         "load": "LED accent lighting plugged into corner nook outlet",
-        "status": "Approximate placement · Verify exact position",
+        "status": "Approximate placement",
         "estimate": true,
         "related": "basement-51"
       },
@@ -3216,7 +3208,8 @@
         "x": 177,
         "y": 305,
         "breaker": null,
-        "status": "Breaker unknown · Separate from the beverage nook fridge"
+        "status": "Breaker unknown · Separate from the beverage nook fridge",
+        "load": "Front bar beverage fridge"
       },
       {
         "id": "basement-81",
