@@ -516,6 +516,36 @@
   color: white;
   border-color: #18576a;
 }
+/* On and off by more than colour */
+.explorer button[aria-pressed="true"]::before {
+  content: "✓ " / "";
+}
+.explorer button[aria-pressed="false"] {
+  border-style: dashed;
+  color: #536477;
+}
+#room-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#room-buttons button {
+  margin: 0;
+  padding: 7px 10px;
+  background: #fff;
+  color: #29445d;
+  border-color: #b9c8d7;
+  font-size: 12px;
+}
+.plan-map-svg .room-picked {
+  fill: #7c3aed14;
+  stroke: #7c3aed;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+#plan-edit-tools[hidden] {
+  display: none;
+}
 .explorer button:disabled {
   opacity: 0.45;
 }

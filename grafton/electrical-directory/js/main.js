@@ -1,21 +1,22 @@
 import { initBreakerImpact } from "./breaker-impact.js";
 import { renderCircuits } from "./circuits.js";
 import { loadData } from "./data.js";
-import { initRelationships, initRoomDirectory, initTracker } from "./directory.js";
+import { initRelationships, initTracker } from "./directory.js";
 import { q } from "./dom.js";
 import { initFloorPlans } from "./floorplans.js";
 import { initLinkedControls } from "./linked-controls.js";
 import { renderPanel, renderPoolSubpanel } from "./panel.js";
 import { initPhotoViewer } from "./photo-viewer.js";
 import { renderReference } from "./reference.js";
+import { buildIndex } from "./search-index.js";
 import { initSearch } from "./search.js";
+import { initSections } from "./sections.js";
 import { initSidePanels } from "./side-panels.js";
 import { renderSwitchBoxes } from "./switch-boxes.js";
 
 async function start() {
   const data = await loadData();
-  document.title += ` V${data.version}`;
-  q("version").textContent = ` V${data.version}`;
+  q("version").textContent = data.version;
 
   renderPanel(data);
   renderCircuits(data);
@@ -25,17 +26,19 @@ async function start() {
 
   initLinkedControls(data); // before the side panels, so it gets the Escape key first
   initSidePanels();
-  const refreshImpact = initBreakerImpact(data);
-  initRoomDirectory(data, refreshImpact);
+  initBreakerImpact(data);
   initRelationships(data);
   initTracker(data);
   q("load-status").hidden = true; // before the floor plans, which may scroll into view
   initPhotoViewer();
-  const openOnPlan = initFloorPlans(data);
-  initSearch(data, openOnPlan); // after the side panels, which get the Escape key first
+  const index = buildIndex(data);
+  const openOnPlan = initFloorPlans(data, index);
+  initSearch(data, index, openOnPlan); // after the side panels, which get the Escape key first
 
-  // The browser looked for the #target before it was rendered, so navigate to it again.
-  if (location.hash && q(location.hash.slice(1))) location.replace(location.hash);
+  initSections();
+
+  // The browser looked for the #target before it was rendered, so go to it now.
+  q(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
 }
 
 start().catch((e) => {
