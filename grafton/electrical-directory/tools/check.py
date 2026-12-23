@@ -88,7 +88,7 @@ pool = panel["pool_subpanel"]
 if pool["feeder"] not in [c["positions"] for c in circuits if c["label"] == "Pool"]:
     fail(f"pool_subpanel: feeder {pool['feeder']} isn't the Pool circuit")
 for b in pool["branches"]:
-    fields(b, f"pool breaker P{b['positions'][0]}", ["positions", "amps"], ["breaker_type", "suspected_load"])
+    fields(b, f"pool breaker P{b['positions'][0]}", ["positions", "amps"], ["breaker_type", "feeds"])
 unique([p for b in pool["branches"] for p in b["positions"]], "pool breaker positions")
 
 # Switch boxes. A box's id is its index and the number of its photo folder and page anchor.

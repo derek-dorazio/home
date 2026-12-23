@@ -118,7 +118,7 @@ export function buildModel(
   const branches = pool.branches.map((b) => ({
     ...b,
     id: "P" + b.positions.join("/"),
-    load: b.suspected_load ? `Suspected, not tested: ${b.suspected_load}` : "Load unknown",
+    load: b.feeds ? `${b.feeds}, not tested` : "Load unknown",
   }));
   const pool_subpanel = { ...pool, branches };
   return { ...rest, pool_subpanel, devices, circuits, switch_box_groups: boxes, highlight_groups: groups, floorplans };

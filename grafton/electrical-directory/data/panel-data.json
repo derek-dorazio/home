@@ -1768,6 +1768,15 @@
       "suspected_breaker": 36
     },
     {
+      "id": "pool-control-panel",
+      "floor": "Pool house",
+      "room": "Outside",
+      "type": "appliance",
+      "label": "Hayward pool control panel",
+      "breaker": null,
+      "suspected_breaker": 36
+    },
+    {
       "id": "pool-landscape-lighting-outlet",
       "floor": "Pool house",
       "room": "Outside",
@@ -3006,7 +3015,7 @@
         ],
         "amps": 20,
         "breaker_type": "GFCI",
-        "suspected_load": "pool pump"
+        "feeds": "Pool equipment"
       },
       {
         "positions": [
@@ -3014,7 +3023,7 @@
         ],
         "amps": 20,
         "breaker_type": "GFCI",
-        "suspected_load": "pool equipment, perhaps the gas heater"
+        "feeds": "Pool equipment"
       },
       {
         "positions": [
@@ -3022,13 +3031,14 @@
         ],
         "amps": 20,
         "breaker_type": "GFCI",
-        "suspected_load": "pool equipment, perhaps the gas heater"
+        "feeds": "Pool equipment"
       },
       {
         "positions": [
           5
         ],
-        "amps": 20
+        "amps": 20,
+        "feeds": "Pool equipment"
       },
       {
         "positions": [

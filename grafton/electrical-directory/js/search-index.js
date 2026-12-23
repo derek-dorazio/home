@@ -301,7 +301,7 @@ export function buildIndex(data) {
         positions: b.positions,
         title: `Pool breaker ${b.id}`,
         place: "Pool subpanel",
-        text: `pool subpanel ${b.suspected_load ?? ""}`,
+        text: `pool subpanel ${b.feeds ?? ""}`,
         load: b.load,
         feed: { ...deviceFeed(data, "", {}), feeder: String(pool.feeder[0]) },
         markers: [],
