@@ -9,20 +9,24 @@ const FIRST = 12; // results per group before "Show all"
 
 /** What is known about the breaker, in one short line per fact. Never states more than the data does. */
 function certainty(data, item) {
-  const { feed, status, kind } = item;
+  const { feed, status, kind, foundBy } = item;
   const name = (n) => "#" + circuitFor(data, n).positions.join("/");
+  if (foundBy === "note") return { level: "untested", text: "Only a note mentions it, not tested" };
+  if (foundBy === "label")
+    return { level: "partial", text: "Found by the circuit's label; see its list for the tested loads" };
+  if (kind === "branch") return { level: "untested", text: `${status}. Fed by main ${name(feed.feeder)}` };
   if (feed.labelOnly) return { level: "untested", text: "Panel label only, not tested" };
   if (feed.suspectedBreakers.length)
     return { level: "untested", text: `Suspected on ${feed.suspectedBreakers.map(name)}, not tested` };
   if (feed.loadBreakers.length)
     return {
       level: "untested",
-      text: `Switch feed unverified; controls a load on ${feed.loadBreakers.map(name)}`,
+      text: `Controls a load on ${feed.loadBreakers.map(name)}`,
     };
   if (feed.feeder)
     return {
       level: "untested",
-      text: `Downstream of main ${name(feed.feeder)}, branch ${kind === "branch" ? "assignment not verified" : "unknown"}`,
+      text: `Downstream of main ${name(feed.feeder)}, branch unknown`,
     };
   if (!feed.breakers.length) return { level: "untested", text: "Needs testing" };
   if (feed.feedUnverified)
@@ -39,9 +43,20 @@ function certainty(data, item) {
   return { level: worst.level, text: `Circuit: ${worst.text}${part}` };
 }
 
+/** The breaker to show, worded as a mention when a tested circuit was only found by its label or a note. */
+function resultHeading(data, { feed, kind, branch, foundBy }) {
+  if (kind === "branch") return { level: "tentative", heading: `Pool subpanel ${branch}` };
+  if (!foundBy) return feedHeading(data, feed, { amps: true });
+  const { heading } = feedHeading(data, { ...feed, labelOnly: true });
+  return {
+    level: "tentative",
+    heading: foundBy === "note" ? heading.replace("Panel label says", "Note on") : heading,
+  };
+}
+
 function resultItem(data, item, open) {
   const { feed } = item;
-  const { heading, level } = feedHeading(data, feed, { amps: true });
+  const { heading, level } = resultHeading(data, item);
   const sure = certainty(data, item);
   const breakers = [...feed.breakers, ...feed.loadBreakers, ...feed.suspectedBreakers];
   if (feed.feeder) breakers.push(feed.feeder);
@@ -59,16 +74,23 @@ function resultItem(data, item, open) {
     const missing = item.kind === "device" && h("small", null, "Not on the floor plan");
     main = h("div", { class: "search-open", tabindex: -1 }, [...text, missing]);
   }
-  // The same two cases that the device details point out.
-  const partly =
-    item.kind === "box" && (feed.breakers.length > 1 || feed.unknownSwitches.length > 0)
-      ? h(
-          "p",
-          { class: "warn" },
-          feed.breakers.length > 1 ? "⚠ More than one breaker" : "⚠ Has a switch whose breaker is unknown",
-          ": turning off only one can leave part of this box live.",
-        )
-      : null;
+  const warnings = [];
+  const list = (numbers) => numbers.map((n) => "#" + n).join(" + ");
+  for (const p of item.parts)
+    warnings.push(
+      `${p.name}: ${p.breakers.length ? "on " + list(p.breakers) : "breaker unknown, so it may stay live"}.`,
+    );
+  if (item.kind === "box") {
+    // The same cases that the device details and the impact panel warn about.
+    if (feed.breakers.length > 1)
+      warnings.push("More than one breaker: turning off only one can leave part of this box live.");
+    else if (feed.unknownSwitches.length)
+      warnings.push(
+        "Has a switch whose breaker is unknown: turning off only one can leave part of this box live.",
+      );
+    else if (feed.loadBreakers.length)
+      warnings.push("The breaker feeding this switch is unknown, so it may stay live.");
+  }
   const switchLine = (s) =>
     `${s.description} (${s.breakers.length ? s.breakers.map((n) => "#" + n).join(" + ") : "breaker unknown"})`;
   return h(
@@ -77,7 +99,8 @@ function resultItem(data, item, open) {
     main,
     item.switches.length > 0 &&
       h("p", { class: "search-switches" }, item.switches.map(switchLine).join(" · ")),
-    partly,
+    item.foundBy === "note" && h("p", { class: "search-switches" }, `Note: ${item.note}`),
+    warnings.map((w) => h("p", { class: "warn" }, "⚠ " + w)),
     h(
       "div",
       { class: "search-actions" },
@@ -129,8 +152,9 @@ export function initSearch(data, openOnPlan) {
     }
     const { devices, boxes, circuits } = found;
     const count = devices.length + boxes.length + circuits.length;
+    const instead = found.corrected.length ? ` for “${found.corrected.join(" ")}”` : "";
     status.textContent = count
-      ? `${count} result${count === 1 ? "" : "s"}`
+      ? `${count} result${count === 1 ? "" : "s"}${instead}`
       : `Nothing matches “${input.value.trim()}”. Try fewer or simpler words, a room, or a breaker number such as #14. A device that isn't found may not be mapped yet, so test before you rely on a breaker.`;
     const groups = [group("Devices", devices), group("Switch boxes", boxes)];
     const panel = group("Main panel and pool subpanel", circuits);
@@ -148,7 +172,9 @@ export function initSearch(data, openOnPlan) {
 
   input.oninput = update;
   // Leaves the most room for results above an on-screen keyboard.
-  input.onfocus = () => isPhone() && box.scrollIntoView({ block: "start" });
+  input.onfocus = () => {
+    if (isPhone() || innerHeight < 500) (innerHeight < 300 ? input : box).scrollIntoView({ block: "start" });
+  };
   box.addEventListener("keydown", (e) => {
     const by = { ArrowDown: 1, ArrowUp: -1 }[e.key] ?? (e.key === "Enter" && e.target === input ? 1 : 0);
     if (!by || e.isComposing) return;
