@@ -6,9 +6,6 @@ async function fetchJson(path) {
 
 /** Panel data with the floor plans attached as `floorplans`. */
 export async function loadData() {
-  // The standalone export embeds the data because fetch() doesn't work from file://.
-  const embedded = document.getElementById("embedded-data");
-  if (embedded) return JSON.parse(embedded.textContent);
   const [panel, floorplans] = await Promise.all([
     fetchJson("data/panel-data.json"),
     fetchJson("data/floorplans.json"),

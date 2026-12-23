@@ -4,7 +4,7 @@ Which plugs, switches, lights and appliances are on each breaker, and which brea
 
 - Live: https://derek-dorazio.github.io/home/grafton/electrical-directory/
 - Locally: run `python3 -m http.server 8000` from the repo root and open `/grafton/electrical-directory/`. Opening `index.html` directly from disk doesn't work.
-- Offline copy: `exports/electrical-panel-v14.3.html` is a single file with photos embedded that opens straight from disk. Rebuild it with `python3 tools/export.py`.
+- There is no offline copy. Breaker #16 powers the home network, so use another internet connection when it is off.
 - Planned work: GitHub issues labelled `electrical-directory`. Developer notes: `CLAUDE.md`.
 
 ## Using the floor plans
