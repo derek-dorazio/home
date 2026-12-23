@@ -146,10 +146,7 @@
   margin: 4px 0;
   font-size: 13px;
 }
-.impact-exclusions {
-  color: #536477;
-}
-#impact-panel-body .impact-exclusions li {
+#impact-panel-body .excluded li {
   display: block;
 }
 .sr-only {

@@ -81,6 +81,14 @@ export function deviceFeed(data, floor, marker) {
   };
 }
 
+/** Devices known not to be on a circuit, with the breaker they are on where that is known. */
+export const circuitExclusions = (circuit) =>
+  circuit.excluded_devices.map((x) => ({
+    description: x.description,
+    actual: x.actual_breaker,
+    sharedBox: x.shared_box_confirmed === true,
+  }));
+
 /** How sure we are about a circuit's list. Even tested circuits may feed loads nobody has found yet. */
 export function circuitCertainty({ status = "" }) {
   if (/other loads possible/i.test(status))
@@ -97,7 +105,7 @@ export function circuitCertainty({ status = "" }) {
  *                  boxes: [{ id, location, note, switches: [{ slot, description, breakers, note, tentative }] }] }]
  *   labelOnly:  [{ floor, label, breakers }] for floor plan markers placed from a panel label, never tested
  *   suspected:  the same for markers suspected on a breaker, never tested; one entry per label
- *   exclusions: [{ description, from, actual }] for devices that are NOT on the selected breakers
+ *   exclusions: [{ description, from, actual, sharedBox }] for devices that are NOT on the selected breakers
  */
 export function affectedBy(data, selected) {
   const pool = data.pool_subpanel;
@@ -163,10 +171,10 @@ export function affectedBy(data, selected) {
 
   const circuits = selected.map((n) => data.circuits.find((c) => String(c.positions[0]) === n));
   const exclusions = circuits.flatMap((c) =>
-    c.excluded_devices
+    circuitExclusions(c)
       // With several breakers off, a device on another selected breaker is affected after all.
-      .filter((x) => !selected.includes(String(x.actual_breaker)))
-      .map((x) => ({ description: x.description, from: c.positions[0], actual: x.actual_breaker })),
+      .filter((x) => !selected.includes(String(x.actual)))
+      .map((x) => ({ ...x, from: selected.length > 1 ? c.positions[0] : null })),
   );
 
   const order = [...new Set([...FLOORS, ...floors.keys()])];

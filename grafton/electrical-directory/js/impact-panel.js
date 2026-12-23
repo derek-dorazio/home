@@ -1,5 +1,6 @@
 // The panel that lists everything affected by the selected breakers.
 import { h, link } from "./dom.js";
+import { exclusionList, sharedBoxWarnings } from "./exclusions.js";
 import { icon } from "./icons.js";
 import { affectedBy, ampsText, circuitCertainty } from "./impact-data.js";
 import { CATEGORY_COLORS } from "./panel.js";
@@ -116,15 +117,6 @@ function circuitSummary(c) {
   );
 }
 
-function exclusionItem(x, showFrom) {
-  return h(
-    "li",
-    null,
-    `${x.description}: not on ${showFrom ? "#" + x.from : "this circuit"}; `,
-    x.actual ? ["see ", link("#" + x.actual, "b" + x.actual)] : "breaker unknown",
-  );
-}
-
 /** Fill the side panel for the selected breakers, or remove it when there are none. */
 export function renderImpactPanel(data, selected, panel) {
   if (!selected.length) {
@@ -145,6 +137,7 @@ export function renderImpactPanel(data, selected, panel) {
       " This is a simulation from mapped data. Devices that aren't listed are not proven energized or safe.",
     ),
     ...circuits.map(circuitSummary),
+    ...sharedBoxWarnings(exclusions),
     selected.includes("16") &&
       h("p", null, "Indirect impact: home networking and connected devices may lose connectivity."),
     selected.includes("36") && h("p", null, "Pool feeder: everything on the pool subpanel is affected."),
@@ -169,17 +162,7 @@ export function renderImpactPanel(data, selected, panel) {
         suspected,
         tags,
       ),
-    exclusions.length > 0 &&
-      h(
-        "section",
-        { class: "impact-exclusions" },
-        h("h3", null, several ? "Not on these circuits" : "Not on this circuit"),
-        h(
-          "ul",
-          null,
-          exclusions.map((x) => exclusionItem(x, several)),
-        ),
-      ),
+    exclusionList(exclusions, "h3"),
   ];
   const numbers = selected.map((n) => "#" + n).join(" + ");
   panel.show({

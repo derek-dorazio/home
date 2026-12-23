@@ -1,6 +1,8 @@
 // Circuit detail cards, laid out in odd/even pairs like the panel.
 import { breakerNumbers, h, join, link, q } from "./dom.js";
+import { exclusionList, sharedBoxWarnings } from "./exclusions.js";
 import { icon } from "./icons.js";
+import { circuitExclusions } from "./impact-data.js";
 import { CATEGORY_COLORS } from "./panel.js";
 
 const LOAD_GROUPS = [
@@ -46,15 +48,6 @@ function loadGroups(circuit, boxes) {
   );
 }
 
-function exclusion({ description, actual_breaker: breaker }) {
-  return h(
-    "div",
-    { class: "warn" },
-    `⚠ ${description} — `,
-    breaker ? link("#" + breaker, "b" + breaker) : "unknown",
-  );
-}
-
 /** Switch boxes with a function on this breaker. */
 function controlRefs(circuit, boxes) {
   const n = String(circuit.positions[0]);
@@ -95,7 +88,8 @@ function card(circuit, data) {
           { class: "unverified", "data-impact": main, "data-tentative": "true" },
           h("li", null, circuit.label),
         ),
-    circuit.excluded_devices.map(exclusion),
+    sharedBoxWarnings(circuitExclusions(circuit)),
+    exclusionList(circuitExclusions(circuit), "h4"),
     circuit.notes && h("p", null, circuit.notes),
     controlRefs(circuit, data.switch_box_groups),
   );
