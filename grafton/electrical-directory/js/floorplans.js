@@ -25,6 +25,7 @@ export function initFloorPlans(data) {
   const { version, floorplans: plans, switch_box_groups: boxes, highlight_groups: groups } = data;
   let floor = "First floor",
     selected = null,
+    matched = [], // other markers of the device that the search opened
     off = [],
     linked = [],
     moving = null;
@@ -41,6 +42,7 @@ export function initFloorPlans(data) {
     noun: "details",
     onClose: () => {
       selected = null;
+      matched = [];
       state();
     },
   });
@@ -64,6 +66,7 @@ export function initFloorPlans(data) {
       const m = plans[floor].markers.find((v) => v.id === e.dataset.marker);
       if (!m) return;
       e.classList.toggle("selected", selected === m.id);
+      e.classList.toggle("matched", matched.includes(m.id));
       const mapped = num(m).some((n) => off.includes(n));
       const tentative = !mapped && markerTentativeBreakers(data, floor, m).some((n) => off.includes(n));
       e.classList.toggle("impact-active", mapped || tentative);
@@ -151,6 +154,7 @@ export function initFloorPlans(data) {
   /** Open the detail panel for a marker on floor f, which need not be the floor on screen. */
   function show(m, f = floor) {
     selected = m.id;
+    matched = [];
     let panel = el("div");
     panel.className = "plan-detail";
     panel.append(deviceBreakers(data, f, parts(m, f)), el("p", "On the plan: " + m.status));
@@ -502,6 +506,7 @@ export function initFloorPlans(data) {
     roomMenu();
     view(330, 242.5, 1);
     selected = null;
+    matched = [];
     moving = null;
     detail.remove();
     render();
@@ -626,4 +631,18 @@ export function initFloorPlans(data) {
   });
   window.addEventListener("hashchange", planRoute);
   planRoute();
+
+  /** Show a device from the search: details for its first marker, and a ring around the others. */
+  return function openOnPlan(f, ids, opener, moveFocus) {
+    if (q("plan-edit").checked) q("plan-edit").click(); // selecting would start moving the marker
+    if (floor !== f) change(f);
+    select(
+      plans[f].markers.find((m) => m.id === ids[0]),
+      opener,
+      moveFocus,
+    );
+    matched = ids.slice(1);
+    state();
+    scrollToPlan();
+  };
 }
