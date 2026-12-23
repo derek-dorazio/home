@@ -2627,7 +2627,7 @@
         "kind": "plug",
         "device": "pool-house-tv-outlets",
         "x": 330,
-        "y": 217
+        "y": 200
       },
       {
         "id": "pool-house-14",
@@ -2642,6 +2642,13 @@
         "device": "pool-house-gfi-switches",
         "x": 330,
         "y": 258
+      },
+      {
+        "id": "pool-house-16",
+        "kind": "plug",
+        "device": "pool-house-counter-outlet-right-of-tv",
+        "x": 330,
+        "y": 229
       }
     ],
     "note": "Room relationship and all device positions provisional.",

@@ -1816,6 +1816,16 @@
       "status": "Confirmed"
     },
     {
+      "id": "pool-house-counter-outlet-right-of-tv",
+      "floor": "Pool house",
+      "room": "Kitchen",
+      "type": "plug",
+      "label": "Pool house counter outlet right of the TV",
+      "breaker": 36,
+      "pool_breaker": 7,
+      "status": "Confirmed"
+    },
+    {
       "id": "pool-house-gfi-switches",
       "floor": "Pool house",
       "room": "Kitchen",
