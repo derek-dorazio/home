@@ -199,11 +199,7 @@ export function buildIndex(data) {
   );
   // Where to open an item: its markers on the plan, or the marker that a combined fixture is drawn as.
   const spots = (list) => [
-    ...new Set(
-      list
-        .filter(({ m }) => !m.inset && (!m.unplaced || m.combinedWith))
-        .map(({ m }) => m.combinedWith ?? m.id),
-    ),
+    ...new Set(list.filter(({ m }) => !m.inset).map(({ m }) => m.combinedWith ?? m.id)),
   ];
   const item = (fields) => {
     const { feed } = fields;
@@ -223,10 +219,7 @@ export function buildIndex(data) {
     for (const { floor, m } of drawn) {
       // A combined fixture, such as a fan and its light
       for (const o of data.floorplans[floor].markers)
-        if (
-          (o.id === m.paired || o.id === m.combinedWith || o.paired === m.id) &&
-          !(o.load && o.load === m.load)
-        )
+        if (o.id === m.paired || o.id === m.combinedWith || o.paired === m.id)
           found.set(slotOf(o).description, breakerNumbers(o.breaker));
       // Another switch for the same load, with a feed nobody has found
       for (const g of data.highlight_groups)
@@ -239,80 +232,31 @@ export function buildIndex(data) {
     return [...found].filter(([, n]) => n.join() !== own).map(([name, breakers]) => ({ name, breakers }));
   };
 
-  const devices = data.room_index
-    .filter((r) => !r.same_as)
-    .map((r) => {
-      const drawn = markers.filter(({ floor, m }) => floor === r.floor && m.load === r.label);
-      const aliases = data.room_index.filter((o) => o.same_as === r.label && o.floor === r.floor);
-      const marker = {
-        breaker: r.breaker,
-        feed_unverified: drawn.some(({ m }) => m.feed_unverified),
-      };
-      return item({
-        kind: "device",
-        title: r.label,
-        floor: r.floor,
-        room: r.room,
-        place: `${r.room} · ${r.floor}`,
-        text: [r.room, r.floor, r.type, r.type === "plug" ? "outlet" : ""]
-          .concat(
-            aliases.map((o) => o.label),
-            drawn.map(({ m }) => m.label),
-          )
-          .join(" "),
-        status: r.status,
-        feed: deviceFeed(data, r.floor, marker),
-        parts: otherParts(drawn, r.breaker),
-        markers: spots(drawn),
-      });
+  const devices = data.devices.map((d) => {
+    const drawn = markers.filter(({ floor, m }) => floor === d.floor && m.device === d.id);
+    const feed = deviceFeed(data, d.floor, {
+      breaker: d.breaker,
+      suspected_breaker: d.suspected_breaker,
+      feed_unverified: d.breaker != null && !isConfirmed(d.status),
     });
-
-  // Loads that only their switch box mentions, because nobody has found their breaker yet.
-  data.switch_box_groups.forEach((box, i) =>
-    box.functions.forEach((f, slot) => {
-      const drawn = markers.filter(
-        ({ floor, m }) => floor === box.floor && m.kind !== "switch" && m.box === i && m.slot === slot,
-      );
-      if (f.breaker != null || f.load_breaker != null || /unused/i.test(f.control || "")) return;
-      if (drawn.some(({ m }) => m.load)) return;
-      devices.push(
-        item({
-          kind: "device",
-          title: f.description,
-          floor: box.floor,
-          room: box.location,
-          place: `${box.location} · ${box.floor}`,
-          text: [box.floor, ...drawn.map(({ m }) => m.label)].join(" "),
-          feed: deviceFeed(data, box.floor, { breaker: null }),
-          parts: otherParts(drawn, null),
-          markers: spots(drawn),
-        }),
-      );
-    }),
-  );
-
-  // Plan markers that neither room_index nor a switch box covers, one item per label.
-  const loose = new Map();
-  for (const entry of markers) {
-    const { floor, m } = entry;
-    if (m.box != null || m.load || m.inset) continue;
-    const key = floor + "/" + m.label;
-    loose.set(key, [...(loose.get(key) || []), entry]);
-  }
-  for (const group of loose.values()) {
-    const { floor, m } = group[0];
-    devices.push(
-      item({
-        kind: "device",
-        title: m.label,
-        floor,
-        place: floor,
-        text: `${floor} ${m.kind === "plug" ? "outlet plug" : m.kind}`,
-        feed: deviceFeed(data, floor, m),
-        markers: spots(group),
-      }),
-    );
-  }
+    return item({
+      kind: "device",
+      title: d.label,
+      floor: d.floor,
+      room: d.room,
+      place: `${d.room} · ${d.floor}`,
+      text: [d.room, d.floor, d.type, d.type === "plug" ? "outlet" : ""]
+        .concat(
+          d.also_called ?? [],
+          drawn.map(({ m }) => m.label),
+        )
+        .join(" "),
+      status: d.status,
+      feed,
+      parts: otherParts(drawn, d.breaker),
+      markers: spots(drawn),
+    });
+  });
 
   const boxes = data.switch_box_groups.map((box, i) => {
     const drawn = markers.filter(({ floor, m }) => floor === box.floor && m.kind === "switch" && m.box === i);
@@ -334,16 +278,14 @@ export function buildIndex(data) {
 
   const circuits = data.circuits.map((c) => {
     const main = String(c.positions[0]);
-    const tested = data.room_index.some((r) => breakerNumbers(r.breaker).includes(main));
-    const drawn = markers.some(({ m }) => m.label_only && breakerNumbers(m.breaker).includes(main));
+    const tested = data.devices.some((d) => breakerNumbers(d.breaker).includes(main));
     return item({
       kind: "circuit",
       title: c.label,
       place: "Circuit on the main panel",
-      numberOnly: drawn || isConfirmed(c.status), // that device is found by itself
+      numberOnly: isConfirmed(c.status), // that device is found by itself
       tested,
-      // Notes that rule something out would match exactly what isn't on the circuit.
-      note: c.notes && !/\b(no|not|withdrawn)\b/i.test(c.notes) ? c.notes : "",
+      note: c.warning ?? "",
       feed: { ...deviceFeed(data, "", { breaker: main }), labelOnly: !c.status },
       markers: [],
     });

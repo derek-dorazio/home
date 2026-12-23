@@ -28,7 +28,7 @@ Type a device, a room or a breaker number in the search at the top: "fridge", "f
 
 ## Source and limitations
 
-The page is rendered from `data/panel-data.json` and `data/floorplans.json`; edit those to change it. `data/panel-data-v13.json` is the baseline backup. Historical exports remain unchanged. First-floor room relationships are reviewed, but dimensions are conceptual. Second floor reviewed. Positions are approximate. Basement v21 layout incorporated. Outlets may represent a group. Dotted rings mark approximate placements. Pool house orientation and branch circuits remain tentative. Some markers represent grouped loads rather than a known individual fixture count. Unknown circuits are shown as `?`.
+The page is rendered from `data/panel-data.json` and `data/floorplans.json`; edit those to change it. Each fact is written once there; `CLAUDE.md` says where. Historical exports remain unchanged. First-floor room relationships are reviewed, but dimensions are conceptual. Second floor reviewed. Positions are approximate. Basement v21 layout incorporated. Outlets may represent a group. Dotted rings mark approximate placements. Pool house orientation and branch circuits remain tentative. Some markers represent grouped loads rather than a known individual fixture count. Unknown circuits are shown as `?`.
 
 Run `python3 tools/check.py` before committing. It checks JSON validity, photo paths, IDs, breaker and switch box references, and JavaScript syntax.
 

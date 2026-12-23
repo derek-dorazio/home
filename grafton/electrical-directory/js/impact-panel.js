@@ -123,7 +123,7 @@ export function renderImpactPanel(data, selected, panel, control) {
     panel.remove();
     return;
   }
-  const { circuits, floors, labelOnly, suspected, partlyLive } = affectedBy(data, selected);
+  const { circuits, floors, suspected, partlyLive } = affectedBy(data, selected);
   const several = selected.length > 1;
   const these = several ? "these circuits" : "this circuit";
   const tags = (breakers) =>
@@ -139,8 +139,9 @@ export function renderImpactPanel(data, selected, panel, control) {
     ),
     ...circuits.map(circuitSummary),
     ...partlyLiveWarnings(partlyLive),
-    selected.includes("16") &&
-      h("p", null, "Indirect impact: home networking and connected devices may lose connectivity."),
+    ...circuits.flatMap((c) =>
+      c.warning ? [h("p", { class: "warn" }, `⚠ #${c.positions[0]}: ${c.warning}`)] : [],
+    ),
     selected.includes("36") && h("p", null, "Pool feeder: everything on the pool subpanel is affected."),
     floors.length
       ? h(
@@ -149,17 +150,10 @@ export function renderImpactPanel(data, selected, panel, control) {
           floors.map((f) => floorSection(f, tags)),
         )
       : h("p", null, "No tested loads are mapped yet. Go by the panel label and test before relying on it."),
-    labelOnly.length > 0 &&
-      untestedSection(
-        "Label only, not tested",
-        `On the floor plan because of the panel label. Not confirmed to be on ${these}.`,
-        labelOnly,
-        tags,
-      ),
     suspected.length > 0 &&
       untestedSection(
         "Suspected, not tested",
-        `Marked on the floor plan as suspected. Not confirmed to be on ${these}.`,
+        `Recorded as suspected. Not confirmed to be on ${these}.`,
         suspected,
         tags,
       ),

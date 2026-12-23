@@ -1,0 +1,118 @@
+// Works out everything that follows from the data files, so that each fact is written down once. The files say which
+// breaker a device is on and which devices a switch controls; the rest of the page also needs it the other way round.
+// No DOM access.
+import { breakerNumbers } from "./dom.js";
+import { isConfirmed } from "./impact-data.js";
+
+const numeric = (values) => [...new Set(values)].sort((a, b) => a - b);
+const CONFIRMED = "Confirmed";
+
+/** Pico remotes and companion switches come after the switch or dimmer that does the work. */
+const rank = ({ control = "" }) => (/pico/i.test(control) ? 2 : /companion/i.test(control) ? 1 : 0);
+
+/** "Bedroom fan light" and "Bedroom fan motor" as "Bedroom fan light and motor". */
+function bothNames(a, b) {
+  const [first, second] = [a.split(" "), b.split(" ")];
+  const differ = second.findIndex((word, i) => word !== first[i]);
+  return `${a} and ${second.slice(differ).join(" ")}`;
+}
+
+function circuitStatus(circuit, devices, pool) {
+  if (circuit.positions[0] === pool.feeder[0]) return "Feeder confirmed; branch assignments incomplete";
+  const on = devices.filter((d) => circuit.positions.includes(d.breaker));
+  if (on.some((d) => d.status === CONFIRMED)) return "Tested loads; other loads possible";
+  return on[0]?.status ?? null;
+}
+
+/**
+ * The data with these fields added:
+ *   devices[]:           `status` "Unknown" without a breaker, `switches` [{ box, slot }], main one first
+ *   switch box functions: `description`, `breaker` (what the devices it controls are on), or `load_breaker` instead
+ *                        when the switch's own feed is unverified, `control` always filled in
+ *   circuits[]:          `status`, `display_groups` { switch, plug, appliance } with the names of its loads, and
+ *                        `load_controls` { name: { boxes } }, main one first
+ *   highlight_groups[]:  { name, members: [{ box, slot }] } for the switches of each switched device
+ *   markers[]:           `label`, `breaker`, `box`; for a load also `slot`, `group` and what its device says about the
+ *                        breaker; for a switch box `count`
+ */
+export function buildModel(
+  { devices: rawDevices, switch_box_groups: rawBoxes, circuits: rawCircuits, ...rest },
+  plans,
+) {
+  const pool = rest.pool_subpanel;
+  const byId = new Map(rawDevices.map((d) => [d.id, { status: "Unknown", ...d, switches: [] }]));
+  const devices = [...byId.values()];
+
+  const boxes = rawBoxes.map((box) => ({
+    ...box,
+    functions: box.functions.map((f, slot) => {
+      const loads = f.controls.map((id) => byId.get(id));
+      for (const d of loads) d.switches.push({ box: box.id, slot });
+      const breaker = numeric(loads.flatMap((d) => breakerNumbers(d.breaker))).join(" + ") || null;
+      const control = f.control || "Wired switch (type not verified)";
+      const doubt =
+        { type: " (not confirmed)", load: " · what it controls is not confirmed" }[f.unconfirmed] ?? "";
+      return {
+        ...f,
+        description: f.unused ?? loads.map((d) => d.label).join(" + "),
+        control: (f.unused && !f.control ? "Unused" : control) + doubt,
+        breaker: f.feed_unverified ? null : breaker,
+        ...(f.feed_unverified && { load_breaker: breaker }),
+      };
+    }),
+  }));
+  const at = ({ box, slot }) => boxes[box].functions[slot];
+  for (const d of devices) d.switches.sort((a, b) => rank(at(a)) - rank(at(b)) || a.box - b.box);
+
+  const groups = devices
+    .filter((d) => d.switches.length)
+    .map((d) => ({ device: d.id, name: d.label, members: d.switches }));
+
+  const circuits = rawCircuits.map((c) => {
+    const on = devices.filter((d) => c.positions.includes(d.breaker));
+    // Those not confirmed on the circuit are only in the breaker impact panel, which says so.
+    const names = (type) => on.filter((d) => d.type === type && isConfirmed(d.status)).map((d) => d.label);
+    return {
+      ...c,
+      status: circuitStatus(c, devices, pool),
+      display_groups: { switch: names("switch"), plug: names("plug"), appliance: names("appliance") },
+      load_controls: Object.fromEntries(
+        on
+          .filter((d) => d.switches.length)
+          .map((d) => [d.label, { boxes: [...new Set(d.switches.map((s) => s.box))] }]),
+      ),
+    };
+  });
+
+  const switchMarker = (m) => {
+    const { location, functions } = boxes[m.box];
+    const breaker = numeric(functions.flatMap((f) => breakerNumbers(f.breaker))).join(" ") || null;
+    return { label: location, ...m, breaker, count: functions.length };
+  };
+  const loadMarker = (m, floor) => {
+    const d = byId.get(m.device);
+    // The switch to show with it: one on this floor if there is one
+    const main = d.switches.find((s) => boxes[s.box].floor === floor) ?? d.switches[0];
+    return {
+      label: d.label,
+      ...m,
+      ...main,
+      breaker: d.breaker,
+      suspected_breaker: d.suspected_breaker,
+      feed_unverified: d.breaker != null && !isConfirmed(d.status),
+      ...(main && { group: groups.findIndex((g) => g.device === d.id) }),
+    };
+  };
+  const floorplans = Object.fromEntries(
+    Object.entries(plans).map(([floor, plan]) => {
+      const markers = plan.markers.map((m) => (m.kind === "switch" ? switchMarker(m) : loadMarker(m, floor)));
+      const find = (id) => markers.find((o) => o.id === id);
+      for (const m of markers) {
+        if (m.paired) m.label = bothNames(m.label, find(m.paired).label);
+        if (m.inset) m.label = `Enlarged · ${find(m.original).label}`;
+      }
+      return [floor, { ...plan, markers }];
+    }),
+  );
+  return { ...rest, devices, circuits, switch_box_groups: boxes, highlight_groups: groups, floorplans };
+}

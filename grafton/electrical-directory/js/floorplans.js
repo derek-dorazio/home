@@ -55,6 +55,7 @@ export function initFloorPlans(data, index) {
   });
   const byKeyboard = (e) => e.detail === 0 && e.isTrusted;
   const num = (m) => breakerNumbers(m.breaker);
+  const suspicion = (m) => (m.suspected_breaker ? `, #${m.suspected_breaker} suspected` : "");
   function ids(m, f = floor) {
     return [...new Set(parts(m, f).flatMap(singleIds))];
   }
@@ -63,10 +64,8 @@ export function initFloorPlans(data, index) {
   }
   function singleIds(m) {
     if (m.group != null) return [String(m.group)];
-    if (m.box == null) return [];
-    return groups.flatMap((g, i) =>
-      g.members.some((v) => v.box === m.box && (m.kind === "switch" || v.slot === m.slot)) ? [String(i)] : [],
-    );
+    if (m.kind !== "switch") return [];
+    return groups.flatMap((g, i) => (g.members.some((v) => v.box === m.box) ? [String(i)] : []));
   }
   function state() {
     document.querySelectorAll("#floor-plans [data-marker]").forEach((e) => {
@@ -170,7 +169,10 @@ export function initFloorPlans(data, index) {
       back.onclick = (e) => showRoom(room, null, byKeyboard(e));
       panel.append(back);
     }
-    panel.append(deviceBreakers(data, f, parts(m, f)), el("p", "On the plan: " + m.status));
+    panel.append(
+      deviceBreakers(data, f, parts(m, f)),
+      el("p", m.status || "Position on the plan is approximate."),
+    );
     for (const part of parts(m, f)) {
       const m = part;
       if (m.box != null) {
@@ -187,7 +189,8 @@ export function initFloorPlans(data, index) {
           if (photos) panel.append(photos.cloneNode(true));
           else panel.append(el("p", "No photos yet"));
           if (b.wiring_pdf_pages) panel.append(wiringPages(b.wiring_pdf_pages));
-          if (b.notes) panel.append(el("p", b.notes));
+          if (b.where) panel.append(el("p", b.where));
+          if (b.warning) panel.append(h("p", { class: "warn" }, "⚠ ", b.warning));
         }
       }
     }
@@ -221,7 +224,7 @@ export function initFloorPlans(data, index) {
         };
         nav.append(b);
       };
-      const matches = plans[f].markers.filter((v) => !v.combinedWith && !v.unplaced && v.id !== m.id);
+      const matches = plans[f].markers.filter((v) => !v.combinedWith && v.id !== m.id);
       for (const v of matches) {
         if (v.original === m.id || m.original === v.id)
           jump(v.inset ? "Show counter detail" : "Show on floor", v);
@@ -251,24 +254,15 @@ export function initFloorPlans(data, index) {
     );
     detail.openedBy(opener, moveFocus);
   }
-  /**
-   * What a room lists: the devices and switch boxes recorded for it, then devices without a recorded room whose
-   * drawing is in its area. Those appear in one room only: where most of their markers are.
-   */
+  /** What a room lists: the devices and switch boxes recorded for it. */
   function roomItems(room) {
-    const here = [...index.devices, ...index.boxes].filter((x) => x.floor === floor);
-    const listed = here.filter((x) => room.names.includes(x.kind === "box" ? x.title : x.room));
-    const areaOf = (x) => {
-      const names = x.markers.map((id) => areaAt(plans[floor].markers.find((m) => m.id === id))?.name);
-      const count = (name) => names.filter((n) => n === name).length;
-      return names.sort((a, b) => count(b) - count(a))[0];
-    };
-    const drawn = here.filter((x) => x.kind === "device" && !x.room && areaOf(x) === room.name);
-    return { listed, drawn };
+    return [...index.devices, ...index.boxes].filter(
+      (x) => x.floor === floor && room.names.includes(x.kind === "box" ? x.title : x.room),
+    );
   }
   /** List a room's devices in the detail panel. A room is { name, names, areas }; see roomsOn. */
   function showRoom(room, opener, moveFocus) {
-    const { listed, drawn } = roomItems(room);
+    const listed = roomItems(room);
     const list = (title, items) =>
       items.length > 0 && [
         h("h3", null, title),
@@ -285,7 +279,7 @@ export function initFloorPlans(data, index) {
     detail.show({
       heading: room.name,
       linkText: "Back to " + room.name,
-      summary: `${listed.length + drawn.length} devices and switch boxes`,
+      summary: `${listed.length} devices and switch boxes`,
       content: h(
         "div",
         { class: "plan-detail" },
@@ -298,11 +292,10 @@ export function initFloorPlans(data, index) {
             "Switch boxes",
             listed.filter((x) => x.kind === "box"),
           ),
-          list("Also drawn here on the plan (positions approximate)", drawn),
         ]
           .filter(Boolean)
           .flat(),
-        !listed.length && !drawn.length && h("p", null, "Nothing is recorded for this room yet."),
+        !listed.length && h("p", null, "Nothing is recorded for this room yet."),
         h("p", { class: "device-verify" }, "A device that isn't listed may not be mapped yet."),
       ),
     });
@@ -655,7 +648,7 @@ export function initFloorPlans(data, index) {
     map.append(base, devices, labels);
     const icons = [];
     for (let m of p.markers) {
-      if (m.combinedWith || m.unplaced) continue;
+      if (m.combinedWith) continue;
       let g = svg("g", {
         transform: `translate(${m.x} ${m.y})`,
         class:
@@ -667,11 +660,14 @@ export function initFloorPlans(data, index) {
           (num(m).length ? "" : " unknown"),
         tabindex: 0,
         role: "button",
-        "aria-label": m.label + ", " + (num(m).length ? "breaker " + num(m).join(", ") : "unknown breaker"),
+        "aria-label":
+          m.label +
+          ", " +
+          (num(m).length ? "breaker " + num(m).join(", ") : "unknown breaker" + suspicion(m)),
         "data-marker": m.id,
       });
       let t = svg("title");
-      t.textContent = m.label + " — " + (num(m).length ? "#" + num(m).join("/#") : "?");
+      t.textContent = m.label + " — " + (num(m).length ? "#" + num(m).join("/#") : "?" + suspicion(m));
       g.append(
         t,
         svg("circle", {
@@ -744,7 +740,7 @@ export function initFloorPlans(data, index) {
     q("plan-switch-buttons").replaceChildren();
     q("plan-device-list").replaceChildren();
     for (let m of p.markers) {
-      if (m.combinedWith || m.unplaced) continue;
+      if (m.combinedWith) continue;
       if (m.kind === "switch") {
         let b = el("button", (m.short ? m.short + " · " : "") + m.label);
         b.dataset.marker = m.id;
@@ -754,7 +750,10 @@ export function initFloorPlans(data, index) {
       let row = el("div");
       row.className = "plan-list-row";
       row.dataset.marker = m.id;
-      row.append(el("span", m.label), el("span", num(m).length ? "#" + num(m).join("/#") : "?"));
+      row.append(
+        el("span", m.label),
+        el("span", num(m).length ? "#" + num(m).join("/#") : "?" + suspicion(m)),
+      );
       let b = el("button", "Locate");
       b.onclick = (e) => {
         select(m, b, byKeyboard(e));

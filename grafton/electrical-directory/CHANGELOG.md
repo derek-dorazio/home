@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- The data was restructured so that each fact is written once: a device names its breaker, a switch names the devices it controls, and the page works out the rest (`js/model.js`). `check.py` rejects repeated facts and open questions. No breaker assignment changed (#62).
+- Devices have one name everywhere, on the circuit cards, switch boxes, floor plans and search. Loads with their own switch are listed separately, such as the family room fan's light and motor or the parts of the basement bathroom (#62).
+- Free-text notes are gone. Switch boxes keep their location, and safety warnings are shown as warnings: #16 cuts the Internet, the #1 label also names the smoke detectors, and the front door's left switch is a dimmer on an outlet (#62).
+- Switches say "Left", "Middle" and "Right" instead of "1 · LTR". The Jacuzzi suspected on #18 is listed as suspected (#62).
 - Circuit cards list each switch box once, with the lights it controls under it as plain text. A light with switches in several places is under its main one and links to the others. The repeated "Controls" line and the notes are gone, a badge says how sure the list is, and the plan buttons read "See on second floor plan", now also for the first floor (#66).
 - The sections below the circuit details are gone: control relationships, multi-location controls, kitchen wiring reference, replacement tracker, outstanding investigations and house layout notes. They repeated the switch cards and floor plans, or held open questions, which now live in GitHub issues. The short PDF lists devices as "Breaker not known" instead of "Still to verify" (#59).
 - Switch details from the owner: garage entry, pantry junction and master hallway orders are confirmed (the master hallway box is walk-in closet left, hallway right); the front door exterior lights and left outlet are on Lutron Diva smart dimmers; the slider box has a single-pole deck light switch, a Lutron companion and a manual three-way for the camera; the family room main box switch types are from memory (#59).
