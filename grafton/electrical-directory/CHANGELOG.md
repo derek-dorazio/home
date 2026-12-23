@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Breaker #4 is confirmed by the owner's test: all wall outlets, the ceiling light and the closet light in both Madison's and Hailey's bedrooms (#12).
+- Added the new outlet on the upstairs landing, left of Madison's door, confirmed on #4. It powers the Christmas lights on the railings.
 - The data was restructured so that each fact is written once: a device names its breaker, a switch names the devices it controls, and the page works out the rest (`js/model.js`). `check.py` rejects repeated facts and open questions. No breaker assignment changed (#62).
 - Devices have one name everywhere, on the circuit cards, switch boxes, floor plans and search. Loads with their own switch are listed separately, such as the family room fan's light and motor or the parts of the basement bathroom (#62).
 - Free-text notes are gone. Switch boxes keep their location, and safety warnings are shown as warnings: #16 cuts the Internet, the #1 label also names the smoke detectors, and the front door's left switch is a dimmer on an outlet (#62).

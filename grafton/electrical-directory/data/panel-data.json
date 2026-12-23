@@ -1445,6 +1445,18 @@
       "status": "Confirmed"
     },
     {
+      "id": "upstairs-landing-outlet-by-madison-door",
+      "floor": "Second floor",
+      "room": "Open foyer / stairs / landing",
+      "type": "plug",
+      "label": "Upstairs landing outlet left of Madison's door",
+      "breaker": 4,
+      "status": "Confirmed",
+      "also_called": [
+        "Christmas lights outlet for the stair railings"
+      ]
+    },
+    {
       "id": "rear-garage-outlet-behind-laundry-counter",
       "floor": "First floor",
       "room": "Garage",

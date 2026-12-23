@@ -1403,6 +1403,13 @@
         "x": 329,
         "y": 284,
         "compact": true
+      },
+      {
+        "id": "second-floor-68",
+        "kind": "plug",
+        "device": "upstairs-landing-outlet-by-madison-door",
+        "x": 212,
+        "y": 377
       }
     ],
     "note": "Reviewed layout · Outlet symbols indicate wall coverage where counts are unknown. Select a fixture for its switches. Fan motors and lights have separate controls.",
