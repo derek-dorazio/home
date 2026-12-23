@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Search: says clearly when it looked for a similar word instead, and no longer swaps doubtful ones ("intercom"). "branch 6", "p.6", "sub panel 6" and "P06" find the pool branch, #36 lists the feeder first, and "livingroom" works (#46).
 - Page order: search, panel, floor plans with rooms, switch boxes, circuit details, then supporting sections that stay collapsed until you open them or follow a link into them. The reminder to verify absence of voltage is directly under the search (#11).
 - Click a room on the floor plan, or its name below, to list its devices and breakers. This replaces the room directory dropdowns (#11).
 - Marker labels, moving, export and import are behind "Edit plan". Filters show on and off by more than colour (#11).
