@@ -8,22 +8,9 @@ import { initLinkedControls } from "./linked-controls.js";
 import { renderPanel, renderPoolSubpanel } from "./panel.js";
 import { initPhotoViewer } from "./photo-viewer.js";
 import { renderReference } from "./reference.js";
+import { initSearch } from "./search.js";
 import { initSidePanels } from "./side-panels.js";
 import { renderSwitchBoxes } from "./switch-boxes.js";
-
-function initSearch() {
-  q("card-search").oninput = (e) => {
-    const term = e.target.value.toLowerCase();
-    document
-      .querySelectorAll("article")
-      .forEach((a) => (a.hidden = !a.textContent.toLowerCase().includes(term)));
-  };
-  // Following a link to a card that the search has hidden shows it again.
-  document.addEventListener("click", (e) => {
-    const target = q(e.target.closest('a[href^="#"]')?.hash.slice(1));
-    if (target?.hidden) target.hidden = false;
-  });
-}
 
 async function start() {
   const data = await loadData();
@@ -36,7 +23,6 @@ async function start() {
   renderSwitchBoxes(data);
   renderReference(data);
 
-  initSearch();
   initLinkedControls(data); // before the side panels, so it gets the Escape key first
   initSidePanels();
   const refreshImpact = initBreakerImpact(data);
@@ -45,7 +31,8 @@ async function start() {
   initTracker(data);
   q("load-status").hidden = true; // before the floor plans, which may scroll into view
   initPhotoViewer();
-  initFloorPlans(data);
+  const openOnPlan = initFloorPlans(data);
+  initSearch(data, openOnPlan); // after the side panels, which get the Escape key first
 
   // The browser looked for the #target before it was rendered, so navigate to it again.
   if (location.hash && q(location.hash.slice(1))) location.replace(location.hash);

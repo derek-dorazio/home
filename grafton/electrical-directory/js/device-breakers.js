@@ -19,11 +19,28 @@ function circuitRow(c, { amps, note }) {
   );
 }
 
+/**
+ * The breaker in a few words, for the details and the search: { heading, level }, where level is "" for a mapped
+ * breaker, "tentative" for one known only from the panel label, or "unknown". `amps` adds every rating.
+ */
+export function feedHeading(data, feed, { amps } = {}) {
+  const mapped = feed.breakers.map((n) => circuitFor(data, n));
+  const rated = (c) => `${numbers(c)} · ${ampsText(c)}`;
+  if (feed.labelOnly)
+    return { level: "tentative", heading: `Panel label says ${mapped.map(rated).join(", ")}` };
+  if (mapped.length === 1) return { level: "", heading: `Breaker ${rated(mapped[0])}` };
+  if (mapped.length)
+    return {
+      level: "",
+      heading: `Breakers ${mapped.map((c) => numbers(c) + (amps ? ` (${ampsText(c)})` : "")).join(" + ")}`,
+    };
+  return { level: "unknown", heading: "Breaker unknown" };
+}
+
 function feedBlock(data, feed, part) {
   const circuits = (list) => list.map((n) => circuitFor(data, n));
   const mapped = circuits(feed.breakers);
-  let heading;
-  let level = "";
+  const { heading, level } = feedHeading(data, feed);
   let notes = [];
   let rows = mapped.map((c, i) =>
     circuitRow(c, {
@@ -34,17 +51,10 @@ function feedBlock(data, feed, part) {
     }),
   );
   if (feed.labelOnly) {
-    level = "tentative";
-    heading = `Panel label says ${mapped.map((c) => `${numbers(c)} · ${ampsText(c)}`).join(", ")}`;
     notes = ["Not confirmed to be on this breaker."];
-  } else if (mapped.length === 1) {
-    heading = `Breaker ${numbers(mapped[0])} · ${ampsText(mapped[0])}`;
-  } else if (mapped.length) {
-    heading = `Breakers ${mapped.map(numbers).join(" + ")}`;
+  } else if (mapped.length > 1) {
     notes = ["More than one breaker: turning off only one can leave part of this live."];
-  } else {
-    level = "unknown";
-    heading = "Breaker unknown";
+  } else if (!mapped.length) {
     if (feed.loadBreakers.length) {
       notes = ["This switch's own feed is unverified. The load it controls is on the circuit below."];
       rows = circuits(feed.loadBreakers).map((c) => circuitRow(c, { amps: true }));

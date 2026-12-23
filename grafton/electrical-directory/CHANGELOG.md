@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Search at the top of the page: type a device, room or breaker number to get its breaker, rating and how sure that is, then open it on the floor plan. It replaces the "Search circuit details" box, which only hid cards (#2).
 - Photo dialog: previous/next buttons, arrow keys and swiping page through one switch box's photos, with "n of m" (#7).
 - Five first-floor switch boxes link to their pages in `Wiring Photos.pdf` from the details panel (#8).
 - Selecting a device on the floor plan opens its details in a side panel (a bottom sheet on phones) instead of below the plan. It shares its place with the breaker impact panel: the one opened last is on top, with a button back to the other (#5).

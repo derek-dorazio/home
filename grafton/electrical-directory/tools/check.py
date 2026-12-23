@@ -145,8 +145,15 @@ for floor, f in floorplans.items():
                 fail(f"{where}: suspected_breaker {suspected} isn't the main position of a circuit")
             if m.get("breaker") is not None or m.get("label_only"):
                 fail(f"{where}: suspected_breaker is only for markers whose breaker is unknown (null)")
-        if "load" in m and (not mapped or m.get("box") is not None or m.get("label_only")):
-            fail(f"{where}: load is only for markers with a breaker, no switch box and no label_only")
+        # The search opens a room_index entry on the plan through the markers that name it
+        if "load" in m:
+            named = [r for r in panel["room_index"] if r["floor"] == floor and r["label"] == m["load"]]
+            if len(named) != 1 or "same_as" in named[0] or numbers(named[0]["breaker"]) != mapped:
+                fail(f"{where}: load {m['load']!r} must be one room_index entry on this floor with the same breaker")
+            elif named[0]["type"] not in LOAD_TYPES.get(m["kind"], {"switch", "plug"}):
+                fail(f"{where}: load {m['load']!r} is a {named[0]['type']}, which doesn't fit a {m['kind']} marker")
+            if m["kind"] == "switch" or m.get("label_only") or suspected is not None:
+                fail(f"{where}: load is only for loads, and not with label_only or suspected_breaker")
         if m.get("label_only"):
             if not mapped or m.get("box") is not None:
                 fail(f"{where}: label_only needs a breaker and no switch box")
@@ -172,6 +179,13 @@ for floor, f in floorplans.items():
             advice = f"load {m.get('load')!r} must be a room_index entry of a matching type on this floor and breaker"
         for n in sorted(mapped - covered):
             fail(f"{where}: #{n} impact panel doesn't list it; {advice}, or set label_only if it's untested")
+
+# Two names for one load: the search lists it once, under the entry that same_as names
+for r in panel["room_index"]:
+    if "same_as" in r and not any(o["label"] == r["same_as"] and "same_as" not in o and
+                                  all(o[k] == r[k] for k in ("floor", "room", "type", "breaker"))
+                                  for o in panel["room_index"]):
+        fail(f"room_index '{r['label']}': same_as {r['same_as']!r} isn't an entry in the same room and on the same breaker")
 
 # A switch box card opens the details of its plan marker, so every box needs one on its own floor
 for i, b in enumerate(boxes):

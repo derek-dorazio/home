@@ -7,6 +7,10 @@ Which plugs, switches, lights and appliances are on each breaker, and which brea
 - There is no offline copy. Breaker #16 powers the home network, so use another internet connection when it is off.
 - Planned work: GitHub issues labelled `electrical-directory`. Developer notes: `CLAUDE.md`.
 
+## Finding a breaker
+
+Type a device, a room or a breaker number in the search at the top: "fridge", "foyer light", "#14". Each result shows the breaker, its rating and how sure that is. Select a result to open it on the floor plan, or "Show everything on #N" to see what else that breaker feeds. Use the arrow keys and Enter to move through the results.
+
 ## Using the floor plans
 
 - Select First floor, Second floor, Basement or Pool house.

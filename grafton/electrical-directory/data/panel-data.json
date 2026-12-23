@@ -4441,6 +4441,7 @@
       "room": "Kitchen",
       "type": "switch",
       "label": "Main recessed (3)",
+      "same_as": "Main kitchen recessed lights including two by refrigerator",
       "breaker": 12,
       "status": "Confirmed"
     },
@@ -4449,6 +4450,7 @@
       "room": "Kitchen",
       "type": "switch",
       "label": "Refrigerator recessed (2)",
+      "same_as": "Main kitchen recessed lights including two by refrigerator",
       "breaker": 12,
       "status": "Confirmed"
     },
@@ -4457,6 +4459,7 @@
       "room": "Kitchen",
       "type": "switch",
       "label": "Island recessed (2)",
+      "same_as": "Kitchen island recessed lights",
       "breaker": 13,
       "status": "Confirmed"
     },
@@ -4465,6 +4468,7 @@
       "room": "Kitchen",
       "type": "switch",
       "label": "Sink recessed (2)",
+      "same_as": "Recessed lights over sink",
       "breaker": 12,
       "status": "Confirmed"
     },
@@ -4473,6 +4477,7 @@
       "room": "Back hallway",
       "type": "switch",
       "label": "Back Hall (2) and Pantry Hall (1) ceiling fixtures",
+      "same_as": "Back hallway lights",
       "breaker": 13,
       "status": "Confirmed"
     },

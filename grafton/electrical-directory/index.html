@@ -6,6 +6,7 @@
     <title>Grafton Electrical Directory</title>
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/search.css" />
     <link rel="stylesheet" href="css/cards.css" />
     <link rel="stylesheet" href="css/highlights.css" />
     <link rel="stylesheet" href="css/side-panels.css" />
@@ -24,6 +25,20 @@
       <code>python3 -m http.server</code>
       instead of opening the file directly.
     </p>
+    <search id="search">
+      <label for="search-input">Which breaker is it on?</label>
+      <input
+        aria-describedby="search-status"
+        autocomplete="off"
+        enterkeyhint="search"
+        id="search-input"
+        placeholder="Device, room or breaker number"
+        spellcheck="false"
+        type="search"
+      />
+      <p id="search-status" role="status"></p>
+      <div hidden="" id="search-results"></div>
+    </search>
     <div class="v12nav" id="v12nav">
       <a href="#floor-plans">Floor plans</a>
       ·
@@ -117,7 +132,6 @@
     <div aria-live="polite" hidden="" id="linked-controls"></div>
     <p>Verify absence of voltage on every conductor before work. Ratings and positions preliminary.</p>
     <button onclick="print()">Print / Save PDF</button>
-    <input id="card-search" placeholder="Search circuit details" />
     <h2>Panel</h2>
     <div class="legend">
       <span style="border-color: #64748b">Mixed use</span>
