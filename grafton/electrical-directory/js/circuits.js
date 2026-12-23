@@ -25,12 +25,11 @@ function load(circuit, name, boxes) {
         },
         name,
       ),
-      control.boxes.length > 1 &&
-        h(
-          "div",
-          { class: "loadlocations" },
-          control.boxes.map((i) => link(boxes[i].location, "gang" + i)),
-        ),
+      h(
+        "div",
+        { class: "loadlocations" },
+        control.boxes.map((i) => link(boxes[i].location, "gang" + i)),
+      ),
     );
   }
   return h("div", { class: "load", "data-impact": circuit.positions[0] }, icon("bolt", "bolt"), body);

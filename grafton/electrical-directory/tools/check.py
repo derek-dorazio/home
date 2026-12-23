@@ -58,7 +58,11 @@ for r in panel["control_relationships"]:
     check_breaker(r.get("breaker"), f"control_relationships '{r['load']}'")
 for b in boxes:
     for f in b["functions"]:
-        check_breaker(f.get("breaker"), f"{b['location']} / {f['description']}")
+        where = f"{b['location']} / {f['description']}"
+        check_breaker(f.get("breaker"), where)
+        check_breaker(f.get("load_breaker"), f"{where} load_breaker")
+        if f.get("breaker") is not None and f.get("load_breaker") is not None:
+            fail(f"{where}: load_breaker is only for functions whose own breaker is unverified (null)")
 
 # Links from circuits to switch boxes and highlight groups
 def check_index(i, seq, where):

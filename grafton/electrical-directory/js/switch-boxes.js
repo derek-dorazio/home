@@ -8,6 +8,7 @@ const isWireless = (f) => /wireless|pico/i.test(f.control || "");
 function slot(box, f, boxId, slotId, groups) {
   const control = f.control || "Wired switch (type not verified)";
   const breakers = breakerNumbers(f.breaker);
+  const loadBreakers = breakerNumbers(f.load_breaker);
   const linked = groups.flatMap((g, i) =>
     g.members.some((m) => m.box === boxId && m.slot === slotId) ? [i] : [],
   );
@@ -19,7 +20,9 @@ function slot(box, f, boxId, slotId, groups) {
     {
       id: `control-${boxId}-${slotId}`,
       class: "slot" + (breakers.length ? "" : " unknown") + (isWireless(f) ? " wireless" : ""),
-      "data-impact": breakers.join(" "),
+      // An unverified feed still highlights with the load it controls, but as tentative (dashed).
+      "data-impact": (breakers.length ? breakers : loadBreakers).join(" "),
+      "data-tentative": !breakers.length && loadBreakers.length ? "true" : null,
       ...interactive,
     },
     deviceDrawing(control),
@@ -68,6 +71,7 @@ function card(box, id, groups) {
   // Picos control loads wirelessly, so they say nothing about which circuits are wired into the box.
   const wired = box.functions.filter((f) => !isWireless(f));
   const known = [...new Set(wired.flatMap((f) => breakerNumbers(f.breaker)))].sort((a, b) => a - b);
+  const loadOnly = [...new Set(box.functions.flatMap((f) => breakerNumbers(f.load_breaker)))];
   const anyUnknown = wired.some((f) => !breakerNumbers(f.breaker).length);
   return h(
     "article",
@@ -85,6 +89,17 @@ function card(box, id, groups) {
         : "Unknown",
     ),
     h("p", null, box.order_verified ? "Left-to-right confirmed" : "Order not fully verified"),
+    loadOnly.length > 0 &&
+      h(
+        "p",
+        null,
+        "Controls a load on ",
+        join(
+          loadOnly.map((n) => link("#" + n, "b" + n)),
+          ", ",
+        ),
+        " · switch feed unverified",
+      ),
     box.order_note?.trim() && h("p", null, box.order_note.trim()),
     h(
       "div",
