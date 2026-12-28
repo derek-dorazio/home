@@ -10,6 +10,7 @@ import { initPrint } from "./print.js";
 import { buildIndex } from "./search-index.js";
 import { initSearch } from "./search.js";
 import { initSidePanels } from "./side-panels.js";
+import { renderSmartHub } from "./smart-hub.js";
 import { renderSwitchBoxes } from "./switch-boxes.js";
 
 async function start() {
@@ -20,6 +21,7 @@ async function start() {
   renderCircuits(data);
   renderPoolSubpanel(data);
   renderSwitchBoxes(data);
+  renderSmartHub(data);
 
   initLinkedControls(data); // before the side panels, so it gets the Escape key first
   initSidePanels();

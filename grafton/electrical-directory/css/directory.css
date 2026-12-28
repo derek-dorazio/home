@@ -46,6 +46,39 @@ select {
   background: #235c90;
   outline: 3px solid #93c5fd;
 }
+#smart-hub-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+#smart-hub-card figure {
+  width: 180px;
+  margin: 0;
+}
+#smart-hub-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+}
+#smart-hub-card figure + div {
+  flex: 1 1 260px;
+}
+#smart-hub-card dl {
+  margin: 0;
+}
+#smart-hub-card dl div {
+  display: flex;
+  gap: 10px;
+  padding: 3px 0;
+}
+#smart-hub-card dt {
+  flex: 0 0 110px;
+  color: #536477;
+}
+#smart-hub-card dd {
+  margin: 0;
+}
 footer {
   margin-top: 36px;
   font-size: 13px;

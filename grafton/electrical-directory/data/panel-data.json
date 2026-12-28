@@ -1,6 +1,6 @@
 {
   "version": "14.3",
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "circuits": [
     {
       "positions": [
@@ -3161,6 +3161,19 @@
       ]
     }
   ],
+  "smart_hub": {
+    "name": "Lutron Caséta Wireless hub",
+    "model": "L-BDG2",
+    "serial": null,
+    "power": "5 V DC, 300 mA, through a USB cable",
+    "network": "Ethernet cable",
+    "fcc_id": "JPZ0104",
+    "support_url": "https://support.lutron.com/us/en/instructions/BDG",
+    "photo": {
+      "path": "assets/photos/lutron-hub/label.jpeg",
+      "label": "Label on the Lutron hub, with private codes covered"
+    }
+  },
   "pool_subpanel": {
     "feeder": [
       36,
