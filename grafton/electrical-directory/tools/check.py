@@ -45,7 +45,7 @@ def unique(values, where):
     for v in sorted({v for v in values if values.count(v) > 1}):
         fail(f"{where}: {v!r} appears more than once")
 
-fields(panel, "panel-data.json", ["version", "updated", "circuits", "devices", "switch_box_groups", "pool_subpanel"])
+fields(panel, "panel-data.json", ["version", "updated", "circuits", "devices", "switch_box_groups", "smart_hub", "pool_subpanel"])
 for c in circuits:
     fields(c, f"circuit #{c['positions'][0]}", ["positions", "amps", "label", "category"],
            ["amps_verified", "original_label", "breaker_type", "warning"])
@@ -144,6 +144,15 @@ for i, b in enumerate(boxes):
     pages = b.get("wiring_pdf_pages", [1])
     if not pages or not all(type(n) is int and 1 <= n <= pdf_pages for n in pages) or pages != sorted(set(pages)):
         fail(f"{where}: wiring_pdf_pages {pages} must be ascending page numbers from 1 to {pdf_pages}")
+
+# The smart switch hub. The site is public, so its pairing code (3-2-3 digits) must never be in the data.
+hub = panel["smart_hub"]
+fields(hub, "smart_hub", ["name", "model", "serial", "power", "network", "fcc_id", "support_url", "photo"])
+fields(hub["photo"], "smart_hub photo", ["path", "label"])
+if not (ROOT / hub["photo"]["path"]).exists():
+    fail(f"smart_hub: missing photo {hub['photo']['path']}")
+if re.search(r"\b\d{3}-\d{2}-\d{3}\b", json.dumps(panel)):
+    fail("panel-data.json: contains what looks like a HomeKit pairing code; the site is public")
 
 # Floor plan markers. A switch marker names its box and any other marker its device; both get their name from there.
 DRAWING = ["short", "rotate", "estimate", "pendant", "mini", "compact", "exhaust", "paired", "combinedWith", "related",
