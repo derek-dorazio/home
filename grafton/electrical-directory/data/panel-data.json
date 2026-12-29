@@ -2429,7 +2429,8 @@
           "controls": [
             "foyer-chandelier"
           ],
-          "control": "Three-way"
+          "control": "Three-way",
+          "unconfirmed": "type"
         },
         {
           "controls": [

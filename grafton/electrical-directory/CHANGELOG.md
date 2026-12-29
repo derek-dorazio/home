@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- The top of landing box has its left-to-right order confirmed by the owner: foyer chandelier (#14) on the left, landing sconces (#6) on the right. Both are three-way switches; the left one was listed as "Four-way system" (#60).
+- The top of landing box has its left-to-right order confirmed by the owner: foyer chandelier (#14) on the left, landing sconces (#6) on the right. The right one is a three-way. The left one shows as "Three-way (not confirmed)"; it was listed as "Four-way system" (#60).
 - The master suite entrance box has a wiring diagram of its new four-way switch (landing sconces, #6) and a photo of the wiring. Its left-to-right order is now confirmed: four-way for the sconces on the left, three-way for the master hallway lights on the right (#60).
 - New "Smart switch hub" section below the switch boxes: the Lutron Caséta hub's model, power, network connection and FCC ID, with a photo of its label. The pairing code, QR code and MAC address are covered in the photo, because the site is public. The serial number shows as "Not recorded".
 - Turning off #36/38 lists the pool house bar outlets, mini fridge and GFI switches again, as "P7 or P8, not confirmed" or "pool breaker unknown". In print they moved from the "Breaker not known" list to the #36/38 row. That list is empty now, so it is left out until something is unknown again, and the short version is back to 5 pages (#74).
