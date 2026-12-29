@@ -50,28 +50,30 @@ function slot(box, f, boxId, slotId, data) {
   );
 }
 
-function gallery(photos) {
-  if (!photos?.length) return null;
+function figure({ path, label }, loading = "lazy") {
+  return h(
+    "figure",
+    null,
+    h(
+      "a",
+      { class: "photo-open", "data-caption": label, href: path },
+      h("img", { alt: label, loading, src: path }),
+    ),
+    h("figcaption", null, label),
+  );
+}
+
+/** The photos and wiring diagram of a box. They share a gallery, so the photo dialog pages from one to the other. */
+function gallery({ photo_details: photos, wiring_diagram: diagram }) {
+  if (!photos?.length && !diagram) return null;
   return h(
     "div",
     { class: "photo-gallery" },
-    h("h4", null, "Installation photographs"),
-    h(
-      "div",
-      { class: "photo-grid" },
-      photos.map(({ path, label }) =>
-        h(
-          "figure",
-          null,
-          h(
-            "a",
-            { class: "photo-open", "data-caption": label, href: path },
-            h("img", { alt: label, loading: "lazy", src: path }),
-          ),
-          h("figcaption", null, label),
-        ),
-      ),
-    ),
+    diagram && [h("h4", null, "Wiring diagram"), h("div", { class: "wiring-diagram" }, figure(diagram, "eager"))],
+    photos?.length > 0 && [
+      h("h4", null, "Installation photographs"),
+      h("div", { class: "photo-grid" }, photos.map((photo) => figure(photo))),
+    ],
   );
 }
 
@@ -127,7 +129,7 @@ function card(box, id, data) {
     h("button", { class: "locate-box", "data-locate": id }, "Locate on floor plan"),
     (known.length > 1 || poolBreakers.length > 1 || unknown) &&
       h("p", { class: "warn" }, "Multiple or unidentified circuits: verify every conductor before work."),
-    gallery(box.photo_details),
+    gallery(box),
   );
 }
 
