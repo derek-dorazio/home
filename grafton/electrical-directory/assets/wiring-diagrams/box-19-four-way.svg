@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1330" viewBox="0 0 800 1330" font-family="-apple-system, 'Segoe UI', Arial, sans-serif" font-size="25" fill="#263445">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1366" viewBox="0 0 800 1366" font-family="-apple-system, 'Segoe UI', Arial, sans-serif" font-size="25" fill="#263445">
   <title>Wiring of the four-way switch at the master suite entrance</title>
   <desc>Back of the switch with the green screw at the top. Left, dark screws marked IN: pair A, red on top and white below, to one three-way switch. Right, gold screws marked OUT: pair B, red on top and white below, to the other three-way switch. Bare wire to the green screw. All four insulated wires are travelers.</desc>
-  <rect width="800" height="1330" fill="#fff"/>
+  <rect width="800" height="1366" fill="#fff"/>
 
   <text x="30" y="48" font-size="34" font-weight="700">Four-way switch wiring</text>
   <text x="30" y="84">Master suite entrance, left switch · sconces, #6</text>
@@ -49,10 +49,10 @@
     <text x="115" y="700">One 3-way</text><text x="685" y="700" font-size="23">Other 3-way</text><text x="400" y="700" fill="#fff">4-way</text>
     <text x="265" y="742">Pair A</text><text x="535" y="742">Pair B</text>
   </g>
-  <text x="30" y="784">The 3-ways are in the foyer and at the top of the landing.</text>
-  <text x="30" y="816">Power comes in at one and leaves for the sconces at the</text>
-  <text x="30" y="848">other. Which pair goes to which is not known, so neither</text>
-  <text x="30" y="880">pair is marked line or load. IN and OUT don't tell either.</text>
+  <text x="30" y="784">A 4-way works between two 3-ways, here the foyer and the</text>
+  <text x="30" y="816">top of the landing. Normally power enters at one and goes</text>
+  <text x="30" y="848">to the sconces from the other. Which pair goes to which is</text>
+  <text x="30" y="880">not known, so neither is marked line or load.</text>
 
   <!-- 3. What the switch does -->
   <path d="M30 910H770" stroke="#cbd5e1" stroke-width="2"/>
@@ -66,12 +66,13 @@
   <text x="200" y="1082" text-anchor="middle">One way: straight</text><text x="600" y="1082" text-anchor="middle">Other way: crossed</text>
 
   <!-- 4. Notes -->
-  <rect x="30" y="1108" width="740" height="200" rx="10" fill="#fff4f2"/><rect x="30" y="1108" width="7" height="200" fill="#d66a60"/>
+  <rect x="30" y="1108" width="740" height="236" rx="10" fill="#fff4f2"/><rect x="30" y="1108" width="7" height="236" fill="#d66a60"/>
   <g fill="#7d1d1d">
     <text x="54" y="1144">All four are travelers. The whites are not neutrals.</text>
     <text x="54" y="1180">Keep each pair on screws of one color.</text>
     <text x="54" y="1216">No bare copper outside the terminals, except the ground.</text>
     <text x="54" y="1252">The switch beside it is on #1: turn off both #6 and #1,</text>
     <text x="54" y="1284">then test every wire before touching it.</text>
+    <text x="54" y="1320">Other wires in the box, such as the blacks, aren't shown.</text>
   </g>
 </svg>

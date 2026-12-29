@@ -2460,12 +2460,12 @@
       ],
       "wiring_diagram": {
         "path": "assets/wiring-diagrams/box-19-four-way.svg",
-        "label": "Four-way switch (left): how it is wired"
+        "label": "Four-way switch (left), from the back: one red and white pair on the dark IN screws, the other on the gold OUT screws, bare wire on green"
       },
       "photo_details": [
         {
           "path": "assets/photos/box-19/four-way-new-wiring.jpeg",
-          "label": "After — new four-way switch. Every wire is on its correct screw. Taken before the final fix: the top left red shows too much bare copper"
+          "label": "After — new four-way switch. Every wire is on its correct screw. Taken before a loose wire was fixed; the top left red also shows too much bare copper"
         }
       ]
     },
