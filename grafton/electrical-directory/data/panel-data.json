@@ -2423,18 +2423,19 @@
       "floor": "Second floor",
       "location": "Top of landing",
       "gangs": 2,
-      "order_verified": false,
+      "order_verified": true,
       "functions": [
         {
           "controls": [
             "foyer-chandelier"
           ],
-          "control": "Four-way system"
+          "control": "Three-way"
         },
         {
           "controls": [
             "upstairs-landing-sconces"
-          ]
+          ],
+          "control": "Three-way"
         }
       ]
     },
