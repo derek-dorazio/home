@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The foyer chandelier's three switches show their likely types, none confirmed: four-way at the kitchen entrance from the foyer, three-way at the front door and the top of the landing. The photos of the last two look like three-ways, and there is no photo of the kitchen one (#60).
 - The top of landing box has its left-to-right order confirmed by the owner: foyer chandelier (#14) on the left, landing sconces (#6) on the right. The right one is a three-way. The left one shows as "Three-way (not confirmed)"; it was listed as "Four-way system" (#60).
 - The master suite entrance box has a wiring diagram of its new four-way switch (landing sconces, #6) and a photo of the wiring. Its left-to-right order is now confirmed: four-way for the sconces on the left, three-way for the master hallway lights on the right (#60).
 - New "Smart switch hub" section below the switch boxes: the Lutron Caséta hub's model, power, network connection and FCC ID, with a photo of its label. The pairing code, QR code and MAC address are covered in the photo, because the site is public. The serial number shows as "Not recorded".
