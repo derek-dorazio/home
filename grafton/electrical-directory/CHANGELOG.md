@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The master suite entrance box has a wiring diagram of its new four-way switch (landing sconces, #6) and a photo of the wiring. Its left-to-right order is now confirmed: four-way for the sconces on the left, three-way for the master hallway lights on the right (#60).
 - New "Smart switch hub" section below the switch boxes: the Lutron Caséta hub's model, power, network connection and FCC ID, with a photo of its label. The pairing code, QR code and MAC address are covered in the photo, because the site is public. The serial number shows as "Not recorded".
 - Turning off #36/38 lists the pool house bar outlets, mini fridge and GFI switches again, as "P7 or P8, not confirmed" or "pool breaker unknown". In print they moved from the "Breaker not known" list to the #36/38 row. That list is empty now, so it is left out until something is unknown again, and the short version is back to 5 pages (#74).
 - The two pool house GFI switches are listed separately, with what each one protects, from the owner's test: the right one the wall outlets (TV, refrigerator, microwave), the left one all the lights and the other outlets. The two sets of bar outlets and the mini fridge under the bar are shown as on P7 or P8, not confirmed: they were listed on P7, but the left GFI also covers the lights on P8. #36/38 advises turning off both P7 and P8 before working in the pool house (#12).

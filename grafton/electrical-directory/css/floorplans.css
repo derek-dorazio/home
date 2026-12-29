@@ -328,6 +328,18 @@
   border: 1px solid #dbe3eb;
   border-radius: 6px;
 }
+.wiring-diagram figure {
+  max-width: 440px;
+  margin: 0;
+}
+.wiring-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #dbe3eb;
+  border-radius: 6px;
+}
+.wiring-diagram figcaption,
 .photo-grid figcaption {
   font-size: 11px;
   font-weight: 650;

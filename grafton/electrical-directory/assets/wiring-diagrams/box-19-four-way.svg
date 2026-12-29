@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1330" viewBox="0 0 800 1330" font-family="-apple-system, 'Segoe UI', Arial, sans-serif" font-size="25" fill="#263445">
+  <title>Wiring of the four-way switch at the master suite entrance</title>
+  <desc>Back of the switch with the green screw at the top. Left, dark screws marked IN: pair A, red on top and white below, to one three-way switch. Right, gold screws marked OUT: pair B, red on top and white below, to the other three-way switch. Bare wire to the green screw. All four insulated wires are travelers.</desc>
+  <rect width="800" height="1330" fill="#fff"/>
+
+  <text x="30" y="48" font-size="34" font-weight="700">Four-way switch wiring</text>
+  <text x="30" y="84">Master suite entrance, left switch · sconces, #6</text>
+
+  <!-- 1. Back of the switch -->
+  <text x="30" y="142" font-size="28" font-weight="700">Back of the switch, green screw at the top</text>
+  <g stroke="#7b8794" stroke-width="2">
+    <rect x="345" y="172" width="110" height="376" rx="10" fill="#d5dbe1"/>
+    <circle cx="400" cy="188" r="8" fill="#fff"/><circle cx="400" cy="532" r="8" fill="#fff"/>
+  </g>
+  <rect x="290" y="208" width="220" height="304" rx="12" fill="#2b323a"/>
+  <rect x="368" y="208" width="64" height="304" fill="#d5dbe1"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M285 236H170" stroke="#a8622d" stroke-width="7"/>
+    <g stroke="#6b7785" stroke-width="16"><path d="M280 330H60M280 450H60M520 330H740M520 450H740"/></g>
+    <g stroke-width="12"><path d="M280 330H60M520 330H740" stroke="#d3202f"/><path d="M280 450H60M520 450H740" stroke="#fbf7ea"/></g>
+  </g>
+  <g stroke="#111" stroke-width="2">
+    <circle cx="290" cy="236" r="16" fill="#2f9e5b"/>
+    <circle cx="290" cy="330" r="20" fill="#4a525b"/><circle cx="290" cy="450" r="20" fill="#4a525b"/>
+    <circle cx="510" cy="330" r="20" fill="#d9a928"/><circle cx="510" cy="450" r="20" fill="#d9a928"/>
+  </g>
+  <g fill="#fff" font-size="24" font-weight="700" text-anchor="middle">
+    <text x="339" y="339">IN</text><text x="339" y="459">IN</text>
+    <text x="461" y="339" font-size="22">OUT</text><text x="461" y="459" font-size="22">OUT</text>
+  </g>
+  <text x="30" y="216">Bare ground</text>
+  <text x="60" y="308">Red</text><text x="60" y="428">White</text>
+  <text x="740" y="308" text-anchor="end">Red</text><text x="740" y="428" text-anchor="end">White</text>
+  <text x="30" y="508" font-weight="700">Pair A</text><text x="30" y="540">dark screws</text>
+  <text x="770" y="508" font-weight="700" text-anchor="end">Pair B</text><text x="770" y="540" text-anchor="end">gold screws</text>
+
+  <!-- 2. The whole circuit -->
+  <path d="M30 580H770" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="30" y="624" font-size="28" font-weight="700">Where the pairs go</text>
+  <g stroke-linecap="round">
+    <g stroke="#6b7785" stroke-width="10"><path d="M200 676H330M200 706H330M470 676H600M470 706H600"/></g>
+    <g stroke-width="7"><path d="M200 676H330M470 676H600" stroke="#d3202f"/><path d="M200 706H330M470 706H600" stroke="#fbf7ea"/></g>
+  </g>
+  <g fill="#eef3f8" stroke="#233c55" stroke-width="3">
+    <rect x="30" y="650" width="170" height="82" rx="10"/><rect x="600" y="650" width="170" height="82" rx="10"/>
+    <rect x="330" y="650" width="140" height="82" rx="10" fill="#233c55"/>
+  </g>
+  <g text-anchor="middle" font-weight="700">
+    <text x="115" y="700">One 3-way</text><text x="685" y="700" font-size="23">Other 3-way</text><text x="400" y="700" fill="#fff">4-way</text>
+    <text x="265" y="742">Pair A</text><text x="535" y="742">Pair B</text>
+  </g>
+  <text x="30" y="784">The 3-ways are in the foyer and at the top of the landing.</text>
+  <text x="30" y="816">Power comes in at one and leaves for the sconces at the</text>
+  <text x="30" y="848">other. Which pair goes to which is not known, so neither</text>
+  <text x="30" y="880">pair is marked line or load. IN and OUT don't tell either.</text>
+
+  <!-- 3. What the switch does -->
+  <path d="M30 910H770" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="30" y="954" font-size="28" font-weight="700">What flipping it does</text>
+  <g fill="none" stroke="#233c55" stroke-width="5">
+    <path d="M110 990H290M110 1040H290M510 990L690 1040M510 1040L690 990"/>
+  </g>
+  <g fill="#4a525b" stroke="#111" stroke-width="2"><circle cx="110" cy="990" r="11"/><circle cx="110" cy="1040" r="11"/><circle cx="510" cy="990" r="11"/><circle cx="510" cy="1040" r="11"/></g>
+  <g fill="#d9a928" stroke="#111" stroke-width="2"><circle cx="290" cy="990" r="11"/><circle cx="290" cy="1040" r="11"/><circle cx="690" cy="990" r="11"/><circle cx="690" cy="1040" r="11"/></g>
+  <g font-weight="700"><text x="84" y="1024" text-anchor="end">A</text><text x="316" y="1024">B</text><text x="484" y="1024" text-anchor="end">A</text><text x="716" y="1024">B</text></g>
+  <text x="200" y="1082" text-anchor="middle">One way: straight</text><text x="600" y="1082" text-anchor="middle">Other way: crossed</text>
+
+  <!-- 4. Notes -->
+  <rect x="30" y="1108" width="740" height="200" rx="10" fill="#fff4f2"/><rect x="30" y="1108" width="7" height="200" fill="#d66a60"/>
+  <g fill="#7d1d1d">
+    <text x="54" y="1144">All four are travelers. The whites are not neutrals.</text>
+    <text x="54" y="1180">Keep each pair on screws of one color.</text>
+    <text x="54" y="1216">No bare copper outside the terminals, except the ground.</text>
+    <text x="54" y="1252">The switch beside it is on #1: turn off both #6 and #1,</text>
+    <text x="54" y="1284">then test every wire before touching it.</text>
+  </g>
+</svg>

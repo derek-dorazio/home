@@ -114,7 +114,7 @@ for d in devices:
 for i, b in enumerate(boxes):
     where = f"switch box {i} ({b['location']})"
     fields(b, where, ["id", "floor", "location", "gangs", "order_verified", "functions"],
-           ["where", "warning", "wiring_pdf_pages", "photo_details"])
+           ["where", "warning", "wiring_pdf_pages", "photo_details", "wiring_diagram"])
     if b["id"] != i:
         fail(f"{where}: id {b['id']} must equal its position in the list")
     if b["floor"] not in FLOORS:
@@ -141,6 +141,11 @@ for i, b in enumerate(boxes):
             fail(f"{where}: missing photo {d['path']}")
         if not d["path"].startswith(f"assets/photos/box-{i}/"):
             fail(f"{where}: photo {d['path']} belongs in assets/photos/box-{i}/")
+    if "wiring_diagram" in b:
+        fields(b["wiring_diagram"], f"{where} wiring diagram", ["path", "label"])
+        path = b["wiring_diagram"].get("path", "")
+        if not path.startswith(f"assets/wiring-diagrams/box-{i}-") or not (ROOT / path).exists():
+            fail(f"{where}: wiring diagram {path!r} must be an existing assets/wiring-diagrams/box-{i}-* file")
     pages = b.get("wiring_pdf_pages", [1])
     if not pages or not all(type(n) is int and 1 <= n <= pdf_pages for n in pages) or pages != sorted(set(pages)):
         fail(f"{where}: wiring_pdf_pages {pages} must be ascending page numbers from 1 to {pdf_pages}")
