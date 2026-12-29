@@ -2129,7 +2129,9 @@
         {
           "controls": [
             "foyer-chandelier"
-          ]
+          ],
+          "control": "Three-way",
+          "unconfirmed": "type"
         }
       ],
       "photo_details": [
@@ -2292,7 +2294,8 @@
           "controls": [
             "foyer-chandelier"
           ],
-          "control": "Four-way system"
+          "control": "Four-way",
+          "unconfirmed": "type"
         },
         {
           "controls": [
